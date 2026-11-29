@@ -284,6 +284,9 @@
   </style>
 </head>
 <body class="pb-24">
+  <!-- Toast Feedback Banner -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-purple-600 text-white text-xs font-black shadow-2xl pointer-events-none transition-opacity duration-200" style="opacity:0;"></div>
+
   <!-- Main Dashboard Container (Adaptive Phone -> Tablet -> Laptop/Desktop) -->
   <div id="dashboardCaptureRoot" class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5 space-y-4">
     <!-- Top Profile & Live Date/Time Header -->
@@ -343,9 +346,21 @@
             <div id="netBalanceDisplay" class="text-2xl sm:text-3xl font-black tracking-tight mt-0.5">₹0</div>
             <div class="text-[11px] text-purple-200/90 font-semibold mt-0.5" data-i18n="ov_net_sub">நிகர கையிருப்பு (Net Balance)</div>
           </div>
-          <button id="editOverviewBtn" type="button" class="pill-btn px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold border border-white/20">
-            ✏️ திருத்து
-          </button>
+          <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
+            <button id="editOverviewBtn" type="button" class="pill-btn px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold border border-white/20">
+              ✏️ திருத்து
+            </button>
+            <button id="openOverallAiOverviewBtn" type="button" class="pill-btn px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 text-[10.5px] font-black shadow-md flex items-center gap-1.5 border border-white/40" title="Overall Portfolio & AI Roadmap">
+              <svg viewBox="0 0 36 22" class="w-4 h-3 flex-shrink-0">
+                <rect x="1" y="2" width="34" height="18" rx="9" fill="#0f172a" stroke="#a855f7" stroke-width="2" />
+                <circle cx="12" cy="11" r="3.5" fill="#34d399" />
+                <circle cx="24" cy="11" r="3.5" fill="#34d399" />
+                <circle class="bot-pupil" cx="12" cy="11" r="1.5" fill="#ffffff" />
+                <circle class="bot-pupil" cx="24" cy="11" r="1.5" fill="#ffffff" />
+              </svg>
+              <span>Click Here</span>
+            </button>
+          </div>
         </div>
 
         <!-- Portfolio Circle + Income, Expense, Investment, Debt, Savings -->
@@ -486,7 +501,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-black" data-i18n="sec_cal">📅 காலண்டர் &amp; Daily Performance</h2>
-            <div id="selectedDateLabel" class="text-xs font-extrabold text-purple-400">2026-11-24</div>
+            <div id="selectedDateLabel" class="text-xs font-extrabold text-purple-400">2026-11-29</div>
           </div>
 
           <div class="flex items-center gap-1.5">
@@ -557,7 +572,7 @@
         <!-- Calendar Days with Direct Income & Spend Numbers Underneath Each Date -->
         <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 min-h-[240px]"></div>
 
-        <!-- Selected Date Detailed Breakdown (Shows immediately when tapping any date) -->
+        <!-- Selected Date Detailed Breakdown -->
         <div id="dayDetailBox" class="sub-surface p-3 space-y-2 text-xs border border-purple-400/30">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -572,7 +587,7 @@
         </div>
       </section>
 
-      <!-- 4. Income & Spend Summary + Yearly Performance (Directly Below Calendar) -->
+      <!-- 4. Income & Spend Summary + Yearly Performance -->
       <section class="surface-card p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-black" data-i18n="sec_summary">💰 Income &amp; Spend Summary</h2>
@@ -697,8 +712,6 @@
         </div>
 
         <div id="compulsoryList" class="space-y-2"></div>
-
-        <!-- Inline Completed Monthly Compulsory History -->
         <div id="compInlineHistoryBox" class="space-y-1.5"></div>
       </section>
 
@@ -762,8 +775,6 @@
         </div>
 
         <div id="commitmentList" class="space-y-2"></div>
-
-        <!-- Completed Commitments History -->
         <div id="completedCommitHistoryBox" class="space-y-1.5"></div>
 
         <!-- AI Suggestion for Commitments -->
@@ -814,7 +825,7 @@
         <div id="profitHorizonList" class="space-y-2"></div>
       </section>
 
-      <!-- 9. Financial Independence & Wealth Target (Custom Date & Amount + Single Yellow Stage Line) -->
+      <!-- 9. Financial Independence & Wealth Target -->
       <section id="sec-analytics" class="surface-card p-4 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -826,7 +837,7 @@
           </button>
         </div>
 
-        <!-- Full-Width TradingView Style FI & Wealth Trajectory Chart (Click to Maximize) -->
+        <!-- Full-Width TradingView Style FI & Wealth Trajectory Chart -->
         <div id="tvChartCard" title="Click to Maximize FI & Wealth Graph" class="sub-surface p-3.5 flex flex-col justify-between space-y-2.5 cursor-pointer hover:border-purple-400 transition-colors">
           <div class="flex flex-wrap items-center justify-between gap-1">
             <div>
@@ -971,7 +982,6 @@
             <button type="button" data-action="addDebt" class="pill-btn px-2.5 py-1 rounded-lg bg-pink-500/20 text-pink-400 text-[10px] font-extrabold">+ Debt / EMI</button>
           </div>
 
-          <!-- Top Summary Box: Total Debt, Monthly EMI, Pending Amount & Priority Counts -->
           <div class="bg-black/25 border border-purple-500/20 rounded-xl p-2.5 space-y-2">
             <div class="grid grid-cols-3 gap-1.5 text-center">
               <div class="bg-black/30 rounded-lg p-1.5">
@@ -999,7 +1009,6 @@
 
           <div id="debtListBox" class="space-y-1.5 text-xs"></div>
 
-          <!-- Bottom AI Debt Strategy Suggestion Box -->
           <div class="bg-purple-600/15 border border-purple-400/30 rounded-xl p-2.5 text-xs space-y-1">
             <div class="text-[10px] font-black text-purple-300 uppercase" data-i18n="ai_debt_hdr">🤖 AI கடன் &amp; EMI அடைப்பு ஆலோசனை</div>
             <p id="debtAiSuggestionText" class="text-[11px] text-muted leading-relaxed">
@@ -1008,7 +1017,7 @@
           </div>
         </div>
 
-        <!-- My Holdings (Indian Market & Foreign Market -> Stocks, ETFs, Mutual Funds) -->
+        <!-- My Holdings -->
         <div id="sec-holdings" class="sub-surface p-3 space-y-2.5 border border-sky-400/30">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -1020,7 +1029,6 @@
             </button>
           </div>
 
-          <!-- Market Selector Tabs: Indian Market vs Foreign Market -->
           <div class="grid grid-cols-2 gap-1.5">
             <button type="button" data-hold-mkt="indian" class="hold-mkt-btn pill-btn py-1.5 rounded-xl bg-sky-600 text-white text-[11px] font-black">
               🇮🇳 Indian Market
@@ -1030,7 +1038,6 @@
             </button>
           </div>
 
-          <!-- Asset Category Tabs: Stocks, ETFs, Mutual Funds -->
           <div class="grid grid-cols-3 gap-1.5">
             <button type="button" data-hold-cat="stocks" class="hold-cat-btn pill-btn py-1.5 rounded-lg bg-purple-600 text-white text-[10.5px] font-black">
               📈 Stocks
@@ -1043,7 +1050,6 @@
             </button>
           </div>
 
-          <!-- Holdings Summary Strip -->
           <div class="grid grid-cols-3 gap-1.5 text-center bg-black/25 rounded-xl p-2 border border-white/10">
             <div>
               <div class="text-[9px] text-muted font-bold" data-i18n="hold_inv_lbl">Invested</div>
@@ -1059,7 +1065,6 @@
             </div>
           </div>
 
-          <!-- Interactive Holdings List -->
           <div id="holdingsListBox" class="space-y-1.5 max-h-60 overflow-y-auto no-scrollbar"></div>
         </div>
 
@@ -1073,7 +1078,6 @@
             <button type="button" data-action="addSip" class="pill-btn px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-black border border-emerald-400/30">+ Add SIP</button>
           </div>
 
-          <!-- Market Tabs: Indian vs Foreign -->
           <div class="grid grid-cols-2 gap-1.5">
             <button type="button" data-sip-mkt="indian" class="sip-mkt-btn pill-btn py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-black">
               🇮🇳 Indian Market
@@ -1083,7 +1087,6 @@
             </button>
           </div>
 
-          <!-- Asset Type Tabs: Stocks, ETFs, Mutual Funds -->
           <div class="grid grid-cols-3 gap-1.5">
             <button type="button" data-sip-cat="stocks" class="sip-cat-btn pill-btn py-1.5 rounded-lg bg-purple-600 text-white text-[10.5px] font-black">
               📈 Stocks
@@ -1096,7 +1099,6 @@
             </button>
           </div>
 
-          <!-- Frequency Filter Pills: All / Daily / Weekly / Monthly -->
           <div class="grid grid-cols-4 gap-1 text-center">
             <button type="button" data-sip-freq="all" class="sip-freq-btn pill-btn py-1 rounded-lg bg-sky-600 text-white text-[9.5px] font-black">All</button>
             <button type="button" data-sip-freq="daily" class="sip-freq-btn pill-btn bg-black/25 text-muted py-1 rounded-lg text-[9.5px] font-extrabold">Daily</button>
@@ -1104,7 +1106,6 @@
             <button type="button" data-sip-freq="monthly" class="sip-freq-btn pill-btn bg-black/25 text-muted py-1 rounded-lg text-[9.5px] font-extrabold">Monthly</button>
           </div>
 
-          <!-- Overall SIP Summary Strip -->
           <div class="grid grid-cols-3 gap-1.5 text-center bg-black/25 rounded-xl p-2 border border-white/10">
             <div>
               <div class="text-[9px] text-muted font-bold" data-i18n="sip_ov_inv">ஓவர் ஆல் முதலீடு</div>
@@ -1120,7 +1121,6 @@
             </div>
           </div>
 
-          <!-- SIP Items List -->
           <div id="sipListBox" class="space-y-1.5 max-h-60 overflow-y-auto no-scrollbar"></div>
         </div>
       </section>
@@ -1163,6 +1163,21 @@
       </button>
     </div>
   </nav>
+
+  <!-- Chart Zoom Modal -->
+  <div id="chartZoomBackdrop" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="surface-card w-full max-w-2xl p-4 sm:p-5 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2 border-b border-purple-500/20 pb-2.5">
+        <div>
+          <h3 id="chartZoomTitle" class="text-sm sm:text-base font-black">Chart Full View</h3>
+          <p id="chartZoomSubtitle" class="text-[11px] text-muted font-semibold mt-0.5"></p>
+        </div>
+        <button id="closeChartZoomBtn" type="button" class="pill-btn sub-surface px-3 py-1.5 text-xs font-black">✕</button>
+      </div>
+      <div id="chartZoomStage" class="zoom-stage-box rounded-2xl p-4 flex items-center justify-center"></div>
+      <div id="chartZoomFooter" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+    </div>
+  </div>
 
   <!-- Universal Action Modal -->
   <div id="actionModalBackdrop" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
@@ -1226,44 +1241,23 @@
       </div>
 
       <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-ai-prompt="overview" class="ai-chip pill-btn px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 text-[11px] font-black shadow">📊 Overall Overview</button>
         <button type="button" data-ai-prompt="short" class="ai-chip pill-btn px-2.5 py-1 rounded-full bg-purple-600 text-white text-[11px] font-extrabold">🎯 Short-Term Status</button>
         <button type="button" data-ai-prompt="compulsory" class="ai-chip pill-btn px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 text-[11px] font-extrabold">🛡️ Compulsory Pending</button>
         <button type="button" data-ai-prompt="bills" class="ai-chip pill-btn px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-extrabold">🧾 Unpaid Bills</button>
-        <button type="button" data-ai-prompt="summary" class="ai-chip pill-btn px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">📊 Full Wealth Audit</button>
+        <button type="button" data-ai-prompt="summary" class="ai-chip pill-btn px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">💰 Income &amp; Debt Plan</button>
       </div>
 
       <div id="aiChatFeed" class="sub-surface p-3 space-y-2 overflow-y-auto flex-1 min-h-[180px] text-xs leading-relaxed">
         <div class="bg-purple-600/25 border border-purple-400/30 rounded-xl p-2.5">
-          வணக்கம் <strong>Shiv Prem</strong>! <strong>Natrax.AI</strong> உங்கள் வரவு-செலவு, கட்டாயத் தேவைகள், My Holdings, கடன்கள் மற்றும் 1Y–5Y Financial Independence இலக்குகள் அனைத்தையும் கண்காணிக்கிறது. மேலே உள்ள பட்டன்களைத் தட்டவும் அல்லது கேள்வி கேளுங்கள்!
+          வணக்கம் <strong>Shiv Prem</strong>! உங்கள் கடன் அடைப்பு, வருமான இலக்குகள் (Algo / Driver / Freelance), Short-Term இலக்குகள் அல்லது எத்தனை நாட்களில் ₹1 Crore அடையலாம் என எதை வேண்டுமானாலும் கீழே கேளுங்கள் — உடனடியாகத் துல்லியமான பதில் தருகிறேன்!
         </div>
       </div>
 
-      <form id="aiChatForm" class="flex gap-2">
-        <input id="aiChatInput" type="text" placeholder="உங்கள் நிதி நிலையைப் பற்றி கேளுங்கள்..." />
-        <button type="submit" class="pill-btn px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-black flex-shrink-0">Send</button>
+      <form id="aiChatForm" class="flex items-center gap-2 pt-1">
+        <input id="aiChatInput" type="text" placeholder="கடன் எப்ப முடியும்? / Algo வருமானம்? / 1Cr எத்தனை நாள்?..." class="flex-1" />
+        <button type="submit" class="pill-btn px-3.5 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-black flex-shrink-0">Send</button>
       </form>
-    </div>
-  </div>
-
-  <!-- Toast Notification Banner -->
-  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-purple-700 text-white text-xs font-black shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200">
-    Saved!
-  </div>
-
-  <!-- Maximized Chart Popup Modal (Phone, Tablet & Laptop Full View) -->
-  <div id="chartZoomBackdrop" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6">
-    <div class="surface-card w-full max-w-4xl p-4 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-purple-400/50">
-      <div class="flex items-center justify-between gap-2 border-b border-purple-500/25 pb-3">
-        <div>
-          <h3 id="chartZoomTitle" class="text-base sm:text-lg font-black">Expanded Analytics View</h3>
-          <p id="chartZoomSubtitle" class="text-xs text-muted mt-0.5"></p>
-        </div>
-        <button id="closeChartZoomBtn" type="button" class="pill-btn px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-black shadow">
-          ✕ Close
-        </button>
-      </div>
-      <div id="chartZoomStage" class="w-full zoom-stage-box rounded-2xl p-3 sm:p-5 flex items-center justify-center"></div>
-      <div id="chartZoomFooter" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs"></div>
     </div>
   </div>
 
@@ -1271,38 +1265,52 @@
     const STORAGE_KEY = "SHIV_PREM_PAYTM_FIN_AI_V1";
     const KNOWN_KEYS = [
       "SHIV_PREM_PAYTM_FIN_AI_V1",
-      "SHIV_PREM_FIN_AI_STATE",
-      "shiv_prem_portfolio_v1",
-      "SHIV_PREM_WEALTH_V1"
+      "SHIV_PREM_FIN_AI_V1",
+      "NATRAX_WEALTH_OS_V1",
+      "shivPremWealthOS"
     ];
 
-    function getTodayISO() {
+    function getTodayInfo() {
       const now = new Date();
-      const y = now.getFullYear();
+      const y = String(now.getFullYear());
       const m = String(now.getMonth() + 1).padStart(2, "0");
       const d = String(now.getDate()).padStart(2, "0");
-      return { y, m, d, ym: `${y}-${m}`, full: `${y}-${m}-${d}` };
+      return {
+        y,
+        m,
+        d: Number(d),
+        ym: `${y}-${m}`,
+        full: `${y}-${m}-${d}`
+      };
     }
-
-    const TODAY_INFO = getTodayISO();
+    const TODAY_INFO = getTodayInfo();
 
     function createDefaultState() {
-      const defaultTargetYear = Number(TODAY_INFO.y) + 5;
-      const defaultTargetDate = `${defaultTargetYear}-12-31`;
+      const ym = TODAY_INFO.ym;
+      const full = TODAY_INFO.full;
+      const futYr = Number(TODAY_INFO.y) + 5;
       return {
         theme: "dark",
         lang: "ta",
         avatarDataUrl: "",
-        selectedMonth: TODAY_INFO.ym,
-        selectedDay: Number(TODAY_INFO.d),
+        selectedMonth: ym,
+        selectedDay: TODAY_INFO.d,
+        activeCommitTab: "short",
+        activeProfitTab: "short",
+        activeHoldMarket: "indian",
+        activeHoldCat: "stocks",
+        activeSipMarket: "indian",
+        activeSipCat: "stocks",
+        activeSipFreq: "all",
+        targetDate: `${futYr}-12-31`,
+        targetYear: futYr,
+        targetMonth: 12,
         oneYearTarget: 2000000,
         twoYearTarget: 4000000,
         threeYearTarget: 6000000,
         fourYearTarget: 8000000,
         goal2030Target: 10000000,
-        targetYear: defaultTargetYear,
-        targetMonth: 12,
-        targetDate: defaultTargetDate,
+        achievedMilestones: {},
         manualOverview: {
           enabled: false,
           balance: 0,
@@ -1311,7 +1319,14 @@
           invest: 0,
           debt: 0
         },
-        months: {},
+        months: {
+          [ym]: {
+            income: [],
+            expense: [],
+            invest: 0,
+            compulsory: []
+          }
+        },
         dayLogs: {},
         compulsoryCommitments: [],
         bills: [],
@@ -1319,15 +1334,8 @@
         profitHorizons: [],
         debts: [],
         holdings: [],
-        activeHoldMarket: "indian",
-        activeHoldCat: "stocks",
         sipItems: [],
-        activeSipMarket: "indian",
-        activeSipCat: "stocks",
-        activeSipFreq: "all",
-        sip: { saved: 0, target: 0 },
-        activeCommitTab: "short",
-        activeProfitTab: "short"
+        sip: { saved: 0, target: 0 }
       };
     }
 
@@ -1346,7 +1354,7 @@
           const raw = localStorage.getItem(k);
           if (!raw || raw[0] !== "{") continue;
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object" && (parsed.months || parsed.dayLogs || parsed.commitments || parsed.manualOverview)) {
+          if (parsed && typeof parsed === "object" && (parsed.months || parsed.dayLogs || parsed.commitments || parsed.manualOverview || parsed.debts)) {
             const yr5 = Math.max(100000, Number(parsed.goal2030Target) || 10000000);
             const yr1 = Math.max(10000, Number(parsed.oneYearTarget) || Math.round(yr5 * 0.2));
             const fallbackYr = Number(parsed.targetYear) || (Number(TODAY_INFO.y) + 5);
@@ -1363,13 +1371,13 @@
               targetMonth: Number(fallbackMo),
               targetDate: parsed.targetDate || `${fallbackYr}-${fallbackMo}-31`,
               manualOverview: { ...base.manualOverview, ...(parsed.manualOverview || {}) },
-              months: parsed.months || {},
+              months: parsed.months || base.months,
               dayLogs: parsed.dayLogs || {},
               compulsoryCommitments: Array.isArray(parsed.compulsoryCommitments) ? parsed.compulsoryCommitments : [],
               bills: Array.isArray(parsed.bills) ? parsed.bills : [],
-              commitments: Array.isArray(parsed.commitments) ? parsed.commitments : [],
-              profitHorizons: Array.isArray(parsed.profitHorizons) ? parsed.profitHorizons : [],
-              debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+              commitments: Array.isArray(parsed.commitments) ? parsed.commitments : base.commitments,
+              profitHorizons: Array.isArray(parsed.profitHorizons) ? parsed.profitHorizons : base.profitHorizons,
+              debts: Array.isArray(parsed.debts) ? parsed.debts : base.debts,
               holdings: Array.isArray(parsed.holdings) ? parsed.holdings : [],
               activeHoldMarket: parsed.activeHoldMarket || "indian",
               activeHoldCat: parsed.activeHoldCat || "stocks",
@@ -1426,6 +1434,16 @@
       const num = Number(val) || 0;
       const sign = num < 0 ? "-" : "";
       return sign + "₹" + Math.abs(Math.round(num)).toLocaleString("en-IN");
+    }
+
+    function applyNegativeColor(el, val, positiveColor = "") {
+      if (!el) return;
+      if ((Number(val) || 0) < 0) {
+        el.classList.remove("text-emerald-300", "text-emerald-400", "text-amber-300", "text-amber-400", "text-sky-300", "text-sky-400", "text-violet-200", "text-purple-100", "text-purple-200", "text-purple-300", "text-white");
+        el.style.color = "#f87171";
+      } else {
+        el.style.color = positiveColor;
+      }
     }
 
     function escapeHtml(str) {
@@ -1755,15 +1773,39 @@
 
     function renderOverview() {
       const agg = getAggregates();
-      document.getElementById("netBalanceDisplay").textContent = formatINR(agg.dispBal);
-      document.getElementById("ovIncome").textContent = formatINR(agg.dispInc);
-      document.getElementById("ovExpense").textContent = formatINR(agg.dispExp);
-      document.getElementById("ovInvest").textContent = formatINR(agg.dispInv);
-      document.getElementById("ovDebt").textContent = formatINR(agg.dispDebt);
+      const balEl = document.getElementById("netBalanceDisplay");
+      balEl.textContent = formatINR(agg.dispBal);
+      applyNegativeColor(balEl, agg.dispBal, "#ffffff");
+
+      const incEl = document.getElementById("ovIncome");
+      incEl.textContent = formatINR(agg.dispInc);
+      applyNegativeColor(incEl, agg.dispInc);
+
+      const expEl = document.getElementById("ovExpense");
+      expEl.textContent = formatINR(agg.dispExp);
+      applyNegativeColor(expEl, agg.dispExp);
+
+      const invEl = document.getElementById("ovInvest");
+      invEl.textContent = formatINR(agg.dispInv);
+      applyNegativeColor(invEl, agg.dispInv);
+
+      const debtEl = document.getElementById("ovDebt");
+      debtEl.textContent = formatINR(agg.dispDebt);
+      debtEl.style.color = agg.dispDebt !== 0 ? "#f87171" : "";
+
       const ovSavEl = document.getElementById("ovSavings");
-      if (ovSavEl) ovSavEl.textContent = formatINR(agg.dispSavings);
-      document.getElementById("ovShortNeed").textContent = formatINR(agg.shortNeeded);
-      document.getElementById("ovCompulsoryNeed").textContent = formatINR(agg.compulsoryNeeded);
+      if (ovSavEl) {
+        ovSavEl.textContent = formatINR(agg.dispSavings);
+        applyNegativeColor(ovSavEl, agg.dispSavings);
+      }
+
+      const shortEl = document.getElementById("ovShortNeed");
+      shortEl.textContent = formatINR(agg.shortNeeded);
+      applyNegativeColor(shortEl, agg.shortNeeded);
+
+      const compEl = document.getElementById("ovCompulsoryNeed");
+      compEl.textContent = formatINR(agg.compulsoryNeeded);
+      applyNegativeColor(compEl, agg.compulsoryNeeded);
     }
 
     function renderCalendar() {
@@ -1797,7 +1839,9 @@
       document.getElementById("calMonthInc").textContent = formatINR(agg.monthIncome);
       document.getElementById("calMonthExp").textContent = formatINR(agg.monthExpense);
       document.getElementById("calMonthInv").textContent = formatINR(agg.monthInvest);
-      document.getElementById("calMonthHand").textContent = formatINR(agg.monthHand);
+      const calHandEl = document.getElementById("calMonthHand");
+      calHandEl.textContent = formatINR(agg.monthHand);
+      applyNegativeColor(calHandEl, agg.monthHand);
 
       if (appState.selectedDay > daysInMonth) appState.selectedDay = daysInMonth;
 
@@ -1902,12 +1946,16 @@
       document.getElementById("sumMonthInc").textContent = formatINR(agg.monthIncome);
       document.getElementById("sumMonthExp").textContent = formatINR(agg.monthExpense);
       document.getElementById("sumMonthInv").textContent = formatINR(agg.monthInvest);
-      document.getElementById("sumMonthHand").textContent = formatINR(agg.monthHand);
+      const sumMHandEl = document.getElementById("sumMonthHand");
+      sumMHandEl.textContent = formatINR(agg.monthHand);
+      applyNegativeColor(sumMHandEl, agg.monthHand);
 
       document.getElementById("sumYearInc").textContent = formatINR(agg.yearIncome);
       document.getElementById("sumYearExp").textContent = formatINR(agg.yearExpense);
       document.getElementById("sumYearInv").textContent = formatINR(agg.yearInvest);
-      document.getElementById("sumYearHand").textContent = formatINR(agg.yearHand);
+      const sumYHandEl = document.getElementById("sumYearHand");
+      sumYHandEl.textContent = formatINR(agg.yearHand);
+      applyNegativeColor(sumYHandEl, agg.yearHand);
 
       const bucket = getMonthBucket(appState, appState.selectedMonth);
       document.getElementById("receivedTotalBadge").textContent = formatINR(agg.monthIncome);
@@ -1957,7 +2005,6 @@
             .join("")
         : `<div class="text-[11px] text-muted text-center py-2">செலவு பதிவு இல்லை</div>`;
 
-      // Render Yearly Month-by-Month History under Yearly Performance
       const yearlyHistEl = document.getElementById("yearlyHistoryList");
       const yearlyBadgeEl = document.getElementById("yearlyActiveMonthsBadge");
       if (yearlyHistEl) {
@@ -2454,7 +2501,7 @@
       const agg = getAggregates();
       const lang = appState.lang === "en" ? "en" : "ta";
 
-      // 1. Portfolio Allocation Donut Circle (Inside Portfolio Overview)
+      // 1. Portfolio Allocation Donut Circle
       const donutSvg = document.getElementById("analyticsDonutSvg");
       if (donutSvg) {
         const isLightTheme = appState.theme === "light";
@@ -2499,13 +2546,13 @@
           donutSvg.innerHTML = `
             <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${isLightTheme ? "rgba(95,37,159,0.12)" : "rgba(255,255,255,0.08)"}" stroke-width="18" />
             ${arcsHtml}
-            <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="${netCenter < 0 ? "#fda4af" : "#ffffff"}" font-size="12" font-weight="900">${shortNet}</text>
-            <text x="${cx}" y="${cy + 11}" text-anchor="middle" fill="#e9d5ff" font-size="7.5" font-weight="800">${lang === "en" ? "NET WORTH" : "நிகர மதிப்பு"}</text>
+            <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="${netCenter < 0 ? "#ef4444" : "#10b981"}" font-size="12" font-weight="900">${shortNet}</text>
+            <text x="${cx}" y="${cy + 11}" text-anchor="middle" fill="${netCenter < 0 ? "#fca5a5" : "#e9d5ff"}" font-size="7.5" font-weight="800">${lang === "en" ? "NET WORTH" : "நிகர மதிப்பு"}</text>
           `;
         }
       }
 
-      // 2. Financial Independence & Wealth Target Year/Month Setup (1 Year, 2 Year, 3 Year, 4 Year, 5 Year)
+      // 2. Financial Independence & Wealth Target
       const tvSvg = document.getElementById("tradingViewGrowthSvg");
       const selYm = appState.selectedMonth || TODAY_INFO.ym;
       const selYear = Number(selYm.slice(0, 4)) || Number(TODAY_INFO.y);
@@ -2513,46 +2560,22 @@
 
       const targetYear = Math.max(selYear + 1, Number(appState.targetYear) || (selYear + 5));
       const targetMonth = Math.min(12, Math.max(1, Number(appState.targetMonth) || 12));
-
-      const yr1Target = Math.max(10000, Number(appState.oneYearTarget) || 2000000);
-      const yr2Target = Math.max(10000, Number(appState.twoYearTarget) || 4000000);
-      const yr3Target = Math.max(10000, Number(appState.threeYearTarget) || 6000000);
-      const yr4Target = Math.max(10000, Number(appState.fourYearTarget) || 8000000);
-      const yr5Target = Math.max(100000, Number(appState.goal2030Target) || 10000000);
-
-      const customMilestones = [yr1Target, yr2Target, yr3Target, yr4Target, yr5Target];
-
       const monthShortNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
       const targetMonthShort = monthShortNames[targetMonth - 1];
-      const horizonYearsCount = Math.max(1, targetYear - selYear);
-      const shortGoalLabel =
-        yr5Target >= 10000000
-          ? `₹${(yr5Target / 10000000).toFixed(1).replace(/\.0$/, "")} CR`
-          : yr5Target >= 100000
-          ? `₹${(yr5Target / 100000).toFixed(0)}L`
-          : formatINR(yr5Target);
 
-      // Update 1Y -> 5Y Milestone Cards if present
-      for (let i = 1; i <= 5; i++) {
-        const mYear = targetYear - (5 - i);
-        const lblEl = document.getElementById(`lblYr${i}Milestone`);
-        const valEl = document.getElementById(`valYr${i}Milestone`);
-        if (lblEl) {
-          lblEl.textContent = `${i} Year (${targetMonthShort} ${mYear})`;
-        }
-        if (valEl) {
-          valEl.textContent = formatINR(customMilestones[i - 1]);
-        }
-      }
-
-      // Financial Independence & Wealth Target (Custom Date & Amount + Single Active Yellow Line)
-      const rawTargetDate = appState.targetDate || `${Number(appState.targetYear) || (selYear + 5)}-${String(Number(appState.targetMonth) || 12).padStart(2, "0")}-31`;
+      const rawTargetDate = appState.targetDate || `${targetYear}-${String(targetMonth).padStart(2, "0")}-31`;
       const targetDayNum = Math.min(31, Math.max(1, Number(rawTargetDate.slice(8, 10)) || 31));
 
       const fullFiTarget = Math.max(10000, Number(appState.goal2030Target) || 10000000);
       const stage1Target = Math.max(10000, Number(appState.oneYearTarget) || Math.round(fullFiTarget * 0.2));
 
-      // Build sequential stages: Stage 1 (initial yellow line) -> auto-forms Stage 2, Stage 3... as each completes
+      const shortGoalLabel =
+        fullFiTarget >= 10000000
+          ? `₹${(fullFiTarget / 10000000).toFixed(1).replace(/\.0$/, "")} CR`
+          : fullFiTarget >= 100000
+          ? `₹${(fullFiTarget / 100000).toFixed(0)}L`
+          : formatINR(fullFiTarget);
+
       const stageStep = Math.max(10000, stage1Target);
       const stagesList = [];
       let accAmt = stageStep;
@@ -2566,7 +2589,6 @@
 
       const formattedTargetDate = `${String(targetDayNum).padStart(2, "0")} ${targetMonthShort} ${targetYear}`;
 
-      // Portfolio-synced Net Worth calculation (Cash + Investments + Goal Savings - Debts - Unpaid Bills - Pending Compulsory)
       const totalGoalSaved = (appState.commitments || []).reduce((s, c) => s + (Number(c.saved) || 0), 0);
       const totalProfitAch = (appState.profitHorizons || []).reduce((s, p) => s + (Number(p.achieved) || 0), 0);
       const unpaidBillsSum = (appState.bills || []).filter((b) => !b.paid).reduce((s, b) => s + (Number(b.amount) || 0), 0);
@@ -2580,13 +2602,11 @@
       const totalLiabilities = agg.dispDebt + unpaidBillsSum + pendingCompSum;
       const currentWealth = grossAssets - totalLiabilities;
 
-      // Determine active yellow stage: once Stage 1 is completed, Stage 2 automatically becomes the active yellow line!
       let activeStageObj = stagesList.find((st) => currentWealth < st.amount) || stagesList[stagesList.length - 1];
       const activeTargetAmt = activeStageObj.amount;
       const activeStageNum = activeStageObj.stageNum;
       const allStagesCompleted = currentWealth >= fullFiTarget;
 
-      // Track achieved stages in history automatically
       if (!appState.achievedMilestones || typeof appState.achievedMilestones !== "object") {
         appState.achievedMilestones = {};
       }
@@ -2605,7 +2625,6 @@
         }
       });
 
-      // Exact days & months remaining until the user's selected Target Date
       const nowDateObj = new Date(selYear, selMonthNum - 1, Math.min(28, Number(appState.selectedDay) || 1));
       const tgtDateObj = new Date(targetYear, targetMonth - 1, targetDayNum);
       const msDiff = Math.max(86400000, tgtDateObj.getTime() - nowDateObj.getTime());
@@ -2615,14 +2634,10 @@
       const gapToActiveStage = Math.max(0, activeTargetAmt - currentWealth);
       const gapToFullTarget = Math.max(0, fullFiTarget - currentWealth);
 
-      // Stage 1 / Active Stage daily & monthly requirement (over 12 months / 365 days or remaining target window)
       const stageWindowMonths = Math.min(12, monthsUntilTargetDate);
       const stageWindowDays = Math.min(365, daysUntilTargetDate);
       const reqMonthlyActive = gapToActiveStage === 0 ? 0 : Math.ceil(gapToActiveStage / stageWindowMonths);
       const reqDailyActive = gapToActiveStage === 0 ? 0 : Math.ceil(gapToActiveStage / stageWindowDays);
-
-      // Full Target daily & monthly requirement until selected Target Date
-      const reqMonthlyFull = gapToFullTarget === 0 ? 0 : Math.ceil(gapToFullTarget / monthsUntilTargetDate);
       const reqDailyFull = gapToFullTarget === 0 ? 0 : Math.ceil(gapToFullTarget / daysUntilTargetDate);
 
       const subAnalyticsEl = document.getElementById("subAnalyticsYearRange");
@@ -2661,15 +2676,6 @@
         calc5YrGoalLbl.textContent = `Target (${targetMonthShort} ${targetYear})`;
       }
 
-      const activeActualMonthlySave = Math.max(0, agg.monthHand + agg.monthInvest);
-      const estMonthsToGoal =
-        gapToFullTarget === 0
-          ? 0
-          : activeActualMonthlySave > 0
-          ? Math.min(240, Math.max(1, Math.ceil(gapToFullTarget / activeActualMonthlySave)))
-          : monthsUntilTargetDate;
-      const estYearsToGoal = (estMonthsToGoal / 12).toFixed(1).replace(/\.0$/, "");
-
       const isInDebtMinus = currentWealth < 0;
       const isLight = appState.theme === "light";
       const bullColor = isLight ? "#059669" : "#00e676";
@@ -2687,14 +2693,17 @@
       if (netStatEl) {
         netStatEl.textContent = formatINR(currentWealth);
         netStatEl.className = currentWealth < 0 ? "font-black text-rose-400" : "font-black text-emerald-400";
+        applyNegativeColor(netStatEl, currentWealth);
       }
       if (debtStatEl) {
         debtStatEl.textContent = totalLiabilities > 0 ? `-${formatINR(totalLiabilities)}` : "₹0";
+        debtStatEl.style.color = totalLiabilities > 0 ? "#f87171" : "";
       }
       if (idxStatEl) {
         const idxPts = Math.round((currentWealth / Math.max(1, activeTargetAmt)) * 1000);
         idxStatEl.textContent = `${idxPts} PTS`;
         idxStatEl.className = idxPts < 0 ? "font-black text-rose-400" : "font-black text-amber-400";
+        applyNegativeColor(idxStatEl, idxPts);
       }
 
       const topValEl = document.getElementById("tvTargetTopVal");
@@ -2720,7 +2729,6 @@
           : lang === "en" ? `${formatINR(reqDailyActive)}/day` : `${formatINR(reqDailyActive)} / நாள்`;
       }
 
-      // Dynamic AI Suggestion synced with Portfolio & Custom Target Date/Amount
       if (boxAiSugEl) {
         if (allStagesCompleted) {
           boxAiSugEl.innerHTML =
@@ -2811,9 +2819,6 @@
           });
         });
 
-        const predDate = new Date(selYear, selMonthNum - 1 + estMonthsToGoal, 1);
-        const predYear = Math.min(targetYear + 2, predDate.getFullYear());
-        const predMonthLabel = `${monthShortNames[predDate.getMonth()]} '${String(predYear).slice(-2)}`;
         const futureYears = [];
         for (let y = selYear + 1; y <= targetYear; y++) {
           futureYears.push(y);
@@ -2843,7 +2848,6 @@
             : `தற்போதைய நிலை: ${formatINR(currentWealth)} • Stage ${activeStageNum} மஞ்சள் கோடு: ${formatINR(activeTargetAmt)} • இலக்கு தேதி: ${formattedTargetDate}`;
         }
 
-        // Scale chart around currentWealth and activeTargetAmt so the single Yellow Line & Red->Green transition are crystal clear
         const chartCeiling = Math.max(fullFiTarget * 1.1, activeTargetAmt * 1.25, currentWealth * 1.2, 100000);
         const minVal = Math.min(0, ...waypoints.map((w) => w.val), currentWealth < 0 ? currentWealth * 1.45 : 0);
         const maxVal = Math.max(chartCeiling, ...waypoints.map((w) => w.val));
@@ -2905,7 +2909,6 @@
           })
           .join("");
 
-        // Red Zone below ₹0 Baseline when in debt
         const zeroLineHtml =
           minVal < 0
             ? `
@@ -2914,7 +2917,7 @@
               <text x="${plotLeft + 4}" y="${zeroY - 3}" fill="${bearColor}" font-size="7.5" font-weight="900">BASELINE ${formatINR(currentWealth)}</text>
             `
             : "";
-        // Smooth Red -> Green growth trajectory from current portfolio net worth up to Full Target Goal with PART-1..PART-5 nodes
+
         const endSlotX = xForSlot(totalAxisSlots);
         const fullGoalY = yForVal(fullFiTarget);
         let projLineHtml = "";
@@ -2933,7 +2936,6 @@
           `;
         }
 
-        // Plot PART-1, PART-2, PART-3, PART-4, PART-5 markers directly along the Green Growth Trajectory
         const greenStartX = currentWealth < 0 ? crossX : curPt.x;
         const greenStartY = currentWealth < 0 ? zeroY : curPt.y;
         const greenStartVal = Math.max(0, currentWealth);
@@ -3152,16 +3154,6 @@
         }
       }
 
-      const sipSaved = Number(appState.sip.saved) || 0;
-      const sipTarget = Number(appState.sip.target) || 0;
-      const sipPct = sipTarget > 0 ? Math.min(100, Math.round((sipSaved / sipTarget) * 100)) : 0;
-      const sipSavedEl = document.getElementById("sipSavedDisplay");
-      const sipTargetEl = document.getElementById("sipTargetDisplay");
-      const sipFillEl = document.getElementById("sipBarFill");
-      if (sipSavedEl) sipSavedEl.textContent = formatINR(sipSaved);
-      if (sipTargetEl) sipTargetEl.textContent = formatINR(sipTarget);
-      if (sipFillEl) sipFillEl.style.width = `${sipPct}%`;
-
       let score = 15;
       if (agg.dispInc > 0) score += 25;
       if (agg.dispBal >= 0 && agg.dispInc > 0) score += 20;
@@ -3191,10 +3183,16 @@
     function openModal(title, bodyHtml, onSubmit) {
       document.getElementById("modalTitle").textContent = title;
       document.getElementById("modalBody").innerHTML = bodyHtml;
+      const saveBtn = document.getElementById("modalSaveBtn");
+      if (saveBtn) saveBtn.textContent = "Save";
       currentModalSubmit = onSubmit;
       const bd = document.getElementById("actionModalBackdrop");
       bd.classList.remove("hidden");
       bd.classList.add("flex");
+      setTimeout(() => {
+        const firstInput = bd.querySelector("input:not([type='date']):not([type='hidden']), select");
+        if (firstInput) firstInput.focus();
+      }, 40);
     }
 
     function closeModal() {
@@ -3208,6 +3206,9 @@
     document.getElementById("modalCancelBtn").onclick = closeModal;
     document.getElementById("modalSaveBtn").onclick = () => {
       if (typeof currentModalSubmit === "function") currentModalSubmit();
+    };
+    document.getElementById("actionModalBackdrop").onclick = (e) => {
+      if (e.target === document.getElementById("actionModalBackdrop")) closeModal();
     };
 
     function handleQuickAction(action) {
@@ -3245,7 +3246,7 @@
         openModal(
           `வருமானம் சேர் (${dateStr})`,
           `
-          <div><label class="text-xs font-bold">வருமான விவரம் / யாரிடமிருந்து</label><input id="mIncTitle" type="text" placeholder="எ.கா: Salary / Client Payment" /></div>
+          <div><label class="text-xs font-bold">வருமான விவரம் / யாரிடமிருந்து</label><input id="mIncTitle" type="text" placeholder="எ.கா: Acting Driver / Freelance / Algo" /></div>
           <div><label class="text-xs font-bold">தொகை (₹)</label><input id="mIncAmt" type="number" placeholder="5000" /></div>
           <div><label class="text-xs font-bold">தேதி</label><input id="mIncDate" type="date" value="${dateStr}" /></div>
           `,
@@ -3395,7 +3396,7 @@
               <option value="long">Long-Term</option>
             </select>
           </div>
-          <div><label class="text-xs font-bold">Profit இலக்கு பெயர்</label><input id="mProfTitle" type="text" placeholder="எ.கா: Monthly Trading / Side Income" /></div>
+          <div><label class="text-xs font-bold">Profit இலக்கு பெயர்</label><input id="mProfTitle" type="text" placeholder="எ.கா: Algo / Acting Driver / Freelance" /></div>
           <div><label class="text-xs font-bold">Target Profit (₹)</label><input id="mProfTarget" type="number" placeholder="50000" /></div>
           <div><label class="text-xs font-bold">அடைந்தது (₹)</label><input id="mProfAch" type="number" value="0" /></div>
           `,
@@ -3414,36 +3415,109 @@
           }
         );
       } else if (action === "addDebt") {
+        const activeDebts = (appState.debts || []).filter((d) => Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0)) > 0);
+        const debtOptionsHtml = activeDebts
+          .map((d) => {
+            const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
+            return `<option value="${d.id}">${escapeHtml(d.title)} — மீதம்: ${formatINR(rem)} (EMI: ${formatINR(d.emi || 0)})</option>`;
+          })
+          .join("");
+
         openModal(
-          "கடன் / EMI சேர்க்கவும்",
+          "💳 கடன் அடைப்பு & புதிய கடன் பதிவு",
           `
-          <div><label class="text-xs font-bold">கடன் பெயர்</label><input id="mDebtTitle" type="text" placeholder="எ.கா: Personal Loan / Credit Card" /></div>
-          <div><label class="text-xs font-bold">மொத்த கடன் தொகை (₹)</label><input id="mDebtTotal" type="number" placeholder="50000" /></div>
-          <div><label class="text-xs font-bold">ஏற்கனவே கட்டியது (₹)</label><input id="mDebtPaid" type="number" value="0" /></div>
-          <div><label class="text-xs font-bold">மாதாந்திர EMI (Monthly EMI ₹)</label><input id="mDebtEmi" type="number" placeholder="3500" /></div>
           <div>
-            <label class="text-xs font-bold">கடன் Priority வகை (Aggressive / Moderate / Quick)</label>
-            <select id="mDebtPriority">
-              <option value="aggressive">🔥 Aggressive (அக்ரஸிவ் - முதலில் முடிக்க வேண்டியது)</option>
-              <option value="moderate" selected>⚖️ Moderate (மாடரேட் - சீரான EMI)</option>
-              <option value="quick">⚡ Quick (குயிக் - சிறிய &amp; விரைவு கடன்)</option>
+            <label class="text-xs font-bold">செயல்பாடு தேர்வு செய்க</label>
+            <select id="mDebtModeSel">
+              ${activeDebts.length ? `<option value="pay" selected>✅ ஏற்கனவே உள்ள கடனை அடைக்க (Pay Debt / EMI)</option>` : ""}
+              <option value="new" ${!activeDebts.length ? "selected" : ""}>➕ புதிய கடன் / EMI சேர்க்க</option>
             </select>
+          </div>
+
+          <div id="mDebtPaySection" class="${activeDebts.length ? "" : "hidden"} space-y-2.5">
+            <div>
+              <label class="text-xs font-bold">எந்தக் கடனை அடைக்கிறீர்கள்?</label>
+              <select id="mDebtSelectId">${debtOptionsHtml}</select>
+            </div>
+            <div>
+              <label class="text-xs font-bold">அடைக்கும் தொகை (₹)</label>
+              <input id="mDebtPayAmt" type="number" placeholder="3000" />
+            </div>
+            <label class="flex items-center gap-2 text-xs font-bold pt-1 cursor-pointer">
+              <input id="mDebtLogSpendChk" type="checkbox" checked class="!w-4 !h-4" />
+              <span>இதை இந்த மாதச் செலவிலும் (Spend) பதிவு செய்</span>
+            </label>
+          </div>
+
+          <div id="mDebtNewSection" class="${activeDebts.length ? "hidden" : ""} space-y-2.5">
+            <div><label class="text-xs font-bold">கடன் பெயர்</label><input id="mDebtTitle" type="text" placeholder="எ.கா: Personal Loan / Credit Card" /></div>
+            <div><label class="text-xs font-bold">மொத்த கடன் தொகை (₹)</label><input id="mDebtTotal" type="number" placeholder="50000" /></div>
+            <div><label class="text-xs font-bold">ஏற்கனவே கட்டியது (₹)</label><input id="mDebtPaid" type="number" value="0" /></div>
+            <div><label class="text-xs font-bold">மாதாந்திர EMI (Monthly EMI ₹)</label><input id="mDebtEmi" type="number" placeholder="3500" /></div>
+            <div>
+              <label class="text-xs font-bold">கடன் Priority வகை</label>
+              <select id="mDebtPriority">
+                <option value="aggressive">🔥 Aggressive (முதலில் முடிக்க வேண்டியது)</option>
+                <option value="moderate" selected>⚖️ Moderate (சீரான EMI)</option>
+                <option value="quick">⚡ Quick (விரைவு கடன்)</option>
+              </select>
+            </div>
           </div>
           `,
           () => {
-            const title = document.getElementById("mDebtTitle").value.trim();
-            const total = Number(document.getElementById("mDebtTotal").value) || 0;
-            const paid = Number(document.getElementById("mDebtPaid").value) || 0;
-            const emi = Number(document.getElementById("mDebtEmi").value) || 0;
-            const priority = document.getElementById("mDebtPriority").value || "moderate";
-            if (title && total > 0) {
-              appState.debts.push({ id: "debt_" + Date.now(), title, total, paid, emi, priority });
+            const mode = document.getElementById("mDebtModeSel").value;
+            if (mode === "pay") {
+              const debtId = document.getElementById("mDebtSelectId").value;
+              const payAmt = Math.max(0, Number(document.getElementById("mDebtPayAmt").value) || 0);
+              const logToSpend = document.getElementById("mDebtLogSpendChk").checked;
+              const d = (appState.debts || []).find((x) => x.id === debtId);
+              if (d && payAmt > 0) {
+                d.paid = (Number(d.paid) || 0) + payAmt;
+                if (logToSpend) {
+                  const bucket = getMonthBucket(appState, appState.selectedMonth);
+                  bucket.expense.push({
+                    id: "exp_debt_" + Date.now(),
+                    title: `கடன் அடைப்பு: ${d.title}`,
+                    amount: payAmt,
+                    date: dateStr
+                  });
+                }
+              }
+              closeModal();
+              saveState();
+              showToast("கடன் அடைப்பு வெற்றிகரமாகப் பதியப்பட்டது!");
+            } else {
+              const title = document.getElementById("mDebtTitle").value.trim();
+              const total = Number(document.getElementById("mDebtTotal").value) || 0;
+              const paid = Number(document.getElementById("mDebtPaid").value) || 0;
+              const emi = Number(document.getElementById("mDebtEmi").value) || 0;
+              const priority = document.getElementById("mDebtPriority").value || "moderate";
+              if (title && total > 0) {
+                appState.debts.push({ id: "debt_" + Date.now(), title, total, paid, emi, priority });
+              }
+              closeModal();
+              saveState();
+              showToast("புதிய கடன் & EMI சேர்க்கப்பட்டது!");
             }
-            closeModal();
-            saveState();
-            showToast("கடன், EMI & Priority சேர்க்கப்பட்டது!");
           }
         );
+
+        setTimeout(() => {
+          const modeSel = document.getElementById("mDebtModeSel");
+          const paySec = document.getElementById("mDebtPaySection");
+          const newSec = document.getElementById("mDebtNewSection");
+          if (modeSel && paySec && newSec) {
+            modeSel.onchange = () => {
+              if (modeSel.value === "pay") {
+                paySec.classList.remove("hidden");
+                newSec.classList.add("hidden");
+              } else {
+                paySec.classList.add("hidden");
+                newSec.classList.remove("hidden");
+              }
+            };
+          }
+        }, 25);
       } else if (action === "addHolding") {
         const curMkt = appState.activeHoldMarket || "indian";
         const curCat = appState.activeHoldCat || "stocks";
@@ -3473,7 +3547,7 @@
             <div><label class="text-xs font-bold">Invested (₹)</label><input id="mHoldInv" type="number" placeholder="15000" /></div>
             <div><label class="text-xs font-bold">Current (₹)</label><input id="mHoldCur" type="number" placeholder="17500" /></div>
           </div>
-          <div><label class="text-xs font-bold">🚀 Futuristic Plan / Strategy Note</label><input id="mHoldNote" type="text" placeholder="எ.கா: Long-term 2030 AI & Space wealth hold" /></div>
+          <div><label class="text-xs font-bold">🚀 Futuristic Plan / Strategy Note</label><input id="mHoldNote" type="text" placeholder="எ.கா: Long-term 2030 AI & SaaS wealth hold" /></div>
           `,
           () => {
             const market = document.getElementById("mHoldMkt").value || "indian";
@@ -3672,7 +3746,7 @@
               appState.activeHoldCat = h.category;
               closeModal();
               saveState();
-              showToast("Holding அப்டேட் செய்யப்பட்டது!");
+              showToast("Holding புதுப்பிக்கப்பட்டது!");
             }
           );
         }
@@ -3684,6 +3758,7 @@
         const id = delHold.getAttribute("data-del-hold");
         appState.holdings = (appState.holdings || []).filter((x) => x.id !== id);
         saveState();
+        showToast("Holding நீக்கப்பட்டது");
         return;
       }
 
@@ -3713,11 +3788,21 @@
         const id = topupSip.getAttribute("data-topup-sip");
         const s = (appState.sipItems || []).find((x) => x.id === id);
         if (s) {
-          const addAmt = Number(s.installment) || 500;
-          s.invested = (Number(s.invested) || 0) + addAmt;
-          s.currentValue = (Number(s.currentValue) || 0) + addAmt;
-          saveState();
-          showToast(`+${formatINR(addAmt)} added to ${s.name}!`);
+          const defAmt = Number(s.installment) || 1000;
+          openModal(
+            `+ SIP தவணை சேர்: ${s.name}`,
+            `<div><label class="text-xs font-bold">சேர்க்கும் SIP தொகை (₹)</label><input id="mSipAddAmt" type="number" value="${defAmt}" /></div>`,
+            () => {
+              const add = Math.max(0, Number(document.getElementById("mSipAddAmt").value) || 0);
+              if (add > 0) {
+                s.invested = (Number(s.invested) || 0) + add;
+                s.currentValue = (Number(s.currentValue) || 0) + add;
+              }
+              closeModal();
+              saveState();
+              showToast(`+${formatINR(add)} SIP சேர்க்கப்பட்டது!`);
+            }
+          );
         }
         return;
       }
@@ -3728,7 +3813,7 @@
         const s = (appState.sipItems || []).find((x) => x.id === id);
         if (s) {
           openModal(
-            `✏️ My SIP திருத்து: ${s.name}`,
+            `✏️ SIP திருத்து: ${s.name}`,
             `
             <div class="grid grid-cols-2 gap-2">
               <div>
@@ -3752,9 +3837,9 @@
               <div>
                 <label class="text-xs font-bold">Frequency</label>
                 <select id="eSipFreq">
-                  <option value="daily" ${s.frequency === "daily" ? "selected" : ""}>Daily (தினசரி)</option>
-                  <option value="weekly" ${s.frequency === "weekly" ? "selected" : ""}>Weekly (வாராந்திர)</option>
-                  <option value="monthly" ${s.frequency === "monthly" ? "selected" : ""}>Monthly (மாதாந்திர)</option>
+                  <option value="daily" ${s.frequency === "daily" ? "selected" : ""}>Daily</option>
+                  <option value="weekly" ${s.frequency === "weekly" ? "selected" : ""}>Weekly</option>
+                  <option value="monthly" ${s.frequency === "monthly" ? "selected" : ""}>Monthly</option>
                 </select>
               </div>
               <div><label class="text-xs font-bold">SIP தொகை (₹)</label><input id="eSipInst" type="number" value="${Number(s.installment) || 0}" /></div>
@@ -3776,7 +3861,7 @@
               appState.activeSipCat = s.category;
               closeModal();
               saveState();
-              showToast("My SIP அப்டேட் செய்யப்பட்டது!");
+              showToast("SIP புதுப்பிக்கப்பட்டது!");
             }
           );
         }
@@ -3788,245 +3873,29 @@
         const id = delSip.getAttribute("data-del-sip");
         appState.sipItems = (appState.sipItems || []).filter((x) => x.id !== id);
         saveState();
+        showToast("SIP நீக்கப்பட்டது");
         return;
       }
 
-      const cTab = e.target.closest("[data-commit-tab]");
-      if (cTab) {
-        appState.activeCommitTab = cTab.getAttribute("data-commit-tab");
+      const commitTab = e.target.closest("[data-commit-tab]");
+      if (commitTab) {
+        appState.activeCommitTab = commitTab.getAttribute("data-commit-tab");
         renderCommitments();
         return;
       }
 
-      const pTab = e.target.closest("[data-profit-tab]");
-      if (pTab) {
-        appState.activeProfitTab = pTab.getAttribute("data-profit-tab");
+      const profitTab = e.target.closest("[data-profit-tab]");
+      if (profitTab) {
+        appState.activeProfitTab = profitTab.getAttribute("data-profit-tab");
         renderProfitHorizons();
         return;
       }
 
-      const topupCom = e.target.closest("[data-topup-commit]");
-      if (topupCom) {
-        const id = topupCom.getAttribute("data-topup-commit");
-        const item = appState.commitments.find((c) => c.id === id);
-        if (item) {
-          openModal(
-            `Save toward ${item.title}`,
-            `<div><label class="text-xs font-bold">Add Savings (₹)</label><input id="mTopupVal" type="number" placeholder="1000" /></div>`,
-            () => {
-              item.saved = (Number(item.saved) || 0) + (Number(document.getElementById("mTopupVal").value) || 0);
-              if ((Number(item.target) || 0) > 0 && item.saved >= Number(item.target) && !item.completedDate) {
-                const nowD = new Date();
-                const monthsShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-                item.completedDate = `${String(nowD.getDate()).padStart(2, "0")} ${monthsShort[nowD.getMonth()]} ${nowD.getFullYear()}`;
-              }
-              closeModal();
-              saveState();
-              showToast(item.saved >= Number(item.target) ? "🎉 Target Completed & moved to History!" : "Goal savings updated!");
-            }
-          );
-        }
-        return;
-      }
-
-      const delCom = e.target.closest("[data-del-commit]");
-      if (delCom) {
-        const id = delCom.getAttribute("data-del-commit");
-        appState.commitments = appState.commitments.filter((c) => c.id !== id);
-        saveState();
-        return;
-      }
-
-      const fundComp = e.target.closest("[data-fund-comp]");
-      if (fundComp) {
-        const id = fundComp.getAttribute("data-fund-comp");
-        const ym = appState.selectedMonth || TODAY_INFO.ym;
-        const bucket = getMonthBucket(appState, ym);
-        const item = (bucket.compulsory || []).find((c) => c.id === id);
-        if (item) {
-          openModal(
-            `Pending → Done (${ym}): ${item.title}`,
-            `<div><label class="text-xs font-bold">Amount Paid / Covered (₹)</label><input id="mFundCompVal" type="number" value="${Math.max(0, (Number(item.required) || 0) - (Number(item.covered) || 0))}" /></div>`,
-            () => {
-              const val = Number(document.getElementById("mFundCompVal").value) || 0;
-              item.covered = (Number(item.covered) || 0) + val;
-              const dateStr = `${ym}-${String(appState.selectedDay).padStart(2, "0")}`;
-              if (val > 0) {
-                bucket.expense.push({
-                  id: "exp_comp_" + Date.now(),
-                  title: `Compulsory (${ym}): ${item.title}`,
-                  amount: val,
-                  date: dateStr
-                });
-              }
-              if (item.covered >= Number(item.required)) {
-                item.completedDate = dateStr;
-              }
-              closeModal();
-              saveState();
-              showToast(item.covered >= Number(item.required) ? "Done! Merged into Portfolio & History!" : "Pending balance updated!");
-            }
-          );
-        }
-        return;
-      }
-
-      const resetComp = e.target.closest("[data-reset-comp]");
-      if (resetComp) {
-        const id = resetComp.getAttribute("data-reset-comp");
-        const ym = appState.selectedMonth || TODAY_INFO.ym;
-        const bucket = getMonthBucket(appState, ym);
-        const item = (bucket.compulsory || []).find((c) => c.id === id);
-        if (item) {
-          item.covered = 0;
-          item.completedDate = "";
-          saveState();
-          showToast(`${item.title} reset to Pending!`);
-        }
-        return;
-      }
-
-      const delComp = e.target.closest("[data-del-comp]");
-      if (delComp) {
-        const id = delComp.getAttribute("data-del-comp");
-        const ym = appState.selectedMonth || TODAY_INFO.ym;
-        const bucket = getMonthBucket(appState, ym);
-        bucket.compulsory = (bucket.compulsory || []).filter((c) => c.id !== id);
-        saveState();
-        return;
-      }
-
-      const payBill = e.target.closest("[data-pay-bill]");
-      if (payBill) {
-        const id = payBill.getAttribute("data-pay-bill");
-        const bill = (appState.bills || []).find((b) => b.id === id);
-        if (bill && !bill.paid) {
-          bill.paid = true;
-          const dateStr = `${appState.selectedMonth}-${String(appState.selectedDay).padStart(2, "0")}`;
-          const bucket = getMonthBucket(appState, appState.selectedMonth);
-          bucket.expense.push({
-            id: "exp_bill_" + Date.now(),
-            title: `Bill Paid: ${bill.title}`,
-            amount: Number(bill.amount) || 0,
-            date: dateStr
-          });
-          saveState();
-          showToast(`${bill.title} Paid & added to Spend!`);
-        }
-        return;
-      }
-
-      const delBill = e.target.closest("[data-del-bill]");
-      if (delBill) {
-        const id = delBill.getAttribute("data-del-bill");
-        appState.bills = appState.bills.filter((b) => b.id !== id);
-        saveState();
-        return;
-      }
-
-      const topupProf = e.target.closest("[data-topup-profit]");
-      if (topupProf) {
-        const id = topupProf.getAttribute("data-topup-profit");
-        const item = (appState.profitHorizons || []).find((p) => p.id === id);
-        if (item) {
-          openModal(
-            `Profit Achieved: ${item.title}`,
-            `<div><label class="text-xs font-bold">Add Achieved Profit (₹)</label><input id="mProfAddVal" type="number" placeholder="2000" /></div>`,
-            () => {
-              item.achieved = (Number(item.achieved) || 0) + (Number(document.getElementById("mProfAddVal").value) || 0);
-              closeModal();
-              saveState();
-              showToast("Profit progress updated!");
-            }
-          );
-        }
-        return;
-      }
-
-      const delProf = e.target.closest("[data-del-profit]");
-      if (delProf) {
-        const id = delProf.getAttribute("data-del-profit");
-        appState.profitHorizons = appState.profitHorizons.filter((p) => p.id !== id);
-        saveState();
-        return;
-      }
-
-      const payDebt = e.target.closest("[data-pay-debt]");
-      if (payDebt) {
-        const id = payDebt.getAttribute("data-pay-debt");
-        const d = appState.debts.find((x) => x.id === id);
-        if (d) {
-          const defaultPay = Number(d.emi) > 0 ? Number(d.emi) : 1000;
-          openModal(
-            `Pay Debt / EMI: ${d.title}`,
-            `<div><label class="text-xs font-bold">Payment Amount (₹) — Monthly EMI: ${formatINR(d.emi || 0)}</label><input id="mDebtPayVal" type="number" value="${defaultPay}" /></div>`,
-            () => {
-              d.paid = (Number(d.paid) || 0) + (Number(document.getElementById("mDebtPayVal").value) || 0);
-              closeModal();
-              saveState();
-              showToast("Debt / EMI payment recorded!");
-            }
-          );
-        }
-        return;
-      }
-
-      const delDebt = e.target.closest("[data-del-debt]");
-      if (delDebt) {
-        const id = delDebt.getAttribute("data-del-debt");
-        appState.debts = appState.debts.filter((x) => x.id !== id);
-        saveState();
-        return;
-      }
-
-      const editDebt = e.target.closest("[data-edit-debt]");
-      if (editDebt) {
-        const id = editDebt.getAttribute("data-edit-debt");
-        const d = appState.debts.find((x) => x.id === id);
-        if (d) {
-          const curPrio = d.priority || "moderate";
-          openModal(
-            `✏️ கடன் & EMI திருத்து: ${d.title}`,
-            `
-            <div><label class="text-xs font-bold">கடன் பெயர்</label><input id="eDebtTitle" type="text" value="${escapeHtml(d.title)}" /></div>
-            <div><label class="text-xs font-bold">மொத்த கடன் தொகை (₹)</label><input id="eDebtTotal" type="number" value="${Number(d.total) || 0}" /></div>
-            <div><label class="text-xs font-bold">ஏற்கனவே கட்டியது (₹)</label><input id="eDebtPaid" type="number" value="${Number(d.paid) || 0}" /></div>
-            <div><label class="text-xs font-bold">மாதாந்திர EMI (Monthly EMI ₹)</label><input id="eDebtEmi" type="number" value="${Number(d.emi) || 0}" /></div>
-            <div>
-              <label class="text-xs font-bold">Priority வகை (Aggressive / Moderate / Quick)</label>
-              <select id="eDebtPriority">
-                <option value="aggressive" ${curPrio === "aggressive" ? "selected" : ""}>🔥 Aggressive (அக்ரஸிவ்)</option>
-                <option value="moderate" ${curPrio === "moderate" ? "selected" : ""}>⚖️ Moderate (மாடரேட்)</option>
-                <option value="quick" ${curPrio === "quick" ? "selected" : ""}>⚡ Quick (குயிக்)</option>
-              </select>
-            </div>
-            `,
-            () => {
-              d.title = document.getElementById("eDebtTitle").value.trim() || d.title;
-              d.total = Math.max(0, Number(document.getElementById("eDebtTotal").value) || 0);
-              d.paid = Math.max(0, Number(document.getElementById("eDebtPaid").value) || 0);
-              d.emi = Math.max(0, Number(document.getElementById("eDebtEmi").value) || 0);
-              d.priority = document.getElementById("eDebtPriority").value || "moderate";
-              closeModal();
-              saveState();
-              showToast("கடன், EMI & Priority அப்டேட் செய்யப்பட்டது!");
-            }
-          );
-        }
-        return;
-      }
-
-      const cycleDebtPrio = e.target.closest("[data-cycle-debt-prio]");
-      if (cycleDebtPrio) {
-        const id = cycleDebtPrio.getAttribute("data-cycle-debt-prio");
-        const d = appState.debts.find((x) => x.id === id);
-        if (d) {
-          const order = ["aggressive", "moderate", "quick"];
-          const nextIdx = (order.indexOf(d.priority || "moderate") + 1) % order.length;
-          d.priority = order[nextIdx];
-          saveState();
-          showToast(`Priority: ${d.priority.toUpperCase()}`);
-        }
+      const navBtn = e.target.closest("[data-nav]");
+      if (navBtn) {
+        const targetId = navBtn.getAttribute("data-nav");
+        const sec = document.getElementById(targetId);
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
 
@@ -4037,192 +3906,19 @@
         const item = bucket.income.find((x) => x.id === id);
         if (item) {
           openModal(
-            `✏️ வரவு திருத்து (Edit Income)`,
+            `✏️ வரவு திருத்து (${item.title})`,
             `
             <div><label class="text-xs font-bold">வரவு விவரம்</label><input id="eIncTitle" type="text" value="${escapeHtml(item.title)}" /></div>
             <div><label class="text-xs font-bold">தொகை (₹)</label><input id="eIncAmt" type="number" value="${Number(item.amount) || 0}" /></div>
-            <div><label class="text-xs font-bold">தேதி</label><input id="eIncDate" type="date" value="${escapeHtml(item.date || "")}" /></div>
+            <div><label class="text-xs font-bold">தேதி</label><input id="eIncDate" type="date" value="${item.date || `${appState.selectedMonth}-01`}" /></div>
             `,
             () => {
               item.title = document.getElementById("eIncTitle").value.trim() || item.title;
               item.amount = Math.max(0, Number(document.getElementById("eIncAmt").value) || 0);
-              const newDt = document.getElementById("eIncDate").value || item.date;
-              if (newDt && newDt.slice(0, 7) !== appState.selectedMonth) {
-                bucket.income = bucket.income.filter((x) => x.id !== id);
-                item.date = newDt;
-                getMonthBucket(appState, newDt.slice(0, 7)).income.push(item);
-              } else {
-                item.date = newDt;
-              }
+              item.date = document.getElementById("eIncDate").value || item.date;
               closeModal();
               saveState();
-              showToast("வரவு பதிவு திருத்தப்பட்டது!");
-            }
-          );
-        }
-        return;
-      }
-
-      const editExp = e.target.closest("[data-edit-exp]");
-      if (editExp) {
-        const id = editExp.getAttribute("data-edit-exp");
-        const bucket = getMonthBucket(appState, appState.selectedMonth);
-        const item = bucket.expense.find((x) => x.id === id);
-        if (item) {
-          openModal(
-            `✏️ செலவு திருத்து (Edit Spend)`,
-            `
-            <div><label class="text-xs font-bold">செலவு விவரம்</label><input id="eExpTitle" type="text" value="${escapeHtml(item.title)}" /></div>
-            <div><label class="text-xs font-bold">தொகை (₹)</label><input id="eExpAmt" type="number" value="${Number(item.amount) || 0}" /></div>
-            <div><label class="text-xs font-bold">தேதி</label><input id="eExpDate" type="date" value="${escapeHtml(item.date || "")}" /></div>
-            `,
-            () => {
-              item.title = document.getElementById("eExpTitle").value.trim() || item.title;
-              item.amount = Math.max(0, Number(document.getElementById("eExpAmt").value) || 0);
-              const newDt = document.getElementById("eExpDate").value || item.date;
-              if (newDt && newDt.slice(0, 7) !== appState.selectedMonth) {
-                bucket.expense = bucket.expense.filter((x) => x.id !== id);
-                item.date = newDt;
-                getMonthBucket(appState, newDt.slice(0, 7)).expense.push(item);
-              } else {
-                item.date = newDt;
-              }
-              closeModal();
-              saveState();
-              showToast("செலவு பதிவு திருத்தப்பட்டது!");
-            }
-          );
-        }
-        return;
-      }
-
-      const editComp = e.target.closest("[data-edit-comp]");
-      if (editComp) {
-        const id = editComp.getAttribute("data-edit-comp");
-        const ym = appState.selectedMonth || TODAY_INFO.ym;
-        const bucket = getMonthBucket(appState, ym);
-        const item = (bucket.compulsory || []).find((c) => c.id === id);
-        if (item) {
-          openModal(
-            `✏️ கட்டாயத் தேவை திருத்து (${ym})`,
-            `
-            <div><label class="text-xs font-bold">பெயர்</label><input id="eCompTitle" type="text" value="${escapeHtml(item.title)}" /></div>
-            <div><label class="text-xs font-bold">கட்டாயத் தொகை (₹)</label><input id="eCompReq" type="number" value="${Number(item.required) || 0}" /></div>
-            <div><label class="text-xs font-bold">செலுத்திய தொகை (₹)</label><input id="eCompCov" type="number" value="${Number(item.covered) || 0}" /></div>
-            <div><label class="text-xs font-bold">குறிப்பு</label><input id="eCompNote" type="text" value="${escapeHtml(item.dueNote || "")}" /></div>
-            `,
-            () => {
-              item.title = document.getElementById("eCompTitle").value.trim() || item.title;
-              item.required = Math.max(0, Number(document.getElementById("eCompReq").value) || 0);
-              item.covered = Math.max(0, Number(document.getElementById("eCompCov").value) || 0);
-              item.dueNote = document.getElementById("eCompNote").value.trim();
-              item.completedDate = item.covered >= item.required && item.required > 0 ? (item.completedDate || `${ym}-${String(appState.selectedDay).padStart(2, "0")}`) : "";
-              closeModal();
-              saveState();
-              showToast("கட்டாயத் தேவை திருத்தப்பட்டது!");
-            }
-          );
-        }
-        return;
-      }
-
-      const editBill = e.target.closest("[data-edit-bill]");
-      if (editBill) {
-        const id = editBill.getAttribute("data-edit-bill");
-        const bill = (appState.bills || []).find((b) => b.id === id);
-        if (bill) {
-          openModal(
-            `✏️ Bill திருத்து: ${bill.title}`,
-            `
-            <div><label class="text-xs font-bold">Bill பெயர்</label><input id="eBillTitle" type="text" value="${escapeHtml(bill.title)}" /></div>
-            <div><label class="text-xs font-bold">தொகை (₹)</label><input id="eBillAmt" type="number" value="${Number(bill.amount) || 0}" /></div>
-            <div><label class="text-xs font-bold">Due தேதி</label><input id="eBillDate" type="date" value="${escapeHtml(bill.dueDate || "")}" /></div>
-            <label class="flex items-center gap-2 font-bold pt-1">
-              <input id="eBillPaid" type="checkbox" class="!w-auto" ${bill.paid ? "checked" : ""} />
-              <span>Paid (செலுத்தப்பட்டது)</span>
-            </label>
-            `,
-            () => {
-              bill.title = document.getElementById("eBillTitle").value.trim() || bill.title;
-              bill.amount = Math.max(0, Number(document.getElementById("eBillAmt").value) || 0);
-              bill.dueDate = document.getElementById("eBillDate").value || bill.dueDate;
-              bill.paid = document.getElementById("eBillPaid").checked;
-              closeModal();
-              saveState();
-              showToast("Bill விவரம் திருத்தப்பட்டது!");
-            }
-          );
-        }
-        return;
-      }
-
-      const editCommit = e.target.closest("[data-edit-commit]");
-      if (editCommit) {
-        const id = editCommit.getAttribute("data-edit-commit");
-        const item = (appState.commitments || []).find((c) => c.id === id);
-        if (item) {
-          openModal(
-            `✏️ இலக்கு திருத்து (Edit Goal)`,
-            `
-            <div>
-              <label class="text-xs font-bold">பிரிவு (Horizon)</label>
-              <select id="eGoalHorizon">
-                <option value="short" ${item.horizon === "short" ? "selected" : ""}>Short-Term</option>
-                <option value="mid" ${item.horizon === "mid" ? "selected" : ""}>Mid-Term</option>
-                <option value="long" ${item.horizon === "long" ? "selected" : ""}>Long-Term</option>
-              </select>
-            </div>
-            <div><label class="text-xs font-bold">இலக்கு பெயர்</label><input id="eGoalTitle" type="text" value="${escapeHtml(item.title)}" /></div>
-            <div><label class="text-xs font-bold">இலக்கு தொகை (₹)</label><input id="eGoalTarget" type="number" value="${Number(item.target) || 0}" /></div>
-            <div><label class="text-xs font-bold">சேமித்தது (₹)</label><input id="eGoalSaved" type="number" value="${Number(item.saved) || 0}" /></div>
-            <div><label class="text-xs font-bold">கால அளவு</label><input id="eGoalTime" type="text" value="${escapeHtml(item.timeline || "")}" /></div>
-            `,
-            () => {
-              item.horizon = document.getElementById("eGoalHorizon").value;
-              item.title = document.getElementById("eGoalTitle").value.trim() || item.title;
-              item.target = Math.max(0, Number(document.getElementById("eGoalTarget").value) || 0);
-              item.saved = Math.max(0, Number(document.getElementById("eGoalSaved").value) || 0);
-              item.timeline = document.getElementById("eGoalTime").value.trim();
-              item.completedDate = item.target > 0 && item.saved >= item.target ? (item.completedDate || TODAY_INFO.full) : "";
-              appState.activeCommitTab = item.horizon;
-              closeModal();
-              saveState();
-              showToast("இலக்கு விவரம் திருத்தப்பட்டது!");
-            }
-          );
-        }
-        return;
-      }
-
-      const editProfit = e.target.closest("[data-edit-profit]");
-      if (editProfit) {
-        const id = editProfit.getAttribute("data-edit-profit");
-        const item = (appState.profitHorizons || []).find((p) => p.id === id);
-        if (item) {
-          openModal(
-            `✏️ Profit இலக்கு திருத்து`,
-            `
-            <div>
-              <label class="text-xs font-bold">பிரிவு</label>
-              <select id="eProfHorizon">
-                <option value="short" ${item.horizon === "short" ? "selected" : ""}>Short-Term</option>
-                <option value="mid" ${item.horizon === "mid" ? "selected" : ""}>Mid-Term</option>
-                <option value="long" ${item.horizon === "long" ? "selected" : ""}>Long-Term</option>
-              </select>
-            </div>
-            <div><label class="text-xs font-bold">Profit இலக்கு பெயர்</label><input id="eProfTitle" type="text" value="${escapeHtml(item.title)}" /></div>
-            <div><label class="text-xs font-bold">Target Profit (₹)</label><input id="eProfTarget" type="number" value="${Number(item.target) || 0}" /></div>
-            <div><label class="text-xs font-bold">அடைந்தது (₹)</label><input id="eProfAch" type="number" value="${Number(item.achieved) || 0}" /></div>
-            `,
-            () => {
-              item.horizon = document.getElementById("eProfHorizon").value;
-              item.title = document.getElementById("eProfTitle").value.trim() || item.title;
-              item.target = Math.max(0, Number(document.getElementById("eProfTarget").value) || 0);
-              item.achieved = Math.max(0, Number(document.getElementById("eProfAch").value) || 0);
-              appState.activeProfitTab = item.horizon;
-              closeModal();
-              saveState();
-              showToast("Profit இலக்கு திருத்தப்பட்டது!");
+              showToast("வரவு புதுப்பிக்கப்பட்டது!");
             }
           );
         }
@@ -4235,6 +3931,33 @@
         const bucket = getMonthBucket(appState, appState.selectedMonth);
         bucket.income = bucket.income.filter((x) => x.id !== id);
         saveState();
+        showToast("வரவு நீக்கப்பட்டது");
+        return;
+      }
+
+      const editExp = e.target.closest("[data-edit-exp]");
+      if (editExp) {
+        const id = editExp.getAttribute("data-edit-exp");
+        const bucket = getMonthBucket(appState, appState.selectedMonth);
+        const item = bucket.expense.find((x) => x.id === id);
+        if (item) {
+          openModal(
+            `✏️ செலவு திருத்து (${item.title})`,
+            `
+            <div><label class="text-xs font-bold">செலவு விவரம்</label><input id="eExpTitle" type="text" value="${escapeHtml(item.title)}" /></div>
+            <div><label class="text-xs font-bold">தொகை (₹)</label><input id="eExpAmt" type="number" value="${Number(item.amount) || 0}" /></div>
+            <div><label class="text-xs font-bold">தேதி</label><input id="eExpDate" type="date" value="${item.date || `${appState.selectedMonth}-01`}" /></div>
+            `,
+            () => {
+              item.title = document.getElementById("eExpTitle").value.trim() || item.title;
+              item.amount = Math.max(0, Number(document.getElementById("eExpAmt").value) || 0);
+              item.date = document.getElementById("eExpDate").value || item.date;
+              closeModal();
+              saveState();
+              showToast("செலவு புதுப்பிக்கப்பட்டது!");
+            }
+          );
+        }
         return;
       }
 
@@ -4244,31 +3967,422 @@
         const bucket = getMonthBucket(appState, appState.selectedMonth);
         bucket.expense = bucket.expense.filter((x) => x.id !== id);
         saveState();
+        showToast("செலவு நீக்கப்பட்டது");
         return;
       }
 
-      const navBtn = e.target.closest("[data-nav]");
-      if (navBtn) {
-        const targetId = navBtn.getAttribute("data-nav");
-        const el = document.getElementById(targetId);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      const payBill = e.target.closest("[data-pay-bill]");
+      if (payBill) {
+        const id = payBill.getAttribute("data-pay-bill");
+        const b = appState.bills.find((x) => x.id === id);
+        if (b && !b.paid) {
+          b.paid = true;
+          const dateStr = `${appState.selectedMonth}-${String(appState.selectedDay).padStart(2, "0")}`;
+          const bucket = getMonthBucket(appState, appState.selectedMonth);
+          bucket.expense.push({ id: "exp_bill_" + Date.now(), title: `Bill: ${b.title}`, amount: Number(b.amount) || 0, date: dateStr });
+          saveState();
+          showToast(`${b.title} Paid & Recorded in Spend!`);
+        }
+        return;
+      }
+
+      const editBill = e.target.closest("[data-edit-bill]");
+      if (editBill) {
+        const id = editBill.getAttribute("data-edit-bill");
+        const b = appState.bills.find((x) => x.id === id);
+        if (b) {
+          openModal(
+            `✏️ Bill திருத்து (${b.title})`,
+            `
+            <div><label class="text-xs font-bold">Bill பெயர்</label><input id="eBillTitle" type="text" value="${escapeHtml(b.title)}" /></div>
+            <div><label class="text-xs font-bold">தொகை (₹)</label><input id="eBillAmt" type="number" value="${Number(b.amount) || 0}" /></div>
+            <div><label class="text-xs font-bold">Due தேதி</label><input id="eBillDate" type="date" value="${b.dueDate || TODAY_INFO.full}" /></div>
+            <div>
+              <label class="text-xs font-bold">நிலை (Status)</label>
+              <select id="eBillPaid">
+                <option value="false" ${!b.paid ? "selected" : ""}>Unpaid</option>
+                <option value="true" ${b.paid ? "selected" : ""}>Paid</option>
+              </select>
+            </div>
+            `,
+            () => {
+              b.title = document.getElementById("eBillTitle").value.trim() || b.title;
+              b.amount = Math.max(0, Number(document.getElementById("eBillAmt").value) || 0);
+              b.dueDate = document.getElementById("eBillDate").value || b.dueDate;
+              b.paid = document.getElementById("eBillPaid").value === "true";
+              closeModal();
+              saveState();
+              showToast("Bill புதுப்பிக்கப்பட்டது!");
+            }
+          );
+        }
+        return;
+      }
+
+      const delBill = e.target.closest("[data-del-bill]");
+      if (delBill) {
+        const id = delBill.getAttribute("data-del-bill");
+        appState.bills = appState.bills.filter((x) => x.id !== id);
+        saveState();
+        showToast("Bill நீக்கப்பட்டது");
+        return;
+      }
+
+      const editComp = e.target.closest("[data-edit-comp]");
+      if (editComp) {
+        const id = editComp.getAttribute("data-edit-comp");
+        const ym = appState.selectedMonth || TODAY_INFO.ym;
+        const bucket = getMonthBucket(appState, ym);
+        const c = (bucket.compulsory || []).find((x) => x.id === id);
+        if (c) {
+          openModal(
+            `✏️ கட்டாயத் தேவை திருத்து (${c.title})`,
+            `
+            <div><label class="text-xs font-bold">கட்டாயத் தேவை பெயர்</label><input id="eCompTitle" type="text" value="${escapeHtml(c.title)}" /></div>
+            <div><label class="text-xs font-bold">கட்டாயத் தொகை (₹)</label><input id="eCompReq" type="number" value="${Number(c.required) || 0}" /></div>
+            <div><label class="text-xs font-bold">செலுத்திய தொகை (₹)</label><input id="eCompCov" type="number" value="${Number(c.covered) || 0}" /></div>
+            <div><label class="text-xs font-bold">குறிப்பு</label><input id="eCompNote" type="text" value="${escapeHtml(c.dueNote || "")}" /></div>
+            `,
+            () => {
+              c.title = document.getElementById("eCompTitle").value.trim() || c.title;
+              c.required = Math.max(0, Number(document.getElementById("eCompReq").value) || 0);
+              c.covered = Math.max(0, Number(document.getElementById("eCompCov").value) || 0);
+              c.dueNote = document.getElementById("eCompNote").value.trim();
+              if (c.covered >= c.required && c.required > 0 && !c.completedDate) {
+                c.completedDate = `${ym}-${String(appState.selectedDay).padStart(2, "0")}`;
+              } else if (c.covered < c.required) {
+                c.completedDate = "";
+              }
+              closeModal();
+              saveState();
+              showToast("கட்டாயத் தேவை புதுப்பிக்கப்பட்டது!");
+            }
+          );
+        }
+        return;
+      }
+
+      const fundComp = e.target.closest("[data-fund-comp]");
+      if (fundComp) {
+        const id = fundComp.getAttribute("data-fund-comp");
+        const ym = appState.selectedMonth || TODAY_INFO.ym;
+        const bucket = getMonthBucket(appState, ym);
+        const c = (bucket.compulsory || []).find((x) => x.id === id);
+        if (c) {
+          const rem = Math.max(0, (Number(c.required) || 0) - (Number(c.covered) || 0));
+          const dateStr = `${ym}-${String(appState.selectedDay).padStart(2, "0")}`;
+          openModal(
+            `${c.title} — நிலை தேர்வு (Pending / Done)`,
+            `
+            <div>
+              <label class="text-xs font-bold">நிலை தேர்வு செய்க</label>
+              <select id="mCompStatusSel">
+                <option value="done">✅ Done (முழுத் தொகையும் செலுத்தி முடித்துவிடு — ${formatINR(rem)})</option>
+                <option value="partial">⏳ Pending (பகுதித் தொகை மட்டும் செலுத்து)</option>
+              </select>
+            </div>
+            <div id="mCompPartialWrap" class="hidden">
+              <label class="text-xs font-bold">இப்போது செலுத்தும் தொகை (₹)</label>
+              <input id="mCompAddAmt" type="number" value="${rem}" />
+            </div>
+            `,
+            () => {
+              const mode = document.getElementById("mCompStatusSel").value;
+              const add = mode === "done" ? rem : Math.max(0, Number(document.getElementById("mCompAddAmt").value) || 0);
+              if (add > 0) {
+                c.covered = (Number(c.covered) || 0) + add;
+                bucket.expense.push({
+                  id: "exp_comp_" + Date.now(),
+                  title: `Compulsory (${ym}): ${c.title}`,
+                  amount: add,
+                  date: dateStr
+                });
+              }
+              if ((Number(c.covered) || 0) >= (Number(c.required) || 0)) {
+                c.completedDate = dateStr;
+              }
+              closeModal();
+              saveState();
+              showToast((Number(c.covered) || 0) >= (Number(c.required) || 0) ? "Done! Portfolio-வில் இணைக்கப்பட்டது ✓" : "பகுதித் தொகை சேர்க்கப்பட்டது!");
+            }
+          );
+          setTimeout(() => {
+            const sel = document.getElementById("mCompStatusSel");
+            const wrap = document.getElementById("mCompPartialWrap");
+            if (sel && wrap) {
+              sel.onchange = () => {
+                if (sel.value === "partial") wrap.classList.remove("hidden");
+                else wrap.classList.add("hidden");
+              };
+            }
+          }, 20);
+        }
+        return;
+      }
+
+      const resetComp = e.target.closest("[data-reset-comp]");
+      if (resetComp) {
+        const id = resetComp.getAttribute("data-reset-comp");
+        const ym = appState.selectedMonth || TODAY_INFO.ym;
+        const bucket = getMonthBucket(appState, ym);
+        const c = (bucket.compulsory || []).find((x) => x.id === id);
+        if (c) {
+          c.covered = 0;
+          c.completedDate = "";
+          saveState();
+          showToast("மீண்டும் Pending நிலைக்கு மாற்றப்பட்டது");
+        }
+        return;
+      }
+
+      const delComp = e.target.closest("[data-del-comp]");
+      if (delComp) {
+        const id = delComp.getAttribute("data-del-comp");
+        const ym = appState.selectedMonth || TODAY_INFO.ym;
+        const bucket = getMonthBucket(appState, ym);
+        bucket.compulsory = (bucket.compulsory || []).filter((x) => x.id !== id);
+        saveState();
+        showToast("கட்டாயத் தேவை நீக்கப்பட்டது");
+        return;
+      }
+
+      const editCommit = e.target.closest("[data-edit-commit]");
+      if (editCommit) {
+        const id = editCommit.getAttribute("data-edit-commit");
+        const c = appState.commitments.find((x) => x.id === id);
+        if (c) {
+          openModal(
+            `✏️ இலக்கு திருத்து (${c.title})`,
+            `
+            <div>
+              <label class="text-xs font-bold">பிரிவு (Horizon)</label>
+              <select id="eGoalHorizon">
+                <option value="short" ${c.horizon === "short" ? "selected" : ""}>Short-Term</option>
+                <option value="mid" ${c.horizon === "mid" ? "selected" : ""}>Mid-Term</option>
+                <option value="long" ${c.horizon === "long" ? "selected" : ""}>Long-Term</option>
+              </select>
+            </div>
+            <div><label class="text-xs font-bold">இலக்கு பெயர்</label><input id="eGoalTitle" type="text" value="${escapeHtml(c.title)}" /></div>
+            <div><label class="text-xs font-bold">இலக்கு தொகை (₹)</label><input id="eGoalTarget" type="number" value="${Number(c.target) || 0}" /></div>
+            <div><label class="text-xs font-bold">சேமித்தது (₹)</label><input id="eGoalSaved" type="number" value="${Number(c.saved) || 0}" /></div>
+            <div><label class="text-xs font-bold">கால அளவு</label><input id="eGoalTime" type="text" value="${escapeHtml(c.timeline || "")}" /></div>
+            `,
+            () => {
+              c.horizon = document.getElementById("eGoalHorizon").value || c.horizon;
+              c.title = document.getElementById("eGoalTitle").value.trim() || c.title;
+              c.target = Math.max(0, Number(document.getElementById("eGoalTarget").value) || 0);
+              c.saved = Math.max(0, Number(document.getElementById("eGoalSaved").value) || 0);
+              c.timeline = document.getElementById("eGoalTime").value.trim();
+              if (c.saved >= c.target && c.target > 0 && !c.completedDate) {
+                c.completedDate = `${appState.selectedMonth}-${String(appState.selectedDay).padStart(2, "0")}`;
+              } else if (c.saved < c.target) {
+                c.completedDate = "";
+              }
+              appState.activeCommitTab = c.horizon;
+              closeModal();
+              saveState();
+              showToast("இலக்கு புதுப்பிக்கப்பட்டது!");
+            }
+          );
+        }
+        return;
+      }
+
+      const topupCommit = e.target.closest("[data-topup-commit]");
+      if (topupCommit) {
+        const id = topupCommit.getAttribute("data-topup-commit");
+        const c = appState.commitments.find((x) => x.id === id);
+        if (c) {
+          const rem = Math.max(0, (Number(c.target) || 0) - (Number(c.saved) || 0));
+          openModal(
+            `Save to: ${c.title}`,
+            `<div><label class="text-xs font-bold">சேமிப்புத் தொகை (₹)</label><input id="mGoalSaveAmt" type="number" value="${rem}" /></div>`,
+            () => {
+              const add = Number(document.getElementById("mGoalSaveAmt").value) || 0;
+              if (add > 0) c.saved = (Number(c.saved) || 0) + add;
+              const isDone = (Number(c.saved) || 0) >= (Number(c.target) || 0) && (Number(c.target) || 0) > 0;
+              if (isDone && !c.completedDate) {
+                c.completedDate = `${appState.selectedMonth}-${String(appState.selectedDay).padStart(2, "0")}`;
+              }
+              closeModal();
+              saveState();
+              showToast(isDone ? "🏆 இலக்கு முடிந்து History-இல் சேர்க்கப்பட்டது!" : "இலக்கு சேமிப்பு உயர்த்தப்பட்டது!");
+            }
+          );
+        }
+        return;
+      }
+
+      const delCommit = e.target.closest("[data-del-commit]");
+      if (delCommit) {
+        const id = delCommit.getAttribute("data-del-commit");
+        appState.commitments = appState.commitments.filter((x) => x.id !== id);
+        saveState();
+        showToast("இலக்கு நீக்கப்பட்டது");
+        return;
+      }
+
+      const editProfit = e.target.closest("[data-edit-profit]");
+      if (editProfit) {
+        const id = editProfit.getAttribute("data-edit-profit");
+        const p = appState.profitHorizons.find((x) => x.id === id);
+        if (p) {
+          openModal(
+            `✏️ Profit இலக்கு திருத்து (${p.title})`,
+            `
+            <div>
+              <label class="text-xs font-bold">பிரிவு</label>
+              <select id="eProfHorizon">
+                <option value="short" ${p.horizon === "short" ? "selected" : ""}>Short-Term</option>
+                <option value="mid" ${p.horizon === "mid" ? "selected" : ""}>Mid-Term</option>
+                <option value="long" ${p.horizon === "long" ? "selected" : ""}>Long-Term</option>
+              </select>
+            </div>
+            <div><label class="text-xs font-bold">Profit இலக்கு பெயர்</label><input id="eProfTitle" type="text" value="${escapeHtml(p.title)}" /></div>
+            <div><label class="text-xs font-bold">Target Profit (₹)</label><input id="eProfTarget" type="number" value="${Number(p.target) || 0}" /></div>
+            <div><label class="text-xs font-bold">அடைந்தது (₹)</label><input id="eProfAch" type="number" value="${Number(p.achieved) || 0}" /></div>
+            `,
+            () => {
+              p.horizon = document.getElementById("eProfHorizon").value || p.horizon;
+              p.title = document.getElementById("eProfTitle").value.trim() || p.title;
+              p.target = Math.max(0, Number(document.getElementById("eProfTarget").value) || 0);
+              p.achieved = Math.max(0, Number(document.getElementById("eProfAch").value) || 0);
+              appState.activeProfitTab = p.horizon;
+              closeModal();
+              saveState();
+              showToast("Profit இலக்கு புதுப்பிக்கப்பட்டது!");
+            }
+          );
+        }
+        return;
+      }
+
+      const topupProfit = e.target.closest("[data-topup-profit]");
+      if (topupProfit) {
+        const id = topupProfit.getAttribute("data-topup-profit");
+        const p = appState.profitHorizons.find((x) => x.id === id);
+        if (p) {
+          openModal(
+            `Profit Achieved: ${p.title}`,
+            `<div><label class="text-xs font-bold">புதிய Profit தொகை (₹)</label><input id="mProfAddAmt" type="number" placeholder="5000" /></div>`,
+            () => {
+              const add = Number(document.getElementById("mProfAddAmt").value) || 0;
+              if (add > 0) p.achieved = (Number(p.achieved) || 0) + add;
+              closeModal();
+              saveState();
+              showToast("Profit பதிவு செய்யப்பட்டது!");
+            }
+          );
+        }
+        return;
+      }
+
+      const delProfit = e.target.closest("[data-del-profit]");
+      if (delProfit) {
+        const id = delProfit.getAttribute("data-del-profit");
+        appState.profitHorizons = appState.profitHorizons.filter((x) => x.id !== id);
+        saveState();
+        showToast("Profit இலக்கு நீக்கப்பட்டது");
+        return;
+      }
+
+      const editDebt = e.target.closest("[data-edit-debt]");
+      if (editDebt) {
+        const id = editDebt.getAttribute("data-edit-debt");
+        const d = appState.debts.find((x) => x.id === id);
+        if (d) {
+          const curPrio = d.priority || "moderate";
+          openModal(
+            `✏️ கடன் & EMI திருத்து (${d.title})`,
+            `
+            <div><label class="text-xs font-bold">கடன் பெயர்</label><input id="eDebtTitle" type="text" value="${escapeHtml(d.title)}" /></div>
+            <div><label class="text-xs font-bold">மொத்த கடன் தொகை (₹)</label><input id="eDebtTotal" type="number" value="${Number(d.total) || 0}" /></div>
+            <div><label class="text-xs font-bold">கட்டிய தொகை (₹)</label><input id="eDebtPaid" type="number" value="${Number(d.paid) || 0}" /></div>
+            <div><label class="text-xs font-bold">மாதாந்திர EMI (Monthly EMI ₹)</label><input id="eDebtEmi" type="number" value="${Number(d.emi) || 0}" /></div>
+            <div>
+              <label class="text-xs font-bold">கடன் Priority வகை</label>
+              <select id="eDebtPrio">
+                <option value="aggressive" ${curPrio === "aggressive" ? "selected" : ""}>🔥 Aggressive</option>
+                <option value="moderate" ${curPrio === "moderate" ? "selected" : ""}>⚖️ Moderate</option>
+                <option value="quick" ${curPrio === "quick" ? "selected" : ""}>⚡ Quick</option>
+              </select>
+            </div>
+            `,
+            () => {
+              d.title = document.getElementById("eDebtTitle").value.trim() || d.title;
+              d.total = Math.max(0, Number(document.getElementById("eDebtTotal").value) || 0);
+              d.paid = Math.max(0, Number(document.getElementById("eDebtPaid").value) || 0);
+              d.emi = Math.max(0, Number(document.getElementById("eDebtEmi").value) || 0);
+              d.priority = document.getElementById("eDebtPrio").value || "moderate";
+              closeModal();
+              saveState();
+              showToast("கடன் & EMI புதுப்பிக்கப்பட்டது!");
+            }
+          );
+        }
+        return;
+      }
+
+      const cycleDebtPrio = e.target.closest("[data-cycle-debt-prio]");
+      if (cycleDebtPrio) {
+        const id = cycleDebtPrio.getAttribute("data-cycle-debt-prio");
+        const d = appState.debts.find((x) => x.id === id);
+        if (d) {
+          const order = ["aggressive", "moderate", "quick"];
+          const cur = d.priority || "moderate";
+          d.priority = order[(order.indexOf(cur) + 1) % order.length];
+          saveState();
+          showToast(`Priority: ${d.priority.toUpperCase()}`);
+        }
+        return;
+      }
+
+      const payDebt = e.target.closest("[data-pay-debt]");
+      if (payDebt) {
+        const id = payDebt.getAttribute("data-pay-debt");
+        const d = appState.debts.find((x) => x.id === id);
+        if (d) {
+          const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
+          openModal(
+            `Pay Debt: ${d.title}`,
+            `<div><label class="text-xs font-bold">கட்ட வேண்டிய தொகை (₹)</label><input id="mDebtPayAmt" type="number" value="${rem}" /></div>`,
+            () => {
+              const add = Number(document.getElementById("mDebtPayAmt").value) || 0;
+              if (add > 0) d.paid = (Number(d.paid) || 0) + add;
+              closeModal();
+              saveState();
+              showToast("கடன் தவணை செலுத்தப்பட்டது!");
+            }
+          );
+        }
+        return;
+      }
+
+      const delDebt = e.target.closest("[data-del-debt]");
+      if (delDebt) {
+        const id = delDebt.getAttribute("data-del-debt");
+        appState.debts = appState.debts.filter((x) => x.id !== id);
+        saveState();
+        showToast("கடன் பதிவு நீக்கப்பட்டது");
+        return;
       }
     });
 
     document.getElementById("editOverviewBtn").onclick = () => {
-      const ov = appState.manualOverview;
+      const ov = appState.manualOverview || {};
+      const agg = getAggregates();
       openModal(
         "Portfolio Overview திருத்து",
         `
-        <label class="flex items-center gap-2 font-bold">
-          <input id="mOvEnable" type="checkbox" class="!w-auto" ${ov.enabled ? "checked" : ""} />
-          <span>Manual Override பயன்படுத்து (Auto-Sum-க்கு பதிலாக)</span>
-        </label>
-        <div><label class="text-xs font-bold">நிகர கையிருப்பு (₹)</label><input id="mOvBal" type="number" value="${ov.balance || 0}" /></div>
-        <div><label class="text-xs font-bold">மொத்த வருமானம் (₹)</label><input id="mOvInc" type="number" value="${ov.income || 0}" /></div>
-        <div><label class="text-xs font-bold">மொத்த செலவு (₹)</label><input id="mOvExp" type="number" value="${ov.expense || 0}" /></div>
-        <div><label class="text-xs font-bold">மொத்த முதலீடு (₹)</label><input id="mOvInv" type="number" value="${ov.invest || 0}" /></div>
-        <div><label class="text-xs font-bold">மொத்த கடன் (₹)</label><input id="mOvDebt" type="number" value="${ov.debt || 0}" /></div>
+        <div class="flex items-center justify-between bg-purple-600/15 p-2.5 rounded-xl">
+          <span class="font-bold">Manual Override Mode</span>
+          <input id="mOvEnable" type="checkbox" class="!w-5 !h-5" ${ov.enabled ? "checked" : ""} />
+        </div>
+        <div><label class="text-xs font-bold">நிகர கையிருப்பு (Net Balance ₹)</label><input id="mOvBal" type="number" value="${ov.enabled ? ov.balance : agg.dispBal}" /></div>
+        <div><label class="text-xs font-bold">மொத்த வருமானம் (₹)</label><input id="mOvInc" type="number" value="${ov.enabled ? ov.income : agg.dispInc}" /></div>
+        <div><label class="text-xs font-bold">மொத்த செலவு (₹)</label><input id="mOvExp" type="number" value="${ov.enabled ? ov.expense : agg.dispExp}" /></div>
+        <div><label class="text-xs font-bold">முதலீடு (₹)</label><input id="mOvInv" type="number" value="${ov.enabled ? ov.invest : agg.dispInv}" /></div>
+        <div><label class="text-xs font-bold">கடன் (₹)</label><input id="mOvDebt" type="number" value="${ov.enabled ? ov.debt : agg.dispDebt}" /></div>
         `,
         () => {
           appState.manualOverview = {
@@ -4281,46 +4395,55 @@
           };
           closeModal();
           saveState();
-          showToast("Portfolio Overview updated!");
+          showToast("Portfolio Overview புதுப்பிக்கப்பட்டது!");
         }
       );
     };
 
-    function shiftMonth(delta) {
+    document.getElementById("calMonthSelect").onchange = (e) => {
+      const yr = (appState.selectedMonth || TODAY_INFO.ym).slice(0, 4);
+      appState.selectedMonth = `${yr}-${e.target.value}`;
+      saveState();
+    };
+
+    document.getElementById("calYearSelect").onchange = (e) => {
+      const mo = (appState.selectedMonth || TODAY_INFO.ym).slice(5, 7);
+      appState.selectedMonth = `${e.target.value}-${mo}`;
+      saveState();
+    };
+
+    document.getElementById("prevMonthBtn").onclick = () => {
       const [yStr, mStr] = (appState.selectedMonth || TODAY_INFO.ym).split("-");
-      let y = Number(yStr) || 2026;
-      let m = (Number(mStr) || 11) + delta;
+      let y = Number(yStr);
+      let m = Number(mStr) - 1;
       if (m < 1) {
         m = 12;
         y -= 1;
-      } else if (m > 12) {
+      }
+      appState.selectedMonth = `${y}-${String(m).padStart(2, "0")}`;
+      saveState();
+    };
+
+    document.getElementById("nextMonthBtn").onclick = () => {
+      const [yStr, mStr] = (appState.selectedMonth || TODAY_INFO.ym).split("-");
+      let y = Number(yStr);
+      let m = Number(mStr) + 1;
+      if (m > 12) {
         m = 1;
         y += 1;
       }
       appState.selectedMonth = `${y}-${String(m).padStart(2, "0")}`;
       saveState();
-    }
+    };
 
-    document.getElementById("prevMonthBtn").onclick = () => shiftMonth(-1);
-    document.getElementById("nextMonthBtn").onclick = () => shiftMonth(1);
-    document.getElementById("calMonthSelect").onchange = (e) => {
-      const y = (appState.selectedMonth || TODAY_INFO.ym).split("-")[0];
-      appState.selectedMonth = `${y}-${e.target.value}`;
-      saveState();
-    };
-    document.getElementById("calYearSelect").onchange = (e) => {
-      const m = (appState.selectedMonth || TODAY_INFO.ym).split("-")[1];
-      appState.selectedMonth = `${e.target.value}-${m}`;
-      saveState();
-    };
     document.getElementById("clearSelectedDayBtn").onclick = () => {
       const key = `${appState.selectedMonth}-${String(appState.selectedDay).padStart(2, "0")}`;
       delete appState.dayLogs[key];
       const bucket = getMonthBucket(appState, appState.selectedMonth);
-      bucket.income = bucket.income.filter((x) => x.date !== key);
-      bucket.expense = bucket.expense.filter((x) => x.date !== key);
+      bucket.income = bucket.income.filter((x) => !(x.date === key && x.fromDayLog));
+      bucket.expense = bucket.expense.filter((x) => !(x.date === key && x.fromDayLog));
       saveState();
-      showToast(`${key} cleared!`);
+      showToast(`${key} பதிவு நீக்கப்பட்டது`);
     };
 
     let calcBuffer = "";
@@ -4331,18 +4454,21 @@
           calcBuffer = "";
           document.getElementById("calcExpr").textContent = "0";
           document.getElementById("calcResult").textContent = "0";
-        } else if (val === "=") {
-          try {
-            const safeExpr = calcBuffer.replace(/[^0-9+\-*/.]/g, "");
-            const res = Function(`"use strict"; return (${safeExpr || 0})`)();
-            document.getElementById("calcResult").textContent = Number.isFinite(res) ? res.toLocaleString("en-IN") : "0";
-          } catch {
-            document.getElementById("calcResult").textContent = "Error";
-          }
-        } else {
-          calcBuffer += val;
-          document.getElementById("calcExpr").textContent = calcBuffer;
+          return;
         }
+        if (val === "=") {
+          try {
+            const sanitized = calcBuffer.replace(/[^0-9+\-*/.]/g, "");
+            if (!sanitized) return;
+            const res = Function(`"use strict"; return (${sanitized})`)();
+            document.getElementById("calcResult").textContent = Number.isFinite(res) ? Math.round(res * 100) / 100 : "Err";
+          } catch {
+            document.getElementById("calcResult").textContent = "Err";
+          }
+          return;
+        }
+        calcBuffer += val;
+        document.getElementById("calcExpr").textContent = calcBuffer;
       };
     });
 
@@ -4354,19 +4480,23 @@
     document.getElementById("langToggleBtn").onclick = () => {
       appState.lang = appState.lang === "ta" ? "en" : "ta";
       saveState();
+      showToast(appState.lang === "ta" ? "மொழி: தமிழ்" : "Language: English");
     };
 
-    const profileModal = document.getElementById("profileModalBackdrop");
+    const profileBackdrop = document.getElementById("profileModalBackdrop");
     document.getElementById("openProfileBtn").onclick = () => {
-      profileModal.classList.remove("hidden");
-      profileModal.classList.add("flex");
+      profileBackdrop.classList.remove("hidden");
+      profileBackdrop.classList.add("flex");
     };
     const closeProfileModal = () => {
-      profileModal.classList.add("hidden");
-      profileModal.classList.remove("flex");
+      profileBackdrop.classList.add("hidden");
+      profileBackdrop.classList.remove("flex");
     };
     document.getElementById("closeProfileModalBtn").onclick = closeProfileModal;
     document.getElementById("profileCancelBtn").onclick = closeProfileModal;
+    profileBackdrop.onclick = (e) => {
+      if (e.target === profileBackdrop) closeProfileModal();
+    };
 
     document.getElementById("photoUploadInput").onchange = (e) => {
       const file = e.target.files && e.target.files[0];
@@ -4375,7 +4505,7 @@
       reader.onload = () => {
         appState.avatarDataUrl = reader.result;
         saveState();
-        showToast("Portrait updated!");
+        showToast("Portrait Photo Updated!");
       };
       reader.readAsDataURL(file);
     };
@@ -4385,7 +4515,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `NatraxAI_Shiv_Prem_Finance_Backup_${appState.selectedMonth}.json`;
+      a.download = `Natrax_AI_ShivPrem_Backup_${TODAY_INFO.full}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast("JSON Backup Exported!");
@@ -4397,15 +4527,15 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          if (parsed && typeof parsed === "object") {
-            appState = { ...createDefaultState(), ...parsed };
+          const imported = JSON.parse(reader.result);
+          if (imported && typeof imported === "object") {
+            appState = { ...createDefaultState(), ...imported };
             saveState();
             closeProfileModal();
-            showToast("JSON Backup Imported successfully!");
+            showToast("JSON Backup Restored Successfully!");
           }
         } catch {
-          showToast("Invalid JSON file!");
+          showToast("Invalid JSON File");
         }
       };
       reader.readAsText(file);
@@ -4413,103 +4543,465 @@
 
     document.getElementById("downloadPdfBtn").onclick = async () => {
       closeProfileModal();
-      showToast("Generating PDF...");
+      showToast("Generating High-Contrast PDF...");
       try {
-        const root = document.getElementById("dashboardCaptureRoot");
-        const canvas = await html2canvas(root, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: appState.theme === "light" ? "#f3effb" : "#070510"
-        });
+        const target = document.getElementById("dashboardCaptureRoot");
+        const canvas = await html2canvas(target, { scale: 2, useCORS: true });
         const imgData = canvas.toDataURL("image/png");
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF("p", "mm", "a4");
-        const pdfW = pdf.internal.pageSize.getWidth();
-        const pdfH = pdf.internal.pageSize.getHeight();
-        const imgH = (canvas.height * pdfW) / canvas.width;
-
-        let heightLeft = imgH;
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const imgHeight = (canvas.height * pageWidth) / canvas.width;
+        let heightLeft = imgHeight;
         let position = 0;
 
-        pdf.addImage(imgData, "PNG", 0, position, pdfW, imgH);
-        heightLeft -= pdfH;
+        pdf.addImage(imgData, "PNG", 0, position, pageWidth, imgHeight);
+        heightLeft -= pageHeight;
 
         while (heightLeft > 0) {
-          position = heightLeft - imgH;
+          position = heightLeft - imgHeight;
           pdf.addPage();
-          pdf.addImage(imgData, "PNG", 0, position, pdfW, imgH);
-          heightLeft -= pdfH;
+          pdf.addImage(imgData, "PNG", 0, position, pageWidth, imgHeight);
+          heightLeft -= pageHeight;
         }
-
-        pdf.save(`NatraxAI_Shiv_Prem_Finance_${appState.selectedMonth}.pdf`);
-        showToast("PDF Downloaded!");
+        pdf.save(`Natrax_AI_ShivPrem_Portfolio_${TODAY_INFO.full}.pdf`);
+        showToast("PDF Downloaded Successfully!");
       } catch (err) {
         console.error(err);
-        showToast("PDF generation failed!");
+        showToast("PDF Export Error");
       }
     };
 
-    const aiModal = document.getElementById("aiBotModalBackdrop");
-    document.getElementById("openAiBotBtn").onclick = () => {
-      aiModal.classList.remove("hidden");
-      aiModal.classList.add("flex");
+    // Chart Zoom Modal (Donut Circle & FI Graph Maximize)
+    const chartZoomBackdrop = document.getElementById("chartZoomBackdrop");
+    const closeChartZoom = () => {
+      if (chartZoomBackdrop) {
+        chartZoomBackdrop.classList.add("hidden");
+        chartZoomBackdrop.classList.remove("flex");
+      }
     };
-    document.getElementById("closeAiBotBtn").onclick = () => {
-      aiModal.classList.add("hidden");
-      aiModal.classList.remove("flex");
+    const closeChartZoomBtn = document.getElementById("closeChartZoomBtn");
+    if (closeChartZoomBtn) closeChartZoomBtn.onclick = closeChartZoom;
+    if (chartZoomBackdrop) {
+      chartZoomBackdrop.onclick = (e) => {
+        if (e.target === chartZoomBackdrop) closeChartZoom();
+      };
+    }
+
+    const donutCard = document.getElementById("donutChartCard");
+    if (donutCard) {
+      donutCard.onclick = () => {
+        const agg = getAggregates();
+        const svgClone = document.getElementById("analyticsDonutSvg").cloneNode(true);
+        svgClone.setAttribute("class", "w-64 h-64 sm:w-72 sm:h-72 overflow-visible");
+        document.getElementById("chartZoomTitle").textContent = "போர்ட்ஃபோலியோ விகிதம் (Portfolio Allocation)";
+        document.getElementById("chartZoomSubtitle").textContent = "வருமானம் • செலவு • முதலீடு • கடன் முழுப் பார்வை";
+        const stage = document.getElementById("chartZoomStage");
+        stage.innerHTML = "";
+        stage.appendChild(svgClone);
+        document.getElementById("chartZoomFooter").innerHTML = `
+          <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">வருமானம்</div><div class="text-xs font-black text-emerald-400">${formatINR(agg.dispInc)}</div></div>
+          <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">செலவு</div><div class="text-xs font-black text-rose-400">${formatINR(agg.dispExp)}</div></div>
+          <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">முதலீடு</div><div class="text-xs font-black text-sky-400">${formatINR(agg.dispInv)}</div></div>
+          <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">கடன்</div><div class="text-xs font-black text-rose-400">${formatINR(agg.dispDebt)}</div></div>
+        `;
+        chartZoomBackdrop.classList.remove("hidden");
+        chartZoomBackdrop.classList.add("flex");
+      };
+    }
+
+    const tvCard = document.getElementById("tvChartCard");
+    if (tvCard) {
+      tvCard.onclick = () => {
+        const agg = getAggregates();
+        const svgClone = document.getElementById("tradingViewGrowthSvg").cloneNode(true);
+        svgClone.setAttribute("class", "w-full h-72 sm:h-96 overflow-visible");
+        document.getElementById("chartZoomTitle").textContent = "Financial Independence & Wealth Trajectory";
+        document.getElementById("chartZoomSubtitle").textContent = document.getElementById("tvEtaSubtitle").textContent;
+        const stage = document.getElementById("chartZoomStage");
+        stage.innerHTML = "";
+        stage.appendChild(svgClone);
+        document.getElementById("chartZoomFooter").innerHTML = `
+          <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Net Worth</div><div class="text-xs font-black ${agg.dispBal + agg.dispInv - agg.dispDebt < 0 ? "text-rose-400" : "text-emerald-400"}">${formatINR(agg.dispBal + agg.dispInv - agg.dispDebt)}</div></div>
+          <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Active Stage</div><div class="text-xs font-black text-amber-400">${document.getElementById("tvTargetTopVal").textContent}</div></div>
+          <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Full Target</div><div class="text-xs font-black text-purple-300">${formatINR(appState.goal2030Target || 10000000)}</div></div>
+          <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Target Date</div><div class="text-xs font-black text-sky-300">${escapeHtml(appState.targetDate || "2031-12-31")}</div></div>
+        `;
+        chartZoomBackdrop.classList.remove("hidden");
+        chartZoomBackdrop.classList.add("flex");
+      };
+    }
+
+    // Overall Portfolio & AI Roadmap Modal ("Click Here" Button) & Accurate Step-by-Step AI Blueprint
+    function buildAccurateAiBlueprint() {
+      const agg = getAggregates();
+      const ym = appState.selectedMonth || TODAY_INFO.ym;
+      const activeDebts = (appState.debts || [])
+        .map((d) => ({ ...d, rem: Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0)) }))
+        .filter((d) => d.rem > 0);
+      const prioOrder = { aggressive: 1, quick: 2, moderate: 3 };
+      activeDebts.sort((a, b) => (prioOrder[a.priority || "moderate"] || 3) - (prioOrder[b.priority || "moderate"] || 3) || a.rem - b.rem);
+
+      const totalMonthlyEmi = activeDebts.reduce((s, d) => s + (Number(d.emi) || 0), 0);
+      const profs = appState.profitHorizons || [];
+      const totalProfitTarget = profs.reduce((s, p) => s + (Number(p.target) || 0), 0);
+      const fullFiTarget = Math.max(10000, Number(appState.goal2030Target) || 10000000);
+      const stage1Target = Math.max(10000, Number(appState.oneYearTarget) || 2000000);
+      const netWorth = agg.dispBal + agg.dispInv - agg.dispDebt;
+
+      const formatDuration = (days) => {
+        if (days <= 0) return "0 நாட்கள் ✓";
+        const yrs = Math.floor(days / 365);
+        const remAfterY = days % 365;
+        const mos = Math.floor(remAfterY / 30);
+        const d = remAfterY % 30;
+        const parts = [];
+        if (yrs > 0) parts.push(`${yrs} வருடம்`);
+        if (mos > 0) parts.push(`${mos} மாதம்`);
+        if (d > 0 || parts.length === 0) parts.push(`${d} நாட்கள்`);
+        return parts.join(" ");
+      };
+
+      // 1-Year (365 Days) Strict Calculation to clear Debt + Reach ₹20L Stage-1
+      const stage1TotalGap = Math.max(0, stage1Target - netWorth);
+      const reqDailyFor1YrStage1 = Math.ceil(stage1TotalGap / 365);
+      const reqMonthlyFor1YrStage1 = Math.ceil(stage1TotalGap / 12);
+
+      // 5-Year (1825 Days) Calculation to Reach ₹1 Crore Full Target
+      const fullTotalGap = Math.max(0, fullFiTarget - netWorth);
+      const reqDailyFor5YrFull = Math.ceil(fullTotalGap / 1825);
+      const reqMonthlyFor5YrFull = Math.ceil(fullTotalGap / 60);
+
+      // Required Daily Income = Monthly Compulsory + Monthly EMI + Daily Stage-1 Wealth Save
+      const monthlyCompTotal = (getMonthBucket(appState, ym).compulsory || []).reduce((s, c) => s + (Number(c.required) || 0), 0);
+      const dailyCompAndEmi = Math.ceil((monthlyCompTotal + totalMonthlyEmi) / 30);
+      const targetDailyIncome1Yr = dailyCompAndEmi + reqDailyFor1YrStage1;
+
+      const hasAnyData =
+        agg.dispInc > 0 ||
+        agg.dispExp > 0 ||
+        agg.dispInv > 0 ||
+        agg.dispDebt > 0 ||
+        monthlyCompTotal > 0 ||
+        (appState.commitments || []).length > 0 ||
+        profs.length > 0;
+
+      if (!hasAnyData) {
+        return `
+          <div class="space-y-2.5 text-xs">
+            <div class="bg-purple-600/20 border border-purple-400/35 rounded-xl p-3 space-y-1.5">
+              <div class="text-xs font-black text-amber-300">✨ புதிய போர்ட்ஃபோலியோ (₹0 Baseline Ready)</div>
+              <p class="text-[11px] leading-relaxed text-purple-100">
+                தற்போது உங்கள் டேஷ்போர்டில் எந்தத் தரவும் உள்ளிடப்படவில்லை (அனைத்தும் <strong>₹0</strong> நிலையில் உள்ளது). நீங்கள் உங்கள் விவரங்களை உள்ளிடும்போதோ அல்லது உங்கள் <strong>JSON Backup</strong> கோப்பை Import செய்யும்போதோ AI தானாகவே உங்கள் போர்ட்ஃபோலியோவிற்கு ஏற்ப <strong>Step-by-Step Action Plan</strong> உருவாக்கும்!
+              </p>
+            </div>
+            <div class="sub-surface p-3 space-y-1.5">
+              <div class="text-[11px] font-black text-emerald-400">🚀 தொடங்குவதற்கான 4 எளிய படிகள்:</div>
+              <div class="text-[11px] space-y-1 text-muted">
+                <div>1️⃣ <strong>கடன் &amp; EMI:</strong> உங்களுக்குக் கடன்கள் இருந்தால் மட்டும் <em>+ Debt / EMI</em> மூலம் சேர்க்கவும் (இல்லையெனில் நேரடியாக Green வளர்ச்சி மண்டலத்தில் தொடங்குவீர்கள்).</div>
+                <div>2️⃣ <strong>மாதாந்திர கட்டாயத் தேவை &amp; Bills:</strong> வாடகை, உணவு, EB, Recharge போன்றவற்றைப் பதிவு செய்யவும்.</div>
+                <div>3️⃣ <strong>Income / Profit &amp; Goals:</strong> உங்கள் வருமான ஆதாரங்கள் மற்றும் Short / Mid / Long-Term இலக்குகளைச் சேர்க்கவும்.</div>
+                <div>4️⃣ <strong>Target Date &amp; Amount:</strong> <em>Select Target Date &amp; Amount</em> மூலம் உங்கள் 1-Year Stage-1 மற்றும் 5-Year இலக்கை அமைக்கவும்.</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const step1Need = agg.compulsoryNeeded + agg.shortNeeded;
+      const step1Days = step1Need > 0 ? Math.min(45, Math.ceil(step1Need / Math.max(1500, reqDailyFor1YrStage1))) : 0;
+
+      const debtStepsHtml = activeDebts.length
+        ? activeDebts
+            .map((d, idx) => {
+              const allocShare = Math.max(Number(d.emi) || 0, Math.round(reqMonthlyFor1YrStage1 * 0.45));
+              const dDays = Math.max(7, Math.ceil((d.rem / Math.max(2000, allocShare)) * 30));
+              const tag = d.priority === "aggressive" ? "🔥 Aggressive" : d.priority === "quick" ? "⚡ Quick" : "⚖️ Moderate";
+              return `<div class="flex items-center justify-between text-[11px] py-1 border-b border-white/10 last:border-0">
+                <span>${idx + 1}. <strong>${escapeHtml(d.title)}</strong> (${tag} • ${formatINR(d.rem)})</span>
+                <span class="font-black text-amber-300">~${formatDuration(dDays)}</span>
+              </div>`;
+            })
+            .join("")
+        : `<div class="text-[11px] text-emerald-300 font-bold">✅ கடன்கள் எதுவும் இல்லை (₹0 Debt) — 100% சேமிப்பும் நேரடியாக உங்கள் செல்வ வளர்ச்சிக்குச் செல்லும்!</div>`;
+
+      const incomeImproveHtml = profs.length
+        ? profs
+            .map((p) => {
+              const gap = Math.max(0, (Number(p.target) || 0) - (Number(p.achieved) || 0));
+              return `<div class="flex items-center justify-between text-[11px] py-1 border-b border-white/10 last:border-0">
+                <span>• <strong>${escapeHtml(p.title)}</strong> (${p.horizon})</span>
+                <span class="font-black ${gap > 0 ? "text-emerald-300" : "text-purple-200"}">${gap > 0 ? `+${formatINR(gap)}/மாதம் இலக்கு` : "Target Done ✓"}</span>
+              </div>`;
+            })
+            .join("")
+        : `<div class="text-[11px] text-purple-200/90">• <em>Income / Profit</em> பிரிவில் உங்கள் வருமான ஆதாரங்களைச் சேர்த்தால், ஒவ்வொரு துறையிலும் எவ்வளவு அதிகரிக்க வேண்டும் என AI துல்லியமாகக் காட்டும்.</div>`;
+
+      const step2BlockHtml = activeDebts.length
+        ? `
+          <div class="bg-rose-500/15 border border-rose-400/35 rounded-xl p-2.5 space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-black text-rose-300">
+              <span>💳 படி 2 (மாதம் 1 – 6): கடன் பூஜ்ஜியம் (${formatINR(agg.dispDebt)} → ₹0)</span>
+              <span>Priority வரிசை</span>
+            </div>
+            <p class="text-[10.5px] text-rose-200/90">முதலில் கீழ்க்கண்ட வரிசையில் கடன்களை முடித்தால் உங்கள் நிகர மதிப்பு Green மண்டலத்திற்கு உயரும்:</p>
+            <div class="pt-1">${debtStepsHtml}</div>
+          </div>`
+        : `
+          <div class="bg-emerald-500/15 border border-emerald-400/35 rounded-xl p-2.5 space-y-1">
+            <div class="text-[11px] font-black text-emerald-300">💳 படி 2: கடன் பூஜ்ஜிய நிலை (₹0 Debt Free ✓)</div>
+            <p class="text-[11px] text-emerald-100">உங்களுக்கு நிலுவையில் கடன்கள் எதுவும் இல்லாததால், உங்கள் முழு உபரி வருமானத்தையும் நேரடியாக <strong>Stage-1 (${formatINR(stage1Target)})</strong> மற்றும் <strong>SIP / Holdings</strong> முதலீட்டில் செலுத்தலாம்!</p>
+          </div>`;
+
+      const stageStepAmt = Math.max(10000, stage1Target);
+      const yr2Amt = Math.min(fullFiTarget, stageStepAmt * 2);
+      const yr3Amt = Math.min(fullFiTarget, stageStepAmt * 3);
+      const yr4Amt = Math.min(fullFiTarget, stageStepAmt * 4);
+
+      const curCompItems = getMonthBucket(appState, ym).compulsory || [];
+      const topCompItem = curCompItems
+        .slice()
+        .sort((a, b) => (Number(b.required) || 0) - (Number(a.required) || 0))[0];
+      const potentialCompSave = Math.round(monthlyCompTotal * 0.12);
+      const shortCommitItems = (appState.commitments || []).filter(
+        (c) => c.horizon === "short" && (Number(c.target) || 0) > (Number(c.saved) || 0)
+      );
+      const firstShortGoal = shortCommitItems[0];
+      const totalShortTarget = (appState.commitments || [])
+        .filter((c) => c.horizon === "short")
+        .reduce((s, c) => s + (Number(c.target) || 0), 0);
+      const debtClearDaysEst = activeDebts.length
+        ? Math.max(30, Math.ceil((agg.dispDebt / Math.max(2500, reqMonthlyFor1YrStage1 * 0.5)) * 30))
+        : 0;
+      const targetDateStr = appState.targetDate || `${Number(TODAY_INFO.y) + 5}-12-31`;
+
+      return `
+        <div class="space-y-2.5 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <div class="sub-surface p-2.5 border border-amber-400/35">
+              <div class="text-[10px] text-amber-300 font-bold">🎯 1-Year Stage-1 (${formatINR(stage1Target)})</div>
+              <div class="text-sm font-black text-white mt-0.5">${formatINR(reqDailyFor1YrStage1)}/நாள்</div>
+              <div class="text-[10px] text-muted">${formatINR(reqMonthlyFor1YrStage1)}/மாதம் (365 நாட்கள்)</div>
+            </div>
+            <div class="sub-surface p-2.5 border border-emerald-400/35">
+              <div class="text-[10px] text-emerald-300 font-bold">🏆 5-Year Full (${formatINR(fullFiTarget)})</div>
+              <div class="text-sm font-black text-white mt-0.5">${formatINR(reqDailyFor5YrFull)}/நாள்</div>
+              <div class="text-[10px] text-muted">${formatINR(reqMonthlyFor5YrFull)}/மாதம் (1,825 நாட்கள்)</div>
+            </div>
+          </div>
+
+          <div class="bg-purple-600/20 border border-purple-400/35 rounded-xl p-2.5 space-y-1">
+            <div class="text-[11px] font-black text-amber-300">📌 படி 1: உடனடி பாதுகாப்பு &amp; Short-Term இலக்குகள்</div>
+            <p class="text-[11px] leading-relaxed">
+              • கட்டாயத் தேவை மீதம் (<strong>${formatINR(agg.compulsoryNeeded)}</strong>) + Short-Term இலக்கு மீதம் (<strong>${formatINR(agg.shortNeeded)}</strong>) = <strong>${formatINR(step1Need)}</strong> ${step1Need > 0 ? `(${formatDuration(step1Days)}-க்குள் முடிக்கவும்)` : "(முழுவதும் பூர்த்தி செய்யப்பட்டுள்ளது ✓)"}.<br/>
+              • 1 வருடத்தில் <strong>${formatINR(stage1Target)}</strong> அடைய தினசரி மொத்த வருமான இலக்கு: <strong>${formatINR(targetDailyIncome1Yr)}/நாள்</strong> (செலவு/EMI: ${formatINR(dailyCompAndEmi)} + Wealth Save: ${formatINR(reqDailyFor1YrStage1)}).
+            </p>
+          </div>
+
+          ${step2BlockHtml}
+
+          <div class="bg-emerald-500/15 border border-emerald-400/35 rounded-xl p-2.5 space-y-1.5">
+            <div class="text-[11px] font-black text-emerald-300">🚀 படி 3: 5-Year Wealth Roadmap &amp; வருமான வளர்ச்சி இலக்கு</div>
+            <div class="text-[11px] leading-relaxed space-y-0.5">
+              <div>• <strong>Year 1 (365 நாட்கள்):</strong> ${activeDebts.length ? "கடன் ₹0 + " : ""}<strong>${formatINR(stage1Target)}</strong> (Stage-1 Yellow Line)</div>
+              <div>• <strong>Year 2 (24 மாதங்கள்):</strong> <strong>${formatINR(yr2Amt)}</strong> (வருமான வளர்ச்சி + Compounding)</div>
+              <div>• <strong>Year 3 (36 மாதங்கள்):</strong> <strong>${formatINR(yr3Amt)}</strong> (SIP + Holdings Portfolio விரிவாக்கம்)</div>
+              <div>• <strong>Year 4 (48 மாதங்கள்):</strong> <strong>${formatINR(yr4Amt)}</strong> (Multi-Asset Passive Cashflow)</div>
+              <div>• <strong>Year 5 (60 மாதங்கள்):</strong> <strong>${formatINR(fullFiTarget)} (Full FI Target Achieved 🏆)</strong></div>
+            </div>
+            <div class="pt-1 border-t border-white/10">
+              <div class="text-[10px] font-black text-amber-300 mb-0.5">⚡ வருமான இம்ப்ரூவ்மென்ட் இடைவெளி:</div>
+              ${incomeImproveHtml}
+            </div>
+          </div>
+
+          <!-- புதிய பாக்ஸ் 1: Step-by-Step காலக்கெடு Action Plan -->
+          <div class="sub-surface p-3 border border-sky-400/40 space-y-2">
+            <div class="text-[11px] font-black text-sky-300">⏳ Step-by-Step Action Plan (எந்தக் காலகட்டத்திற்குள் எதை முடித்தால் இலக்கை விரைவாக அடையலாம்?):</div>
+            <div class="space-y-1.5 text-[11px] leading-relaxed">
+              <div class="bg-black/25 p-2 rounded-lg border-l-2 border-amber-400">
+                <strong class="text-amber-300">1️⃣ இந்த மாதத்திற்குள் (அடுத்த 30 நாட்களுக்குள்):</strong><br/>
+                • இந்த மாதத்தின் கட்டாயத் தேவை மீதம் (<strong>${formatINR(agg.compulsoryNeeded)}</strong>) மற்றும் Unpaid Bills அனைத்தையும் 100% முடித்துவிடுங்கள். இதனால் அபராதம்/வட்டி இல்லாமல் அடுத்த மாதத்திற்குத் தூய Cashflow கிடைக்கும்.
+              </div>
+              <div class="bg-black/25 p-2 rounded-lg border-l-2 border-purple-400">
+                <strong class="text-purple-300">2️⃣ அடுத்த மாதத்திற்குள் (31 – 60 நாட்களுக்குள்):</strong><br/>
+                • ${firstShortGoal ? `Short-Term இலக்கான <strong>${escapeHtml(firstShortGoal.title)}</strong> (மீதம் ${formatINR(Math.max(0, (Number(firstShortGoal.target) || 0) - (Number(firstShortGoal.saved) || 0)))}) முழுவதையும்` : `Short-Term இலக்கு மீதம் (<strong>${formatINR(agg.shortNeeded)}</strong>) முழுவதையும்`} முடித்துவிட்டு, முதல் Priority கடனில் கூடுதல் தவணை செலுத்துங்கள்.
+              </div>
+              <div class="bg-black/25 p-2 rounded-lg border-l-2 border-rose-400">
+                <strong class="text-rose-300">3️⃣ அடுத்த ${debtClearDaysEst > 0 ? `${debtClearDaysEst} நாட்களுக்குள் (${formatDuration(debtClearDaysEst)})` : "90 நாட்களுக்குள்"}:</strong><br/>
+                • ${activeDebts.length ? `மீதமுள்ள <strong>${activeDebts.length} கடன்களையும் (${formatINR(agg.dispDebt)})</strong> Snowball வரிசையில் முழுமையாக அடைத்து <strong>₹0 Debt</strong> நிலையை எட்டுங்கள் — மாதந்தோறும் கட்டிய EMI (<strong>${formatINR(totalMonthlyEmi)}/மாதம்</strong>) நேரடியாக உங்கள் சேமிப்பாக மாறும்.` : `கடன்கள் இல்லாததால் உங்கள் முழு உபரி வருமானத்தையும் நேரடியாக <strong>SIP &amp; Holdings</strong>-இல் குவியுங்கள்.`}
+              </div>
+              <div class="bg-black/25 p-2 rounded-lg border-l-2 border-emerald-400">
+                <strong class="text-emerald-300">4️⃣ 1 வருடத்திற்குள் (365 நாட்கள்) &amp; 5 வருடத்திற்குள் (${escapeHtml(targetDateStr)}):</strong><br/>
+                • தினமும் <strong>${formatINR(reqDailyFor1YrStage1)}</strong> சேமிப்பு வேகத்தைத் தக்கவைத்தால் <strong>1 வருடத்தில் ${formatINR(stage1Target)}</strong>-ஐயும், கூட்டு வட்டி (Compounding) மூலம் <strong>5 வருடத்திற்குள் ${formatINR(fullFiTarget)}</strong> இலக்கையும் விரைவாக அடையலாம்!
+              </div>
+            </div>
+          </div>
+
+          <!-- புதிய பாக்ஸ் 2: Short-Term & Monthly Compulsory Commitments குறைப்பது எப்படி? -->
+          <div class="sub-surface p-3 border border-amber-400/40 space-y-2">
+            <div class="text-[11px] font-black text-amber-300">✂️ Short-Term &amp; Monthly Compulsory Commitments-ஐக் குறைப்பது எப்படி? (AI Cost-Cut Guide)</div>
+            <div class="space-y-1.5 text-[11px] leading-relaxed text-purple-100">
+              <div class="bg-black/20 p-2 rounded-lg">
+                <strong class="text-emerald-300">🛡️ 1. Monthly Compulsory Commitments (${formatINR(monthlyCompTotal)}/மாதம்) குறைக்கும் வழிகள்:</strong><br/>
+                • <strong>12% கட்டாயச் செலவு சுருக்கம்:</strong> ${topCompItem ? `உங்கள் அதிகபட்ச கட்டாயச் செலவான <strong>${escapeHtml(topCompItem.title)} (${formatINR(topCompItem.required)})</strong> உட்பட ` : ""}மாதாந்திர செலவுகளை 12% சீரமைத்தால் மாதம் <strong>${formatINR(potentialCompSave)}</strong> (வருடத்திற்கு <strong>${formatINR(potentialCompSave * 12)}</strong>) நேரடியாக மிச்சமாகும்.<br/>
+                • <strong>Fixed vs Flexible பிரிப்பு:</strong> வாடகை/EMI தவிர மற்ற மளிகை, எரிபொருள், பில் செலவுகளுக்கு வாராந்திர உச்சவரம்பு (Weekly Cap) வையுங்கள்; தேவையற்ற OTT/மொபைல் பேக்குகளை உடனே நிறுத்துங்கள்.
+              </div>
+              <div class="bg-black/20 p-2 rounded-lg">
+                <strong class="text-sky-300">🎯 2. Short-Term Commitments (${formatINR(totalShortTarget)}) குறைக்கும் &amp; விரைவாக முடிக்கும் வழிகள்:</strong><br/>
+                • <strong>அத்தியாவசியம் vs விருப்பம் (Need vs Want):</strong> அவசரத் தேவை இல்லாத Short-Term வாங்குதல்களை 90 நாட்கள் ஒத்திவைத்தால், அந்தத் தொகையைக் கடன் அடைப்புக்குத் திருப்பி வட்டிச் சுமையைக் குறைக்கலாம்.<br/>
+                • <strong>One-by-One Focus &amp; Auto-Split:</strong> பல Short-Term இலக்குகளில் பணத்தைப் பிரிப்பதற்குப் பதிலாக, சிறிய இலக்கை முதலில் 100% முடித்துவிட்டு அடுத்ததற்குச் செல்லுங்கள். தினசரி வருமானம் வந்தவுடன் <strong>${formatINR(reqDailyFor1YrStage1)}</strong>-ஐ முதலில் ஒதுக்கிவிட்டு மீதியில் செலவு செய்யுங்கள்.
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openOverallAiOverviewModal() {
+      const lang = appState.lang === "en" ? "en" : "ta";
+      openModal(
+        lang === "en" ? "🤖 Step-by-Step Portfolio & AI Roadmap" : "🤖 முழுமையான Step-by-Step AI வழிகாட்டி",
+        buildAccurateAiBlueprint(),
+        () => closeModal()
+      );
+      const saveBtn = document.getElementById("modalSaveBtn");
+      if (saveBtn) saveBtn.textContent = "Got It ✓";
+    }
+
+    document.getElementById("openOverallAiOverviewBtn").onclick = openOverallAiOverviewModal;
+
+    // AI Bot Modal & Dynamic Contextual Replies
+    const aiBotBackdrop = document.getElementById("aiBotModalBackdrop");
+    document.getElementById("openAiBotBtn").onclick = () => {
+      aiBotBackdrop.classList.remove("hidden");
+      aiBotBackdrop.classList.add("flex");
+    };
+    const closeAiBot = () => {
+      aiBotBackdrop.classList.add("hidden");
+      aiBotBackdrop.classList.remove("flex");
+    };
+    document.getElementById("closeAiBotBtn").onclick = closeAiBot;
+    aiBotBackdrop.onclick = (e) => {
+      if (e.target === aiBotBackdrop) closeAiBot();
     };
 
-    function appendAiMessage(text, isUser = false) {
+    function appendAiReply(userLabel, replyHtml) {
       const feed = document.getElementById("aiChatFeed");
-      const div = document.createElement("div");
-      div.className = isUser
-        ? "bg-indigo-600 text-white rounded-xl p-2.5 ml-6 font-semibold"
-        : "bg-purple-600/25 border border-purple-400/30 rounded-xl p-2.5 mr-4";
-      div.innerHTML = text;
-      feed.appendChild(div);
+      if (!feed) return;
+      feed.innerHTML += `
+        <div class="text-right"><span class="inline-block bg-indigo-600 text-white px-3 py-1.5 rounded-2xl font-bold">${escapeHtml(userLabel)}</span></div>
+        <div class="bg-purple-600/25 border border-purple-400/30 rounded-2xl p-2.5 leading-relaxed">${replyHtml}</div>
+      `;
       feed.scrollTop = feed.scrollHeight;
     }
 
-    function generateAiReply(typeOrQuery) {
+    function generateAiAnswer(rawQuery) {
+      const q = (rawQuery || "").toLowerCase().trim();
       const agg = getAggregates();
-      const q = String(typeOrQuery || "").toLowerCase();
-      if (q.includes("short")) {
-        return `🎯 <strong>Short-Term Status:</strong> இன்னும் தேவைப்படும் தொகை <strong>${formatINR(agg.shortNeeded)}</strong>. தினசரி வரவிலிருந்து சிறிய தொகையாகச் சேமித்தால் விரைவில் 1st Target-ஐ முடித்து 2nd Target தொடங்கலாம்!`;
+      const ym = appState.selectedMonth || TODAY_INFO.ym;
+      const bucket = getMonthBucket(appState, ym);
+      const curComp = bucket.compulsory || [];
+      const activeDebts = (appState.debts || [])
+        .map((d) => ({ ...d, rem: Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0)) }))
+        .filter((d) => d.rem > 0)
+        .sort((a, b) => a.rem - b.rem);
+      const totalMonthlyEmi = activeDebts.reduce((s, d) => s + (Number(d.emi) || 0), 0);
+      const unpaidBills = (appState.bills || []).filter((b) => !b.paid);
+      const unpaidSum = unpaidBills.reduce((s, b) => s + (Number(b.amount) || 0), 0);
+      const netWorth = agg.dispBal + agg.dispInv - agg.dispDebt;
+      const fullFiTarget = Math.max(10000, Number(appState.goal2030Target) || 10000000);
+      const stage1Target = Math.max(10000, Number(appState.oneYearTarget) || Math.round(fullFiTarget * 0.2));
+
+      if (q === "overview" || q.includes("overview") || q.includes("ஓவர்வியூ") || q.includes("status") || q.includes("நிலை")) {
+        return buildAccurateAiBlueprint();
       }
-      if (q.includes("compulsory")) {
-        const curComp = getMonthBucket(appState, appState.selectedMonth || TODAY_INFO.ym).compulsory || [];
-        const pendingCount = curComp.filter((c) => (Number(c.covered) || 0) < (Number(c.required) || 0)).length;
-        return `🛡️ <strong>Compulsory Commitments:</strong> இந்த மாதத்தில் மொத்தம் <strong>${pendingCount}</strong> கட்டாயத் தேவைகள் Pending-இல் உள்ளன (மீதத் தொகை: <strong>${formatINR(agg.compulsoryNeeded)}</strong>).`;
+
+      if (q === "short" || q.includes("short") || q.includes("goal") || q.includes("இலக்கு")) {
+        const shortItems = (appState.commitments || []).filter((c) => c.horizon === "short");
+        const listText = shortItems.length
+          ? shortItems.map((c) => `• <strong>${escapeHtml(c.title)}</strong>: ${formatINR(c.saved)} / ${formatINR(c.target)}`).join("<br/>")
+          : "• Short-Term இலக்குகள் எதுவும் இல்லை.";
+        return `🎯 <strong>Short-Term இலக்குகள் மீதம்: ${formatINR(agg.shortNeeded)}</strong><br/>${listText}<br/>💡 <em>ஆலோசனை:</em> உங்கள் அடுத்த வரவில் குறைந்தது 25% தொகையை முதலில் Short-Term இலக்குகளுக்கு ஒதுக்குங்கள்.`;
       }
-      if (q.includes("bill")) {
-        const dueBills = (appState.bills || []).filter((b) => !b.paid);
-        return `🧾 <strong>Unpaid Bills:</strong> ${dueBills.length} பில்கள் நிலுவையில் உள்ளன. Pay பட்டன் அழுத்தியதும் தானாக மாதச் செலவில் பதிவாகிவிடும்.`;
+
+      if (q === "compulsory" || q.includes("compulsory") || q.includes("கட்டாய") || q.includes("rent") || q.includes("வாடகை")) {
+        const pendingItems = curComp.filter((c) => (Number(c.covered) || 0) < (Number(c.required) || 0));
+        const listText = pendingItems.length
+          ? pendingItems.map((c) => `• <strong>${escapeHtml(c.title)}</strong>: மீதம் ${formatINR((Number(c.required) || 0) - (Number(c.covered) || 0))}`).join("<br/>")
+          : "✅ இந்த மாதத்திற்கான அனைத்து கட்டாயத் தேவைகளும் முடிந்துவிட்டன!";
+        return `🛡️ <strong>${ym} கட்டாயத் தேவை மீதம்: ${formatINR(agg.compulsoryNeeded)}</strong><br/>${listText}`;
       }
-      const holdCount = (appState.holdings || []).length;
-      return `📊 <strong>Natrax.AI Wealth Audit (${appState.selectedMonth}):</strong><br>• மாத வரவு: <strong>${formatINR(agg.monthIncome)}</strong><br>• மாத செலவு: <strong>${formatINR(agg.monthExpense)}</strong><br>• நிகர கையிருப்பு: <strong>${formatINR(agg.dispBal)}</strong><br>• மொத்த முதலீடு (Holdings + SIP): <strong>${formatINR(agg.dispInv)}</strong> (${holdCount} Holdings)`;
+
+      if (q === "bills" || q.includes("bill") || q.includes("பில்") || q.includes("airtel") || q.includes("eb")) {
+        const listText = unpaidBills.length
+          ? unpaidBills.map((b) => `• <strong>${escapeHtml(b.title)}</strong>: ${formatINR(b.amount)} (Due: ${escapeHtml(b.dueDate)})`).join("<br/>")
+          : "✅ நிலுவை பில்கள் எதுவும் இல்லை!";
+        return `🧾 <strong>Unpaid Bills மொத்தம்: ${formatINR(unpaidSum)}</strong><br/>${listText}`;
+      }
+
+      if (q === "summary" || q.includes("debt") || q.includes("கடன்") || q.includes("emi") || q.includes("loan")) {
+        if (!activeDebts.length) {
+          return `🎉 <strong>வாழ்த்துக்கள்!</strong> உங்களுக்கு நிலுவையில் கடன்கள் எதுவும் இல்லை (₹0). உங்கள் முழு சேமிப்பையும் முதலீட்டில் போடலாம்!`;
+        }
+        const top3 = activeDebts.slice(0, 3).map((d, i) => `${i + 1}. <strong>${escapeHtml(d.title)}</strong> — மீதம் ${formatINR(d.rem)} (EMI: ${formatINR(d.emi || 0)})`).join("<br/>");
+        const estClearMonths = totalMonthlyEmi > 0 ? Math.ceil(agg.dispDebt / totalMonthlyEmi) : Math.ceil(agg.dispDebt / 25000);
+        return `💳 <strong>மொத்த கடன்: <span class="text-rose-400">${formatINR(agg.dispDebt)}</span> • மாதாந்திர EMI: ${formatINR(totalMonthlyEmi)}</strong><br/><strong>முதலில் அடைக்க வேண்டிய 3 கடன்கள் (Snowball Order):</strong><br/>${top3}<br/>🚀 <em>AI கணிப்பு:</em> மாதம் ₹25,000–₹35,000 கடன் அடைப்புக்கு ஒதுக்கினால் ~<strong>${Math.max(1, Math.ceil(agg.dispDebt / 30000))} முதல் ${estClearMonths} மாதங்களில்</strong> முழுக் கடனையும் முடித்து Green Zone-க்கு வரலாம்!`;
+      }
+
+      if (q.includes("algo") || q.includes("driver") || q.includes("freelance") || q.includes("swing") || q.includes("profit") || q.includes("வருமானம்") || q.includes("income")) {
+        const profs = appState.profitHorizons || [];
+        const totTgt = profs.reduce((s, p) => s + (Number(p.target) || 0), 0);
+        const totAch = profs.reduce((s, p) => s + (Number(p.achieved) || 0), 0);
+        const rows = profs.length
+          ? profs.map((p) => `• <strong>${escapeHtml(p.title)}</strong> (${p.horizon}): ${formatINR(p.achieved)} / ${formatINR(p.target)}`).join("<br/>")
+          : "• <em>Income / Profit</em> பிரிவில் இன்னும் வருமான இலக்குகள் சேர்க்கப்படவில்லை.";
+        return `🚀 <strong>வருமான & லாப இலக்குகள் (${formatINR(totAch)} / ${formatINR(totTgt)}):</strong><br/>${rows}<br/>💡 <em>AI உத்தி:</em> உங்கள் முதன்மை வருமானத்திலிருந்து அன்றாட கட்டாயச் செலவுகளையும், கூடுதல் லாப வருமானத்தை நேரடியாக இலக்குகள் &amp; முதலீட்டிற்கும் பயன்படுத்துங்கள்!`;
+      }
+
+      if (q.includes("1cr") || q.includes("crore") || q.includes("fi") || q.includes("target") || q.includes("இலக்கு") || q.includes("2030") || q.includes("நாள்")) {
+        const gapToStage1 = Math.max(0, stage1Target - netWorth);
+        const dailyStage1 = Math.ceil(gapToStage1 / 365);
+        const gapToFull = Math.max(0, fullFiTarget - netWorth);
+        const daily5Yr = Math.ceil(gapToFull / 1825);
+        return `🎯 <strong>1-Year Stage-1 &amp; 5-Year Full Target துல்லியத் திட்டம்:</strong><br/>• <strong>தற்போதைய Net Worth:</strong> <span class="${netWorth < 0 ? "text-rose-400" : "text-emerald-400"} font-black">${formatINR(netWorth)}</span><br/>• <strong>1 வருடத்தில் Stage-1 (${formatINR(stage1Target)}):</strong> 365 நாட்களில் அடைய தினமும் <strong>${formatINR(dailyStage1)}/நாள்</strong> (மாதம் ${formatINR(Math.ceil(gapToStage1 / 12))}) வேகம் தேவை.<br/>• <strong>5 வருடத்தில் Full Target (${formatINR(fullFiTarget)}):</strong> 60 மாதங்களில் அடைய தினமும் <strong>${formatINR(daily5Yr)}/நாள்</strong> சராசரி வளர்ச்சி தேவை.`;
+      }
+
+      if (q.includes("1cr") || q.includes("crore") || q.includes("fi") || q.includes("target") || q.includes("இலக்கு") || q.includes("2030") || q.includes("நாள்")) {
+        const gapToStage1 = Math.max(0, stage1Target - netWorth);
+        const dailyStage1 = Math.ceil(gapToStage1 / 365);
+        const gapToFull = Math.max(0, fullFiTarget - netWorth);
+        const daily5Yr = Math.ceil(gapToFull / 1825);
+        return `🎯 <strong>1-Year Stage-1 &amp; 5-Year Full Target துல்லியத் திட்டம்:</strong><br/>• <strong>தற்போதைய Net Worth:</strong> <span class="${netWorth < 0 ? "text-rose-400" : "text-emerald-400"} font-black">${formatINR(netWorth)}</span><br/>• <strong>1 வருடத்தில் Stage-1 (${formatINR(stage1Target)}):</strong> 365 நாட்களில் அடைய தினமும் <strong>${formatINR(dailyStage1)}/நாள்</strong> (மாதம் ${formatINR(Math.ceil(gapToStage1 / 12))}) வேகம் தேவை.<br/>• <strong>5 வருடத்தில் Full Target (${formatINR(fullFiTarget)}):</strong> 60 மாதங்களில் அடைய தினமும் <strong>${formatINR(daily5Yr)}/நாள்</strong> சராசரி வளர்ச்சி தேவை.<br/>⚡ <em>Action Plan:</em> முதல் 6 மாதத்தில் கடன் ₹0 ➔ 12-வது மாதத்தில் ${formatINR(stage1Target)} ➔ 5-வது வருடத்தில் ${formatINR(fullFiTarget)}!`;
+      }
+
+      if (q.includes("sip") || q.includes("holding") || q.includes("stock") || q.includes("etf") || q.includes("முதலீடு") || q.includes("invest")) {
+        return `📈 <strong>முதலீட்டு நிலை (Holdings & SIP):</strong><br/>• <strong>மொத்த முதலீடு:</strong> ${formatINR(agg.dispInv)}<br/>• <strong>Holdings எண்ணிக்கை:</strong> ${(appState.holdings || []).length} • <strong>SIP எண்ணிக்கை:</strong> ${(appState.sipItems || []).length}<br/>💡 <em>AI பரிந்துரை:</em> 60% Nifty 50 / Flexi Cap ETFs + 25% US Tech/AI ETFs + 15% Gold ETF எனப் பிரித்து முதலீடு செய்தால் நீண்ட காலத்தில் 14%–16% CAGR பெறலாம்.`;
+      }
+
+      return `🤖 <strong>"${escapeHtml(rawQuery)}"</strong> குறித்த உங்கள் நிதி நிலை:<br/>• <strong>Net Worth:</strong> <span class="${netWorth < 0 ? "text-rose-400" : "text-emerald-400"} font-black">${formatINR(netWorth)}</span> | <strong>கடன்:</strong> <span class="text-rose-400">${formatINR(agg.dispDebt)}</span><br/>• <strong>மாத வரவு / செலவு:</strong> ${formatINR(agg.monthIncome)} / ${formatINR(agg.monthExpense)}<br/>💡 <em>AI ஆலோசனை:</em> முதலில் <strong>${activeDebts[0] ? escapeHtml(activeDebts[0].title) + " (" + formatINR(activeDebts[0].rem) + ")" : "Short-Term இலக்கு"}</strong> மீது கவனம் செலுத்துங்கள். மேலும் <em>"கடன் எப்ப முடியும்?"</em>, <em>"Algo வருமானம்?"</em>, அல்லது <em>"1Cr இலக்கு?"</em> எனக் கேட்டுப் பாருங்கள்!`;
     }
 
-    document.querySelectorAll("[data-ai-prompt]").forEach((btn) => {
-      btn.onclick = () => {
-        const key = btn.getAttribute("data-ai-prompt");
-        appendAiMessage(btn.textContent, true);
-        appendAiMessage(generateAiReply(key), false);
+    document.querySelectorAll(".ai-chip").forEach((chip) => {
+      chip.onclick = () => {
+        const type = chip.getAttribute("data-ai-prompt");
+        appendAiReply(chip.textContent, generateAiAnswer(type));
       };
     });
 
     document.getElementById("aiChatForm").onsubmit = (e) => {
       e.preventDefault();
-      const inp = document.getElementById("aiChatInput");
-      const val = inp.value.trim();
-      if (!val) return;
-      appendAiMessage(escapeHtml(val), true);
-      inp.value = "";
-      appendAiMessage(generateAiReply(val), false);
+      const input = document.getElementById("aiChatInput");
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      appendAiReply(q, generateAiAnswer(q));
     };
 
     function updateLiveClock() {
       const now = new Date();
-      const opts = {
+      const formatted = now.toLocaleString("en-IN", {
         weekday: "short",
         day: "2-digit",
         month: "short",
@@ -4518,68 +5010,15 @@
         minute: "2-digit",
         second: "2-digit",
         hour12: true
-      };
+      });
       const el = document.getElementById("liveClockText");
-      if (el) el.textContent = now.toLocaleString("en-IN", opts);
+      if (el) el.textContent = formatted;
     }
 
-    window.onload = function () {
-      updateLiveClock();
-      setInterval(updateLiveClock, 1000);
-      renderAll();
-    };
-
-    const chartZoomBackdrop = document.getElementById("chartZoomBackdrop");
-    function openMaximizedChart(type) {
-      const agg = getAggregates();
-      const lang = appState.lang === "en" ? "en" : "ta";
-      const titleEl = document.getElementById("chartZoomTitle");
-      const subEl = document.getElementById("chartZoomSubtitle");
-      const stageEl = document.getElementById("chartZoomStage");
-      const footerEl = document.getElementById("chartZoomFooter");
-
-      if (type === "donut") {
-        titleEl.textContent = lang === "en" ? "📊 Portfolio Allocation — Expanded View" : "📊 போர்ட்ஃபோலியோ விகிதம் — முழு அளவு பார்வை";
-        subEl.textContent = lang === "en" ? "Income vs Spend vs Investment vs Debt Breakdown" : "வரவு, செலவு, முதலீடு மற்றும் கடன் முழு விகித விவரம்";
-        const origSvg = document.getElementById("analyticsDonutSvg");
-        stageEl.innerHTML = `<svg viewBox="0 0 180 180" class="w-64 h-64 sm:w-80 sm:h-80 overflow-visible">${origSvg ? origSvg.innerHTML : ""}</svg>`;
-        footerEl.innerHTML = `
-          <div class="sub-surface p-2.5"><div class="text-[10px] text-muted font-bold">${lang === "en" ? "Income" : "வரவு"}</div><div class="text-sm font-black text-emerald-400 mt-0.5">${formatINR(agg.dispInc)}</div></div>
-          <div class="sub-surface p-2.5"><div class="text-[10px] text-muted font-bold">${lang === "en" ? "Spend" : "செலவு"}</div><div class="text-sm font-black text-rose-400 mt-0.5">${formatINR(agg.dispExp)}</div></div>
-          <div class="sub-surface p-2.5"><div class="text-[10px] text-muted font-bold">${lang === "en" ? "Investment" : "முதலீடு"}</div><div class="text-sm font-black text-sky-400 mt-0.5">${formatINR(agg.dispInv)}</div></div>
-          <div class="sub-surface p-2.5 border border-red-500/40 bg-red-950/25"><div class="text-[10px] text-red-300 font-bold">${lang === "en" ? "Debt" : "கடன்"}</div><div class="text-sm font-black text-red-500 mt-0.5">${formatINR(agg.dispDebt)}</div></div>
-        `;
-      } else {
-        const tgtDateStr = appState.targetDate || `${Number(appState.targetYear) || (Number(TODAY_INFO.y) + 5)}-12-31`;
-        titleEl.textContent = lang === "en" ? `📈 Financial Independence & Wealth Target (${tgtDateStr}) — Expanded` : `📈 Financial Independence & Wealth Target (${tgtDateStr}) — முழு அளவு பார்வை`;
-        subEl.textContent = document.getElementById("tvEtaSubtitle")?.textContent || "";
-        const origTv = document.getElementById("tradingViewGrowthSvg");
-        stageEl.innerHTML = `<svg viewBox="0 0 360 185" class="w-full max-h-[55vh] overflow-visible">${origTv ? origTv.innerHTML : ""}</svg>`;
-        const fullTgt = Math.max(10000, Number(appState.goal2030Target) || 10000000);
-        const stg1 = Math.max(10000, Number(appState.oneYearTarget) || 2000000);
-        footerEl.innerHTML = `
-          <div class="sub-surface p-2.5"><div class="text-[10px] text-muted font-bold">${lang === "en" ? "Net Worth (After Debt)" : "நிகர மதிப்பு"}</div><div class="text-sm font-black text-emerald-400 mt-0.5">${document.getElementById("tvNetWorthStat")?.textContent || "₹0"}</div></div>
-          <div class="sub-surface p-2.5"><div class="text-[10px] text-muted font-bold">${lang === "en" ? "Active Yellow Stage" : "Active Stage இலக்கு"}</div><div class="text-sm font-black text-amber-400 mt-0.5">${formatINR(stg1)}</div></div>
-          <div class="sub-surface p-2.5"><div class="text-[10px] text-muted font-bold">${lang === "en" ? `Full Target (${tgtDateStr})` : `முழு இலக்கு (${tgtDateStr})`}</div><div class="text-sm font-black text-purple-300 mt-0.5">${formatINR(fullTgt)}</div></div>
-          <div class="sub-surface p-2.5"><div class="text-[10px] text-muted font-bold">${lang === "en" ? "Required Monthly Save" : "தேவை மாதாந்திர சேமிப்பு"}</div><div class="text-sm font-black text-sky-400 mt-0.5">${document.getElementById("box1YrDaysVal")?.textContent || "-"}</div></div>
-        `;
-      }
-
-      chartZoomBackdrop.classList.remove("hidden");
-      chartZoomBackdrop.classList.add("flex");
-    }
-
-    function closeMaximizedChart() {
-      chartZoomBackdrop.classList.add("hidden");
-      chartZoomBackdrop.classList.remove("flex");
-    }
-
-    document.getElementById("donutChartCard").onclick = () => openMaximizedChart("donut");
-    document.getElementById("tvChartCard").onclick = () => openMaximizedChart("tv");
-    document.getElementById("closeChartZoomBtn").onclick = closeMaximizedChart;
-    chartZoomBackdrop.onclick = (e) => {
-      if (e.target === chartZoomBackdrop) closeMaximizedChart();
-    };
+    // Boot Application Immediately
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+    renderAll();
   </script>
 </body>
 </html>
