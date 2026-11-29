@@ -629,6 +629,10 @@
               <span id="sumMonthHand" class="font-black text-amber-300">₹0</span>
             </div>
           </div>
+          <!-- Monthly Top Income & Top Spend Breakdown -->
+          <div id="monthTopBreakdownBox" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1"></div>
+          <!-- Monthly AI Spend Tracker & Suggestion -->
+          <div id="monthAiSpendTrackerBox" class="pt-1"></div>
         </div>
 
         <!-- Monthly Received & Spend Lists -->
@@ -674,6 +678,10 @@
               <span id="sumYearHand" class="font-black text-amber-300">₹0</span>
             </div>
           </div>
+          <!-- Yearly Overall Top Income & Top Spend Breakdown -->
+          <div id="yearTopBreakdownBox" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1"></div>
+          <!-- Yearly AI Spend Tracker & Suggestion -->
+          <div id="yearAiSpendTrackerBox" class="pt-1"></div>
           <div class="bg-black/25 border border-white/15 rounded-xl p-2.5 space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-black text-amber-300">
               <span data-i18n="yearly_hist_hdr">📊 வருடாந்திர மாத வாரியான ஹிஸ்டரி (Yearly Monthly History)</span>
@@ -2003,7 +2011,227 @@
       sumYHandEl.textContent = formatINR(agg.yearHand);
       applyNegativeColor(sumYHandEl, agg.yearHand);
 
+      const buildTopBreakdownHtml = (incList, expList, totInc, totExp, scopeLabel) => {
+        const groupSum = (items, isExp) => {
+          const map = {};
+          (items || []).forEach((it) => {
+            const amt = Number(it.amount) || 0;
+            if (amt <= 0) return;
+            let label = String(it.title || (isExp ? "Other Spend" : "Other Income")).trim();
+            if (isExp) {
+              if (label.startsWith("Compulsory")) label = label.replace(/^Compulsory\s*\([^)]+\):\s*/i, "");
+              else if (label.startsWith("Bill:")) label = label.replace(/^Bill:\s*/i, "");
+              else if (label.startsWith("கடன் அடைப்பு:")) label = "கடன் அடைப்பு (Debt Pay)";
+            }
+            const key = label.toLowerCase();
+            if (!map[key]) map[key] = { name: label, total: 0, count: 0 };
+            map[key].total += amt;
+            map[key].count += 1;
+          });
+          return Object.values(map).sort((a, b) => b.total - a.total);
+        };
+
+        const topInc = groupSum(incList, false);
+        const topExp = groupSum(expList, true);
+        const isEn = appState.lang === "en";
+
+        const incHtml = topInc.length
+          ? topInc
+              .slice(0, 4)
+              .map((g, idx) => {
+                const pct = totInc > 0 ? Math.round((g.total / totInc) * 100) : 0;
+                return `
+                <div class="space-y-0.5">
+                  <div class="flex items-center justify-between text-[10px]">
+                    <span class="font-extrabold text-purple-100 truncate">${idx === 0 ? "🏆 " : "• "}${escapeHtml(g.name)}</span>
+                    <span class="font-black text-emerald-300 flex-shrink-0 ml-1">${formatINR(g.total)} (${pct}%)</span>
+                  </div>
+                  <div class="w-full h-1 rounded-full bg-black/40 overflow-hidden">
+                    <div class="h-full bg-emerald-400 rounded-full" style="width:${Math.max(6, pct)}%"></div>
+                  </div>
+                </div>`;
+              })
+              .join("")
+          : `<div class="text-[10px] text-purple-200/75">${isEn ? "No income sources yet" : "வருமான விவரம் இல்லை"}</div>`;
+
+        const expHtml = topExp.length
+          ? topExp
+              .slice(0, 4)
+              .map((g, idx) => {
+                const pct = totExp > 0 ? Math.round((g.total / totExp) * 100) : 0;
+                return `
+                <div class="space-y-0.5">
+                  <div class="flex items-center justify-between text-[10px]">
+                    <span class="font-extrabold text-purple-100 truncate">${idx === 0 ? "🔥 " : "• "}${escapeHtml(g.name)}</span>
+                    <span class="font-black text-rose-300 flex-shrink-0 ml-1">${formatINR(g.total)} (${pct}%)</span>
+                  </div>
+                  <div class="w-full h-1 rounded-full bg-black/40 overflow-hidden">
+                    <div class="h-full bg-rose-400 rounded-full" style="width:${Math.max(6, pct)}%"></div>
+                  </div>
+                </div>`;
+              })
+              .join("")
+          : `<div class="text-[10px] text-purple-200/75">${isEn ? "No spend data yet" : "செலவு விவரம் இல்லை"}</div>`;
+
+        return `
+          <div class="bg-black/25 border border-emerald-400/25 rounded-xl p-2 space-y-1.5">
+            <div class="flex items-center justify-between text-[10px] font-black text-emerald-300">
+              <span>📈 ${isEn ? `${scopeLabel} Top Income` : `${scopeLabel} அதிக வருமானம் எதில்?`}</span>
+              ${topInc[0] ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-[9px]">Top: ${escapeHtml(topInc[0].name.slice(0, 14))}</span>` : ""}
+            </div>
+            <div class="space-y-1">${incHtml}</div>
+          </div>
+          <div class="bg-black/25 border border-rose-400/25 rounded-xl p-2 space-y-1.5">
+            <div class="flex items-center justify-between text-[10px] font-black text-rose-300">
+              <span>💸 ${isEn ? `${scopeLabel} Top Spend` : `${scopeLabel} அதிக செலவு எதற்கு?`}</span>
+              ${topExp[0] ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-[9px]">Top: ${escapeHtml(topExp[0].name.slice(0, 14))}</span>` : ""}
+            </div>
+            <div class="space-y-1">${expHtml}</div>
+          </div>
+        `;
+      };
+
       const bucket = getMonthBucket(appState, appState.selectedMonth);
+      const monthTopBox = document.getElementById("monthTopBreakdownBox");
+      if (monthTopBox) {
+        monthTopBox.innerHTML = buildTopBreakdownHtml(
+          bucket.income,
+          bucket.expense,
+          agg.monthIncome,
+          agg.monthExpense,
+          appState.lang === "en" ? "Monthly" : "இந்த மாதம்"
+        );
+      }
+
+      const buildAiSpendTrackerHtml = (expList, totExp, totInc, scopeTitle) => {
+        const isEn = appState.lang === "en";
+        const grouped = {};
+        (expList || []).forEach((it) => {
+          const amt = Number(it.amount) || 0;
+          if (amt <= 0) return;
+          let label = String(it.title || "Other Spend").trim();
+          if (label.startsWith("Compulsory")) label = label.replace(/^Compulsory\s*\([^)]+\):\s*/i, "");
+          else if (label.startsWith("Bill:")) label = label.replace(/^Bill:\s*/i, "");
+          else if (label.startsWith("கடன் அடைப்பு:")) label = "கடன் அடைப்பு (Debt Pay)";
+          const key = label.toLowerCase();
+          if (!grouped[key]) grouped[key] = { name: label, total: 0, count: 0 };
+          grouped[key].total += amt;
+          grouped[key].count += 1;
+        });
+
+        const sorted = Object.values(grouped).sort((a, b) => b.total - a.total);
+        if (!sorted.length) {
+          return `
+            <div class="bg-purple-950/60 border border-purple-400/30 rounded-xl p-2.5 text-[11px] text-purple-200/85">
+              🤖 <strong>${isEn ? `${scopeTitle} AI Spend Tracker:` : `${scopeTitle} AI செலவு டிராக்கர்:`}</strong> ${
+                isEn
+                  ? "Log your daily food, fuel, or purchase spends to get smart AI reduction tips."
+                  : "சாப்பாடு, பெட்ரோல், பர்சேஸ் போன்ற செலவுகளைப் பதிவு செய்தால், எதைக் குறைக்கலாம் என AI உடனே வழிகாட்டும்."
+              }
+            </div>`;
+        }
+
+        const top1 = sorted[0];
+        const top2 = sorted[1];
+        const top1Pct = totExp > 0 ? Math.round((top1.total / totExp) * 100) : 0;
+        const cut15 = Math.round(top1.total * 0.15);
+
+        const buildItemTip = (item) => {
+          const n = item.name.toLowerCase();
+          const cutAmt = Math.round(item.total * 0.15);
+          if (n.includes("food") || n.includes("சாப்பாடு") || n.includes("உணவு") || n.includes("hotel") || n.includes("tea") || n.includes("swiggy") || n.includes("zomato")) {
+            return isEn
+              ? `• You spent <strong>${formatINR(item.total)}</strong> on <strong>${escapeHtml(item.name)}</strong> (${item.count}x). Cutting outside/impulse food by 15% saves <strong>${formatINR(cutAmt)}</strong>.`
+              : `• நீங்கள் <strong>${escapeHtml(item.name)}</strong>-க்கு மட்டும் <strong>${formatINR(item.total)}</strong> (${item.count} முறை) செலவு செய்துள்ளீர்கள். வெளியில் சாப்பிடுவதை 15% குறைத்தால் <strong>${formatINR(cutAmt)}</strong> மிச்சமாகும்.`;
+          }
+          if (n.includes("petrol") || n.includes("fuel") || n.includes("பெட்ரோல்") || n.includes("travel") || n.includes("auto")) {
+            return isEn
+              ? `• <strong>${escapeHtml(item.name)}</strong> took <strong>${formatINR(item.total)}</strong>. Combining trips & route planning can save ~<strong>${formatINR(cutAmt)}</strong>.`
+              : `• <strong>${escapeHtml(item.name)}</strong>-க்கு <strong>${formatINR(item.total)}</strong> செலவாகியுள்ளது. தேவையற்ற பயணங்களைத் தவிர்த்தால் ~<strong>${formatINR(cutAmt)}</strong> சேமிக்கலாம்.`;
+          }
+          if (n.includes("shop") || n.includes("purchase") || n.includes("பர்சேஸ்") || n.includes("dress") || n.includes("amazon") || n.includes("flipkart") || n.includes("mobile")) {
+            return isEn
+              ? `• <strong>${escapeHtml(item.name)}</strong> purchase is <strong>${formatINR(item.total)}</strong>. Pausing non-essential purchases saves <strong>${formatINR(cutAmt)}</strong>.`
+              : `• <strong>${escapeHtml(item.name)}</strong> பர்சேஸிற்கு <strong>${formatINR(item.total)}</strong> செலவு செய்துள்ளீர்கள். அவசரமில்லாத பர்சேஸ்களைக் குறைத்தால் <strong>${formatINR(cutAmt)}</strong> மிச்சமாகும்.`;
+          }
+          return isEn
+            ? `• <strong>${escapeHtml(item.name)}</strong> accounts for <strong>${formatINR(item.total)}</strong> (${totExp > 0 ? Math.round((item.total / totExp) * 100) : 0}% of spend). Trimming 15% saves <strong>${formatINR(cutAmt)}</strong>.`
+            : `• நீங்கள் <strong>${escapeHtml(item.name)}</strong>-க்கு <strong>${formatINR(item.total)}</strong> செலவு செய்துள்ளீர்கள். இதில் 15% குறைக்க முடியுமா எனப் பார்த்தால் <strong>${formatINR(cutAmt)}</strong> சேமிக்கலாம்.`;
+        };
+
+        const otherPurchases = sorted
+          .slice(1, 5)
+          .map((x) => `${escapeHtml(x.name)} (${formatINR(x.total)})`)
+          .join(", ");
+
+        const overspendWarn =
+          totInc > 0 && totExp > totInc * 0.75
+            ? isEn
+              ? `<div class="text-rose-300 font-extrabold">⚠️ Spend is ${Math.round((totExp / totInc) * 100)}% of income — cap discretionary purchases this week!</div>`
+              : `<div class="text-rose-300 font-extrabold">⚠️ மொத்த வருமானத்தில் ${Math.round((totExp / totInc) * 100)}% செலவாகியுள்ளது — இந்த வாரம் கூடுதல் பர்சேஸ்களைக் கட்டுப்படுத்துங்கள்!</div>`
+            : "";
+
+        return `
+          <div class="bg-gradient-to-r from-indigo-950/90 to-purple-950/90 border border-amber-400/35 rounded-xl p-2.5 space-y-1.5 text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-black text-amber-300">🤖 ${isEn ? `${scopeTitle} AI Spend Tracker & Cost-Cut Suggestion` : `${scopeTitle} AI செலவு டிராக்கர் & சிக்கன ஆலோசனை`}</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9.5px] font-black">Save +${formatINR(cut15)}</span>
+            </div>
+            <div class="space-y-1 text-purple-100 leading-relaxed">
+              ${buildItemTip(top1)}
+              ${top2 ? buildItemTip(top2) : ""}
+              ${
+                otherPurchases
+                  ? `<div class="text-[10.5px] text-purple-200/90">🛒 <strong>${isEn ? "Other Spends / Purchases:" : "மற்ற பர்சேஸ் & செலவுகள்:"}</strong> ${otherPurchases} — ${
+                      isEn ? "review which ones can be skipped next cycle." : "இதில் எவற்றை அடுத்த முறை தவிர்க்கலாம் எனப் பாருங்கள்."
+                    }</div>`
+                  : ""
+              }
+              ${overspendWarn}
+            </div>
+          </div>
+        `;
+      };
+
+      const monthAiTrackerBox = document.getElementById("monthAiSpendTrackerBox");
+      if (monthAiTrackerBox) {
+        monthAiTrackerBox.innerHTML = buildAiSpendTrackerHtml(
+          bucket.expense,
+          agg.monthExpense,
+          agg.monthIncome,
+          appState.lang === "en" ? "Monthly" : "இந்த மாத"
+        );
+      }
+
+      const yearAllInc = [];
+      const yearAllExp = [];
+      Object.keys(appState.months || {}).forEach((k) => {
+        if (k.startsWith(yStr)) {
+          const mb = appState.months[k] || {};
+          yearAllInc.push(...(mb.income || []));
+          yearAllExp.push(...(mb.expense || []));
+        }
+      });
+      const yearTopBox = document.getElementById("yearTopBreakdownBox");
+      if (yearTopBox) {
+        yearTopBox.innerHTML = buildTopBreakdownHtml(
+          yearAllInc,
+          yearAllExp,
+          agg.yearIncome,
+          agg.yearExpense,
+          appState.lang === "en" ? `${yStr} Overall` : `${yStr} ஓவர் ஆல்`
+        );
+      }
+      const yearAiTrackerBox = document.getElementById("yearAiSpendTrackerBox");
+      if (yearAiTrackerBox) {
+        yearAiTrackerBox.innerHTML = buildAiSpendTrackerHtml(
+          yearAllExp,
+          agg.yearExpense,
+          agg.yearIncome,
+          appState.lang === "en" ? `${yStr} Yearly` : `${yStr} வருடாந்திர`
+        );
+      }
+
       document.getElementById("receivedTotalBadge").textContent = formatINR(agg.monthIncome);
       document.getElementById("spendTotalBadge").textContent = formatINR(agg.monthExpense);
 
