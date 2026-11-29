@@ -111,6 +111,13 @@
       font-weight: 800 !important;
     }
 
+    html[data-theme="light"] #holdingsListBox strong.text-white,
+    html[data-theme="light"] #sipListBox strong.text-white,
+    html[data-theme="light"] #sipListBox .text-purple-200 {
+      color: #090612 !important;
+      font-weight: 900 !important;
+    }
+
     html[data-theme="light"] .overview-gradient .text-purple-200,
     html[data-theme="light"] .overview-gradient .text-purple-100,
     html[data-theme="light"] .purple-perf-panel .text-purple-200,
@@ -594,9 +601,11 @@
           <div class="flex items-center gap-1.5">
             <button type="button" data-action="addIncome" class="pill-btn px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-[11px] font-extrabold" data-i18n="btn_received">+ Received</button>
             <button type="button" data-action="addExpense" class="pill-btn px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 text-[11px] font-extrabold" data-i18n="btn_spend">+ Spend</button>
+            <button type="button" data-toggle-box="summaryBodyWrap" class="pill-btn sub-surface px-2 py-1 text-[11px] font-black" title="Minimize / Maximize">▾</button>
           </div>
         </div>
 
+        <div id="summaryBodyWrap" class="space-y-3">
         <div class="purple-perf-panel p-3 space-y-1.5 text-xs">
           <div class="flex justify-between font-extrabold">
             <span class="text-purple-200" data-i18n="monthly_perf">Monthly Performance</span>
@@ -673,6 +682,7 @@
             <div id="yearlyHistoryList" class="space-y-1.5 max-h-44 overflow-y-auto no-scrollbar"></div>
           </div>
         </div>
+        </div>
       </section>
 
       <!-- 5. Monthly Compulsory Commitment -->
@@ -693,9 +703,11 @@
             <button type="button" data-action="addCompulsory" class="pill-btn px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-black shadow" data-i18n="btn_add_comp">
               + கட்டாயத் தேவை
             </button>
+            <button type="button" data-toggle-box="compBodyWrap" class="pill-btn sub-surface px-2 py-1.5 text-xs font-black" title="Minimize / Maximize">▾</button>
           </div>
         </div>
 
+        <div id="compBodyWrap" class="space-y-3">
         <div class="grid grid-cols-3 gap-2 text-center">
           <div class="sub-surface p-2">
             <div class="text-[10px] text-muted font-bold" data-i18n="comp_req">கட்டாயத் தேவை</div>
@@ -713,6 +725,7 @@
 
         <div id="compulsoryList" class="space-y-2"></div>
         <div id="compInlineHistoryBox" class="space-y-1.5"></div>
+        </div>
       </section>
 
       <!-- 6. Bills & Due Payable Tracker -->
@@ -722,11 +735,15 @@
             <h2 class="text-sm font-black" data-i18n="sec_bills">🧾 Bills &amp; Due Payable (Airtel, EB, Phone)</h2>
             <p class="text-[11px] text-muted" data-i18n="sub_bills">பில் செலுத்தியதும் தானாக மாதச் செலவில் பதிவாகும்</p>
           </div>
-          <button type="button" data-action="addBill" class="pill-btn px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold shadow" data-i18n="btn_add_bill">
-            + Add Bill
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-action="addBill" class="pill-btn px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold shadow" data-i18n="btn_add_bill">
+              + Add Bill
+            </button>
+            <button type="button" data-toggle-box="billsBodyWrap" class="pill-btn sub-surface px-2 py-1.5 text-xs font-black" title="Minimize / Maximize">▾</button>
+          </div>
         </div>
 
+        <div id="billsBodyWrap" class="space-y-3">
         <div class="grid grid-cols-2 gap-2 text-center">
           <div class="sub-surface p-2">
             <div class="text-[10px] text-muted font-bold">Unpaid Bills Due</div>
@@ -739,6 +756,7 @@
         </div>
 
         <div id="billsListBox" class="space-y-2"></div>
+        </div>
       </section>
 
       <!-- 7. Short • Mid • Long-Term Commitments -->
@@ -748,11 +766,15 @@
             <h2 class="text-sm font-black" data-i18n="sec_commit">🎯 Short • Mid • Long-Term Commitments</h2>
             <p class="text-[11px] text-muted" data-i18n="sub_commit">இலக்குகள் &amp; தேவைப்படும் தொகை</p>
           </div>
-          <button type="button" data-action="addGoal" class="pill-btn px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold shadow" data-i18n="btn_add_goal">
-            + இலக்கு
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-action="addGoal" class="pill-btn px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold shadow" data-i18n="btn_add_goal">
+              + இலக்கு
+            </button>
+            <button type="button" data-toggle-box="commitBodyWrap" class="pill-btn sub-surface px-2 py-1.5 text-xs font-black" title="Minimize / Maximize">▾</button>
+          </div>
         </div>
 
+        <div id="commitBodyWrap" class="space-y-3">
         <div class="grid grid-cols-3 gap-2">
           <button type="button" data-commit-tab="short" class="commit-tab-btn pill-btn py-2 rounded-xl bg-purple-600 text-white text-xs font-black">Short-Term</button>
           <button type="button" data-commit-tab="mid" class="commit-tab-btn pill-btn sub-surface py-2 text-xs font-extrabold">Mid-Term</button>
@@ -784,6 +806,7 @@
             உங்கள் Short-Term இலக்குகளை முதலில் நிறைவு செய்துவிட்டு அடுத்த கட்டமாக Mid-Term இலக்குகளுக்கு மாறுங்கள்.
           </p>
         </div>
+        </div>
       </section>
       </div>
 
@@ -796,11 +819,15 @@
             <h2 class="text-sm font-black" data-i18n="sec_profit">🚀 Income / Profit (Short • Mid • Long-Term)</h2>
             <p class="text-[11px] text-muted" data-i18n="sub_profit">வருமான &amp; லாப வளர்ச்சி இலக்குகள்</p>
           </div>
-          <button type="button" data-action="addProfitHorizon" class="pill-btn px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow" data-i18n="btn_add_profit">
-            + Profit இலக்கு
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-action="addProfitHorizon" class="pill-btn px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow" data-i18n="btn_add_profit">
+              + Profit இலக்கு
+            </button>
+            <button type="button" data-toggle-box="profitBodyWrap" class="pill-btn sub-surface px-2 py-1.5 text-xs font-black" title="Minimize / Maximize">▾</button>
+          </div>
         </div>
 
+        <div id="profitBodyWrap" class="space-y-3">
         <div class="grid grid-cols-3 gap-2">
           <button type="button" data-profit-tab="short" class="profit-tab-btn pill-btn py-2 rounded-xl bg-emerald-600 text-white text-xs font-black">Short-Term</button>
           <button type="button" data-profit-tab="mid" class="profit-tab-btn pill-btn sub-surface py-2 text-xs font-extrabold">Mid-Term</button>
@@ -823,6 +850,7 @@
         </div>
 
         <div id="profitHorizonList" class="space-y-2"></div>
+        </div>
       </section>
 
       <!-- 9. Financial Independence & Wealth Target -->
@@ -979,9 +1007,13 @@
               <span class="text-xs font-black" data-i18n="sec_debt">💳 கடன் &amp; EMI கண்காணிப்பு</span>
               <div id="totalMonthlyEmiBadge" class="text-[10px] font-extrabold text-amber-400 mt-0.5">Total Monthly EMI: ₹0</div>
             </div>
-            <button type="button" data-action="addDebt" class="pill-btn px-2.5 py-1 rounded-lg bg-pink-500/20 text-pink-400 text-[10px] font-extrabold">+ Debt / EMI</button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="addDebt" class="pill-btn px-2.5 py-1 rounded-lg bg-pink-500/20 text-pink-400 text-[10px] font-extrabold">+ Debt / EMI</button>
+              <button type="button" data-toggle-box="debtBodyWrap" class="pill-btn bg-black/25 border border-purple-500/30 px-2 py-1 rounded-lg text-[10px] font-black" title="Minimize / Maximize">▾</button>
+            </div>
           </div>
 
+          <div id="debtBodyWrap" class="space-y-2.5">
           <div class="bg-black/25 border border-purple-500/20 rounded-xl p-2.5 space-y-2">
             <div class="grid grid-cols-3 gap-1.5 text-center">
               <div class="bg-black/30 rounded-lg p-1.5">
@@ -1015,6 +1047,7 @@
               கடன்களை Aggressive, Moderate, Quick என வகைப்படுத்துங்கள் — AI முதலில் எதை அடைப்பது லாபகரமானது என வழிகாட்டும்.
             </p>
           </div>
+          </div>
         </div>
 
         <!-- My Holdings -->
@@ -1022,13 +1055,17 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <span class="text-xs font-black" data-i18n="sec_holdings">🌐 My Holdings (Indian &amp; Foreign Market)</span>
-              <div class="text-[10px] text-muted mt-0.5" data-i18n="sub_holdings">Stocks • ETFs • Mutual Funds &amp; Futuristic Watchlist</div>
+              <div class="text-[10px] text-muted mt-0.5" data-i18n="sub_holdings">Stocks • ETFs • Mutual Funds &amp; எதிர்காலத் திட்டம்</div>
             </div>
-            <button type="button" data-action="addHolding" class="pill-btn px-2.5 py-1 rounded-lg bg-sky-500/25 text-sky-300 text-[10px] font-black border border-sky-400/30">
-              + Add Holding
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="addHolding" class="pill-btn px-2.5 py-1 rounded-lg bg-sky-500/25 text-sky-300 text-[10px] font-black border border-sky-400/30">
+                + Add Holding
+              </button>
+              <button type="button" data-toggle-box="holdingsBodyWrap" class="pill-btn bg-black/25 border border-sky-400/30 px-2 py-1 rounded-lg text-[10px] font-black" title="Minimize / Maximize">▾</button>
+            </div>
           </div>
 
+          <div id="holdingsBodyWrap" class="space-y-2.5">
           <div class="grid grid-cols-2 gap-1.5">
             <button type="button" data-hold-mkt="indian" class="hold-mkt-btn pill-btn py-1.5 rounded-xl bg-sky-600 text-white text-[11px] font-black">
               🇮🇳 Indian Market
@@ -1066,6 +1103,7 @@
           </div>
 
           <div id="holdingsListBox" class="space-y-1.5 max-h-60 overflow-y-auto no-scrollbar"></div>
+          </div>
         </div>
 
         <!-- Monthly SIP Investment -->
@@ -1075,9 +1113,13 @@
               <span class="text-xs font-black" data-i18n="sec_sip">📈 My SIP (Daily • Weekly • Monthly)</span>
               <div class="text-[10px] text-muted mt-0.5" data-i18n="sub_sip">Indian &amp; Foreign • Stocks • ETFs • Mutual Funds</div>
             </div>
-            <button type="button" data-action="addSip" class="pill-btn px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-black border border-emerald-400/30">+ Add SIP</button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="addSip" class="pill-btn px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-black border border-emerald-400/30">+ Add SIP</button>
+              <button type="button" data-toggle-box="sipBodyWrap" class="pill-btn bg-black/25 border border-emerald-400/30 px-2 py-1 rounded-lg text-[10px] font-black" title="Minimize / Maximize">▾</button>
+            </div>
           </div>
 
+          <div id="sipBodyWrap" class="space-y-2.5">
           <div class="grid grid-cols-2 gap-1.5">
             <button type="button" data-sip-mkt="indian" class="sip-mkt-btn pill-btn py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-black">
               🇮🇳 Indian Market
@@ -1122,6 +1164,7 @@
           </div>
 
           <div id="sipListBox" class="space-y-1.5 max-h-60 overflow-y-auto no-scrollbar"></div>
+          </div>
         </div>
       </section>
       </div>
@@ -1182,9 +1225,12 @@
   <!-- Universal Action Modal -->
   <div id="actionModalBackdrop" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="surface-card w-full max-w-md p-4 sm:p-5 space-y-3 max-h-[88vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-purple-500/20 pb-2.5">
-        <h3 id="modalTitle" class="text-sm font-black">Action</h3>
-        <button id="closeModalBtn" type="button" class="pill-btn sub-surface px-2.5 py-1 text-xs font-black">✕</button>
+      <div class="flex items-center justify-between gap-2 border-b border-purple-500/20 pb-2.5">
+        <h3 id="modalTitle" class="text-sm font-black truncate">Action</h3>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button id="downloadGuidePdfBtn" type="button" class="pill-btn hidden px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-[10.5px] font-black shadow">📄 Download PDF</button>
+          <button id="closeModalBtn" type="button" class="pill-btn sub-surface px-2.5 py-1 text-xs font-black">✕</button>
+        </div>
       </div>
       <div id="modalBody" class="space-y-3 text-xs"></div>
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-purple-500/20">
@@ -3185,6 +3231,8 @@
       document.getElementById("modalBody").innerHTML = bodyHtml;
       const saveBtn = document.getElementById("modalSaveBtn");
       if (saveBtn) saveBtn.textContent = "Save";
+      const guidePdfBtn = document.getElementById("downloadGuidePdfBtn");
+      if (guidePdfBtn) guidePdfBtn.classList.add("hidden");
       currentModalSubmit = onSubmit;
       const bd = document.getElementById("actionModalBackdrop");
       bd.classList.remove("hidden");
@@ -3199,6 +3247,8 @@
       const bd = document.getElementById("actionModalBackdrop");
       bd.classList.add("hidden");
       bd.classList.remove("flex");
+      const guidePdfBtn = document.getElementById("downloadGuidePdfBtn");
+      if (guidePdfBtn) guidePdfBtn.classList.add("hidden");
       currentModalSubmit = null;
     }
 
@@ -3681,6 +3731,17 @@
     }
 
     document.addEventListener("click", (e) => {
+      const toggleBoxBtn = e.target.closest("[data-toggle-box]");
+      if (toggleBoxBtn) {
+        const boxId = toggleBoxBtn.getAttribute("data-toggle-box");
+        const targetBox = document.getElementById(boxId);
+        if (targetBox) {
+          const isHidden = targetBox.classList.toggle("hidden");
+          toggleBoxBtn.textContent = isHidden ? "▸" : "▾";
+        }
+        return;
+      }
+
       const actBtn = e.target.closest("[data-action]");
       if (actBtn) {
         handleQuickAction(actBtn.getAttribute("data-action"));
@@ -4863,11 +4924,49 @@
       const lang = appState.lang === "en" ? "en" : "ta";
       openModal(
         lang === "en" ? "🤖 Step-by-Step Portfolio & AI Roadmap" : "🤖 முழுமையான Step-by-Step AI வழிகாட்டி",
-        buildAccurateAiBlueprint(),
+        `<div id="aiGuidePrintableArea" class="p-1">${buildAccurateAiBlueprint()}</div>`,
         () => closeModal()
       );
       const saveBtn = document.getElementById("modalSaveBtn");
       if (saveBtn) saveBtn.textContent = "Got It ✓";
+      const guidePdfBtn = document.getElementById("downloadGuidePdfBtn");
+      if (guidePdfBtn) {
+        guidePdfBtn.classList.remove("hidden");
+        guidePdfBtn.onclick = async () => {
+          const area = document.getElementById("aiGuidePrintableArea");
+          if (!area) return;
+          showToast("Downloading AI Roadmap PDF...");
+          try {
+            const bgColor = appState.theme === "light" ? "#ffffff" : "#120d26";
+            const canvas = await html2canvas(area, { scale: 2, backgroundColor: bgColor, useCORS: true });
+            const imgData = canvas.toDataURL("image/png");
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF("p", "mm", "a4");
+            const pageWidth = pdf.internal.pageSize.getWidth();
+            const pageHeight = pdf.internal.pageSize.getHeight();
+            const margin = 8;
+            const usableW = pageWidth - margin * 2;
+            const imgH = (canvas.height * usableW) / canvas.width;
+            let heightLeft = imgH;
+            let position = margin;
+
+            pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
+            heightLeft -= pageHeight - margin * 2;
+
+            while (heightLeft > 0) {
+              position = heightLeft - imgH + margin;
+              pdf.addPage();
+              pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
+              heightLeft -= pageHeight - margin * 2;
+            }
+            pdf.save(`Natrax_AI_StepByStep_Roadmap_${TODAY_INFO.full}.pdf`);
+            showToast("AI Roadmap PDF Downloaded ✓");
+          } catch (err) {
+            console.error(err);
+            showToast("PDF Export Error");
+          }
+        };
+      }
     }
 
     document.getElementById("openOverallAiOverviewBtn").onclick = openOverallAiOverviewModal;
