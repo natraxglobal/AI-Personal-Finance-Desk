@@ -145,6 +145,22 @@
       color: #09090b !important;
     }
 
+    html[data-theme="light"] #calMonthlyPerfTag {
+      color: #09090b !important;
+    }
+
+    @keyframes tvLivePulse {
+      0% { transform: scale(1); opacity: 0.9; }
+      70% { transform: scale(2.8); opacity: 0; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+
+    .tv-pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tvLivePulse 1.6s infinite cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .tv-chart-shell {
       background: #050507;
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -655,7 +671,7 @@
           <div class="sub-surface p-2.5 space-y-1.5">
             <div class="flex items-center justify-between text-[10.5px] font-extrabold text-muted">
               <span data-i18n="cal_month_perf">மாதாந்திர ஒட்டுமொத்த செயல்பாடு</span>
-              <span id="calMonthlyPerfTag" class="font-black text-white">Month</span>
+              <span id="calMonthlyPerfTag" class="font-black">Month</span>
             </div>
             <div class="grid grid-cols-4 gap-1.5 text-center text-[11px]">
               <div class="dark-tile-fix bg-black/40 border border-white/10 rounded-lg p-1.5">
@@ -1716,17 +1732,17 @@
 
     function createDefaultState() {
       return {
-        theme: "dark",
+        theme: "light",
         lang: "ta",
         overviewPeriod: "overall",
-        selectedMonth: TODAY_INFO.ym,
-        selectedDay: TODAY_INFO.d,
+        selectedMonth: "2026-12",
+        selectedDay: 1,
         activeCommitTab: "short",
         activeProfitTab: "short",
         accountProfile: {
           id: "NIDHI-IND-849201",
-          name: "Nidhi Wealth Member",
-          email: "member@nidhi-ai.app"
+          name: "ShivPrem",
+          email: "shivprem@nidhi-ai.app"
         },
         apiConfig: {
           geminiKey: "",
@@ -1737,15 +1753,108 @@
         manualAdjust: { income: 0, expense: 0, invest: 0, debt: 0 },
         oneYearTarget: 2000000,
         fiveYearTarget: 10000000,
-        targetYear: Number(TODAY_INFO.y) + 5,
-        entries: [],
-        compulsory: [],
-        bills: [],
-        commitments: [],
-        profitHorizons: [],
-        debts: [],
+        targetYear: 2031,
+        entries: [
+          { id: "inc_1796098424747", type: "income", title: "Day Income (2026-12-01)", amount: 12000, date: "2026-12-01" },
+          { id: "exp_1796098521447", type: "expense", title: "FOOD", amount: 340, date: "2026-12-01" },
+          { id: "exp_1796098546010", type: "expense", title: "RENT", amount: 3500, date: "2026-12-01" },
+          { id: "exp_1796015451614", type: "expense", title: "FOOD", amount: 30, date: "2026-11-30" },
+          { id: "exp_1795943007604", type: "expense", title: "FOOD", amount: 500, date: "2026-11-29" },
+          { id: "exp_1795866716201", type: "expense", title: "FOOD", amount: 200, date: "2026-11-28" },
+          { id: "exp_1795925776148", type: "expense", title: "FOOD NIGHT", amount: 150, date: "2026-11-28" },
+          { id: "exp_1795925788705", type: "expense", title: "PETROL", amount: 100, date: "2026-11-28" },
+          { id: "exp_1795843919526", type: "expense", title: "FOOD", amount: 160, date: "2026-11-27" },
+          { id: "exp_1795843950451", type: "expense", title: "RAPIDO TEMPLE", amount: 60, date: "2026-11-27" },
+          { id: "exp_1795844063219", type: "expense", title: "TEMPLE POOJA", amount: 2260, date: "2026-11-27" },
+          { id: "inc_1795843586667", type: "income", title: "MURALI", amount: 800, date: "2026-11-26" },
+          { id: "inc_1795843611910", type: "income", title: "RAPIDO SIVE", amount: 58, date: "2026-11-26" },
+          { id: "inc_1795843640467", type: "income", title: "VENKATESH C3", amount: 4050, date: "2026-11-26" },
+          { id: "inc_1795843666347", type: "income", title: "RAPIDO PARCEL", amount: 160, date: "2026-11-26" },
+          { id: "exp_1795843765080", type: "expense", title: "FOOD", amount: 300, date: "2026-11-26" },
+          { id: "exp_1795843806534", type: "expense", title: "TEMPLE BUS", amount: 135, date: "2026-11-26" },
+          { id: "exp_1795843838269", type: "expense", title: "YOTUBE PREMIUM", amount: 159, date: "2026-11-26" },
+          { id: "exp_1795843867309", type: "expense", title: "RAPIDO TEMPLE", amount: 50, date: "2026-11-26" },
+          { id: "exp_1795588445693", type: "expense", title: "NIGHT FOOD", amount: 200, date: "2026-11-24" },
+          { id: "inc_1795451105961", type: "income", title: "சிதம்பரம் நடராஜர் C3", amount: 500, date: "2026-11-23" },
+          { id: "inc_1795497756041", type: "income", title: "SUMITHRA", amount: 1000, date: "2026-11-23" },
+          { id: "exp_1795497803497", type: "expense", title: "Pay Mobile Bill", amount: 1179, date: "2026-11-23" },
+          { id: "inc_1795363330860", type: "income", title: "Prabhu Ram சிதம்பர நடராஜன்", amount: 1000, date: "2026-11-22" },
+          { id: "exp_1795328766855", type: "expense", title: "Petrol", amount: 100, date: "2026-11-22" },
+          { id: "exp_1795363346991", type: "expense", title: "Food", amount: 300, date: "2026-11-22" },
+          { id: "exp_1795363363303", type: "expense", title: "Shopping Temple", amount: 300, date: "2026-11-22" },
+          { id: "exp_1795363369072", type: "expense", title: "Room", amount: 200, date: "2026-11-22" },
+          { id: "exp_1795271913910", type: "expense", title: "Food", amount: 250, date: "2026-11-21" },
+          { id: "exp_1795271940120", type: "expense", title: "Note Book & Snacks", amount: 40, date: "2026-11-21" }
+        ],
+        compulsory: [
+          { id: "comp_1796098654460", month: "2026-12", title: "RENT (10TH)", amount: 3500, done: false },
+          { id: "comp_1796098680337", month: "2026-12", title: "EMI (15TH TO 20TH)", amount: 10000, done: false },
+          { id: "comp_1796098707999", month: "2026-12", title: "FOOD", amount: 2000, done: false },
+          { id: "comp_1796098726755", month: "2026-12", title: "PETROL", amount: 1000, done: false },
+          { id: "comp_1796098911374", month: "2026-12", title: "PONGAL SAVINGS", amount: 5000, done: false },
+          { id: "comp_1796099099158", month: "2026-12", title: "AIRTEL BILL (20TH)", amount: 1200, done: false },
+          { id: "comp_1795586856533", month: "2026-11", title: "MOBILERECHARGE (15)", amount: 1200, done: true },
+          { id: "comp_1795586890351", month: "2026-11", title: "FOOD", amount: 3000, done: true },
+          { id: "comp_1795586912775", month: "2026-11", title: "EMI", amount: 10000, done: false },
+          { id: "comp_1795586950038", month: "2026-11", title: "RENT (5TH)", amount: 3500, done: true },
+          { id: "comp_1795586989865", month: "2026-11", title: "BIKE PETROL", amount: 1500, done: true },
+          { id: "comp_1795587066839", month: "2026-11", title: "SPIRITUAL TRAVEL", amount: 2500, done: true }
+        ],
+        bills: [
+          { id: "bill_1795844632222", title: "AIRTEL", amount: 1179, dueDate: "2026-11-24", paid: true }
+        ],
+        commitments: [
+          { id: "com_1795270997183", horizon: "short", title: "HOUSE ADVANCE", target: 15000, saved: 4500 },
+          { id: "com_1795271231251", horizon: "short", title: "Laptop Update", target: 4000, saved: 1000 },
+          { id: "com_1795273520090", horizon: "short", title: "BIKE SERVICE", target: 3500, saved: 500 },
+          { id: "com_1795273715045", horizon: "short", title: "Emergency Fund", target: 5000, saved: 0 },
+          { id: "com_1795363580241", horizon: "short", title: "Muthuraj Bro", target: 2500, saved: 0 },
+          { id: "com_1795273408801", horizon: "mid", title: "PC- SET UP", target: 45000, saved: 0 },
+          { id: "com_1795273619040", horizon: "mid", title: "Family Emergency Fund", target: 20000, saved: 0 },
+          { id: "com_1795273681237", horizon: "mid", title: "Algo Swing & trade Capital", target: 50000, saved: 0 },
+          { id: "com_1795845466551", horizon: "mid", title: "CLOSE ALL LOAN AND DEBTS-2027", target: 1200000, saved: 0 },
+          { id: "com_1795845498796", horizon: "mid", title: "SAVE TARGET-2027", target: 1000000, saved: 0 },
+          { id: "com_1795845623870", horizon: "mid", title: "COIMBATORE LEASE HOUSE -2027", target: 500000, saved: 0 },
+          { id: "com_1795845692262", horizon: "mid", title: "GOOD LAPTOP", target: 150000, saved: 0 },
+          { id: "com_1795845723469", horizon: "mid", title: "TABLET", target: 70000, saved: 0 },
+          { id: "com_1795845842905", horizon: "mid", title: "MONTHLY PASSIVE FD OR MF-INCOME-2027", target: 1000000, saved: 0 },
+          { id: "com_1795846454741", horizon: "mid", title: "BUY GOLD", target: 500000, saved: 0 },
+          { id: "com_1795845930065", horizon: "long", title: "SHIV RUDRA FOUNDATIONS-2030", target: 10000000, saved: 0 },
+          { id: "com_1795845994031", horizon: "long", title: "HOUSE TENKSAI-2030", target: 10000000, saved: 0 },
+          { id: "com_1795846038212", horizon: "long", title: "COIMBATORE OWN HOUSE -2030", target: 10000000, saved: 0 },
+          { id: "com_1795846109848", horizon: "long", title: "TENKASI FARM HOUSE", target: 5000000, saved: 0 },
+          { id: "com_1795846138185", horizon: "long", title: "COIMBATORE FARM HOUSE", target: 5000000, saved: 0 },
+          { id: "com_1795846409680", horizon: "long", title: "RECOVER GOLD -2028", target: 2000000, saved: 0 }
+        ],
+        profitHorizons: [
+          { id: "prf_1795271409836", horizon: "short", title: "Acting driver job", target: 20000, achieved: 0 },
+          { id: "prf_1795271489805", horizon: "short", title: "Freelance work from all My Bussines Brands", target: 10000, achieved: 0 },
+          { id: "prf_1795271559809", horizon: "short", title: "Swing Target", target: 5000, achieved: 0 },
+          { id: "prf_1795271578307", horizon: "short", title: "Position", target: 5000, achieved: 0 },
+          { id: "prf_1795271615996", horizon: "short", title: "Algo", target: 45000, achieved: 0 },
+          { id: "prof_1795943232376", horizon: "short", title: "HYBRID MANUAL SWING TRADE", target: 20000, achieved: 0 }
+        ],
+        debts: [
+          { id: "debt_1795588597319", title: "INDUS BANK", total: 120000, remaining: 70000, emi: 5000, priority: "aggressive" },
+          { id: "debt_1795588620800", title: "MUTHOOD", total: 75000, remaining: 66000, emi: 4500, priority: "aggressive" },
+          { id: "debt_1795588775058", title: "ANISH MAMA", total: 100000, remaining: 100000, emi: 0, priority: "moderate" },
+          { id: "debt_1795588792900", title: "DUBAI PART-1", total: 30000, remaining: 30000, emi: 600, priority: "aggressive" },
+          { id: "debt_1795588828152", title: "CANARA BANK", total: 65000, remaining: 65000, emi: 0, priority: "aggressive" },
+          { id: "debt_1795588905212", title: "EDUCATION LOAN", total: 80000, remaining: 80000, emi: 0, priority: "moderate" },
+          { id: "debt_1795844385123", title: "MUTHURAJ", total: 30000, remaining: 30000, emi: 0, priority: "moderate" },
+          { id: "debt_1795844414106", title: "MARUTHEASAN", total: 300000, remaining: 300000, emi: 0, priority: "moderate" },
+          { id: "debt_1795972586033", title: "DUBAI PART 2", total: 50000, remaining: 50000, emi: 1500, priority: "aggressive" },
+          { id: "debt_1795972708771", title: "DUBAI PART-3", total: 100000, remaining: 100000, emi: 2000, priority: "aggressive" }
+        ],
         holdings: [],
-        sips: [],
+        sips: [
+          { id: "sip_1795954227693", market: "indian", category: "mf", freq: "monthly", name: "LARGE CAP INDIAN COMPANIES", amount: 500, invested: 0, current: 0 },
+          { id: "sip_1795954292364", market: "indian", category: "mf", freq: "monthly", name: "HYBRID FUND", amount: 200, invested: 0, current: 0 },
+          { id: "sip_1795954343205", market: "indian", category: "mf", freq: "monthly", name: "METALS", amount: 200, invested: 0, current: 0 },
+          { id: "sip_1795954366946", market: "indian", category: "mf", freq: "monthly", name: "FUTURE TECHNOLOGY", amount: 200, invested: 0, current: 0 },
+          { id: "sip_1795954398426", market: "indian", category: "mf", freq: "monthly", name: "FUTURE ENERGY", amount: 200, invested: 0, current: 0 },
+          { id: "sip_1795954450775", market: "indian", category: "mf", freq: "monthly", name: "BONDS", amount: 300, invested: 0, current: 0 }
+        ],
         swpSteps: [
           { id: "swp1", monthly: 10, corpus: 2000, done: false },
           { id: "swp2", monthly: 100, corpus: 20000, done: false },
@@ -1765,31 +1874,102 @@
       if (!raw || typeof raw !== "object") return base;
       const merged = { ...base, ...raw };
 
-      // Normalize entries (supports income/credit & expense/debit/spend)
+      // 1. Extract entries from BOTH flat `entries` AND nested `months[ym].income / expense` (Natrax backup schema)
+      const collectedEntries = [];
+      const seenEntryIds = new Set();
+
+      if (raw.months && typeof raw.months === "object") {
+        Object.keys(raw.months).forEach((ym) => {
+          const mObj = raw.months[ym] || {};
+          (Array.isArray(mObj.income) ? mObj.income : []).forEach((inc, idx) => {
+            const id = inc.id || `m_inc_${ym}_${idx}`;
+            if (seenEntryIds.has(id)) return;
+            seenEntryIds.add(id);
+            collectedEntries.push({
+              id,
+              type: "income",
+              title: inc.title || inc.name || "Income",
+              amount: Math.abs(Number(inc.amount ?? 0)) || 0,
+              date: (inc.date || `${ym}-01`).slice(0, 10)
+            });
+          });
+          (Array.isArray(mObj.expense) ? mObj.expense : []).forEach((exp, idx) => {
+            const id = exp.id || `m_exp_${ym}_${idx}`;
+            if (seenEntryIds.has(id)) return;
+            seenEntryIds.add(id);
+            collectedEntries.push({
+              id,
+              type: "expense",
+              title: exp.title || exp.name || "Spend",
+              amount: Math.abs(Number(exp.amount ?? 0)) || 0,
+              date: (exp.date || `${ym}-01`).slice(0, 10)
+            });
+          });
+        });
+      }
+
       const rawEntries = Array.isArray(raw.entries) ? raw.entries : (Array.isArray(raw.transactions) ? raw.transactions : []);
-      merged.entries = rawEntries.map((e, idx) => {
+      rawEntries.forEach((e, idx) => {
+        const id = e.id || `e_${Date.now()}_${idx}`;
+        if (seenEntryIds.has(id)) return;
+        seenEntryIds.add(id);
         const tRaw = String(e.type || e.kind || "income").toLowerCase();
         const isInc = tRaw === "income" || tRaw === "credit" || tRaw === "received" || tRaw === "in";
-        return {
-          id: e.id || `e_${Date.now()}_${idx}`,
+        collectedEntries.push({
+          id,
           type: isInc ? "income" : "expense",
           title: e.title || e.name || e.note || (isInc ? "Income" : "Spend"),
           amount: Math.abs(Number(e.amount ?? e.val ?? 0)) || 0,
           date: (e.date || TODAY_INFO.full).slice(0, 10)
-        };
+        });
       });
 
-      // Normalize compulsory commitments
-      const rawComp = Array.isArray(raw.compulsory) ? raw.compulsory : [];
-      merged.compulsory = rawComp.map((c, idx) => ({
-        id: c.id || `c_${Date.now()}_${idx}`,
-        month: (c.month || TODAY_INFO.ym).slice(0, 7),
-        title: c.title || c.name || "Compulsory",
-        amount: Math.abs(Number(c.amount ?? 0)) || 0,
-        done: Boolean(c.done || c.paid || c.completed)
-      }));
+      // Sort newest date first
+      collectedEntries.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      merged.entries = collectedEntries;
 
-      // Normalize bills
+      // 2. Extract compulsory commitments from BOTH nested `months[ym].compulsory` AND flat `compulsory`
+      const collectedComp = [];
+      const seenCompIds = new Set();
+      if (raw.months && typeof raw.months === "object") {
+        Object.keys(raw.months).forEach((ym) => {
+          const mObj = raw.months[ym] || {};
+          (Array.isArray(mObj.compulsory) ? mObj.compulsory : []).forEach((c, idx) => {
+            const id = c.id || `m_comp_${ym}_${idx}`;
+            if (seenCompIds.has(id)) return;
+            seenCompIds.add(id);
+            const reqAmt = Math.abs(Number(c.required ?? c.amount ?? 0)) || 0;
+            const covAmt = Math.abs(Number(c.covered ?? 0)) || 0;
+            const isDone = Boolean(c.done || c.paid || c.completed) || (reqAmt > 0 && covAmt >= reqAmt);
+            const noteSuffix = c.dueNote && c.dueNote !== "0" ? ` (${c.dueNote})` : "";
+            collectedComp.push({
+              id,
+              month: (c.month || ym).slice(0, 7),
+              title: `${c.title || c.name || "Compulsory"}${noteSuffix}`,
+              amount: reqAmt,
+              done: isDone
+            });
+          });
+        });
+      }
+      const rawComp = Array.isArray(raw.compulsory) ? raw.compulsory : [];
+      rawComp.forEach((c, idx) => {
+        const id = c.id || `c_${Date.now()}_${idx}`;
+        if (seenCompIds.has(id)) return;
+        seenCompIds.add(id);
+        const reqAmt = Math.abs(Number(c.required ?? c.amount ?? 0)) || 0;
+        const covAmt = Math.abs(Number(c.covered ?? 0)) || 0;
+        collectedComp.push({
+          id,
+          month: (c.month || TODAY_INFO.ym).slice(0, 7),
+          title: c.title || c.name || "Compulsory",
+          amount: reqAmt,
+          done: Boolean(c.done || c.paid || c.completed) || (reqAmt > 0 && covAmt >= reqAmt)
+        });
+      });
+      merged.compulsory = collectedComp;
+
+      // 3. Normalize bills
       const rawBills = Array.isArray(raw.bills) ? raw.bills : [];
       merged.bills = rawBills.map((b, idx) => ({
         id: b.id || `b_${Date.now()}_${idx}`,
@@ -1799,7 +1979,7 @@
         paid: Boolean(b.paid || b.done)
       }));
 
-      // Normalize Short / Mid / Long Commitments / Goals
+      // 4. Normalize Short / Mid / Long Commitments / Goals
       const rawGoals = Array.isArray(raw.commitments) ? raw.commitments : (Array.isArray(raw.goals) ? raw.goals : []);
       merged.commitments = rawGoals.map((g, idx) => {
         const hRaw = String(g.horizon || g.term || "short").toLowerCase();
@@ -1813,7 +1993,7 @@
         };
       });
 
-      // Normalize Profit Horizons
+      // 5. Normalize Profit Horizons
       const rawProf = Array.isArray(raw.profitHorizons) ? raw.profitHorizons : (Array.isArray(raw.profits) ? raw.profits : []);
       merged.profitHorizons = rawProf.map((p, idx) => {
         const hRaw = String(p.horizon || p.term || "short").toLowerCase();
@@ -1827,22 +2007,25 @@
         };
       });
 
-      // Normalize Debts
+      // 6. Normalize Debts (supports total & paid -> remaining = total - paid)
       const rawDebts = Array.isArray(raw.debts) ? raw.debts : [];
       merged.debts = rawDebts.map((d, idx) => {
-        const rem = Math.abs(Number(d.remaining ?? d.balance ?? d.amount ?? d.total ?? 0)) || 0;
-        const tot = Math.max(rem, Math.abs(Number(d.total ?? rem)) || 0);
+        const tot = Math.abs(Number(d.total ?? d.remaining ?? d.amount ?? 0)) || 0;
+        const paidAmt = Math.abs(Number(d.paid ?? 0)) || 0;
+        const rem = d.remaining !== undefined
+          ? (Math.abs(Number(d.remaining)) || 0)
+          : Math.max(0, tot - paidAmt);
         return {
           id: d.id || `d_${Date.now()}_${idx}`,
           title: d.title || d.name || "Debt",
-          total: tot,
+          total: Math.max(tot, rem),
           remaining: rem,
           emi: Math.abs(Number(d.emi ?? 0)) || 0,
           priority: d.priority || "moderate"
         };
       });
 
-      // Normalize Holdings
+      // 7. Normalize Holdings
       const rawHold = Array.isArray(raw.holdings) ? raw.holdings : [];
       merged.holdings = rawHold.map((h, idx) => {
         const inv = Math.abs(Number(h.invested ?? h.amount ?? 0)) || 0;
@@ -1857,16 +2040,16 @@
         };
       });
 
-      // Normalize SIPs
-      const rawSip = Array.isArray(raw.sips) ? raw.sips : [];
+      // 8. Normalize SIPs (supports `sips` AND `sipItems` with `installment` / `frequency` / `currentValue`)
+      const rawSip = Array.isArray(raw.sips) ? raw.sips : (Array.isArray(raw.sipItems) ? raw.sipItems : []);
       merged.sips = rawSip.map((s, idx) => {
-        const amt = Math.abs(Number(s.amount ?? 0)) || 0;
-        const cur = Math.abs(Number(s.current ?? s.invested ?? amt)) || 0;
+        const amt = Math.abs(Number(s.amount ?? s.installment ?? 0)) || 0;
+        const cur = Math.abs(Number(s.current ?? s.currentValue ?? s.invested ?? 0)) || 0;
         return {
           id: s.id || `s_${Date.now()}_${idx}`,
           market: String(s.market || "indian").toLowerCase().includes("for") ? "foreign" : "indian",
           category: s.category || "mf",
-          freq: s.freq || "monthly",
+          freq: s.freq || s.frequency || "monthly",
           name: s.name || s.title || "SIP",
           amount: amt,
           invested: Math.abs(Number(s.invested ?? cur)) || 0,
@@ -1874,7 +2057,7 @@
         };
       });
 
-      // Normalize Manual Adjustments & Targets
+      // 9. Normalize Manual Adjustments & Targets (supports `goal2030Target` -> 1 Cr)
       const adj = raw.manualAdjust || {};
       merged.manualAdjust = {
         income: Number(adj.income) || 0,
@@ -1882,12 +2065,11 @@
         invest: Number(adj.invest) || 0,
         debt: Number(adj.debt) || 0
       };
-      merged.oneYearTarget = Number(raw.oneYearTarget ?? raw.stage1Target ?? 0) || 0;
-      merged.fiveYearTarget = Number(raw.fiveYearTarget ?? raw.fullTarget ?? 0) || 0;
-      merged.targetYear = Number(raw.targetYear) || (Number(TODAY_INFO.y) + 5);
+      merged.oneYearTarget = Number(raw.oneYearTarget ?? raw.stage1Target ?? 2000000) || 2000000;
+      merged.fiveYearTarget = Number(raw.fiveYearTarget ?? raw.goal2030Target ?? raw.fullTarget ?? 10000000) || 10000000;
+      merged.targetYear = Number(raw.targetYear) || 2031;
       merged.swpSteps = Array.isArray(raw.swpSteps) && raw.swpSteps.length ? raw.swpSteps : base.swpSteps;
 
-      // Auto-focus selectedMonth to the latest entry month if imported entries exist and current month has 0 entries
       if (merged.entries.length > 0) {
         const hasCurrent = merged.entries.some((x) => (x.date || "").startsWith(merged.selectedMonth));
         if (!hasCurrent && merged.entries[0].date) {
@@ -1906,7 +2088,12 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === "object") {
-              return normalizeImportedState(parsed);
+              const norm = normalizeImportedState(parsed);
+              // If previous storage had zero entries, upgrade with the restored backup defaults
+              if ((norm.entries || []).length === 0 && (norm.debts || []).length === 0 && (norm.commitments || []).length === 0) {
+                return createDefaultState();
+              }
+              return norm;
             }
           }
         } catch (e) {}
@@ -1996,22 +2183,33 @@
       yInc += totalProfitAchieved;
 
       // Compulsory commitments (done -> expense, pending -> compulsoryNeeded)
+      // Avoid double-counting if already logged as an explicit expense entry (e.g. exp_comp_...)
+      const explicitExpenseTitles = (appState.entries || [])
+        .filter((e) => e.type === "expense")
+        .map((e) => String(e.title || "").toUpperCase());
+
       let compulsoryNeeded = 0;
       (appState.compulsory || []).forEach((c) => {
         const amt = Number(c.amount) || 0;
+        const baseTitle = String(c.title || "").split("(")[0].trim().toUpperCase();
+        const alreadyLogged = explicitExpenseTitles.some((t) => t.includes("COMPULSORY") && baseTitle && t.includes(baseTitle));
         if (c.done) {
-          ovExp += amt;
-          if (c.month === selYm) mExp += amt;
-          if ((c.month || "").startsWith(selYr)) yExp += amt;
+          if (!alreadyLogged) {
+            ovExp += amt;
+            if (c.month === selYm) mExp += amt;
+            if ((c.month || "").startsWith(selYr)) yExp += amt;
+          }
         } else if (c.month === selYm) {
           compulsoryNeeded += amt;
         }
       });
 
-      // Bills (paid -> expense)
+      // Bills (paid -> expense; avoid double-counting if Bill Paid entry already exists)
       (appState.bills || []).forEach((b) => {
         const amt = Number(b.amount) || 0;
-        if (b.paid) {
+        const bTitle = String(b.title || "").trim().toUpperCase();
+        const alreadyLogged = explicitExpenseTitles.some((t) => t.includes("BILL PAID") && bTitle && t.includes(bTitle));
+        if (b.paid && !alreadyLogged) {
           ovExp += amt;
           if ((b.dueDate || "").startsWith(selYm)) mExp += amt;
           if ((b.dueDate || "").startsWith(selYr)) yExp += amt;
@@ -2543,88 +2741,99 @@
         `;
 
       // Update Overall Progress Bars (Above Calendar & AI Section)
-      const goalProg = agg.totalGoalTarget > 0 ? Math.round((agg.totalGoalSavings / agg.totalGoalTarget) * 100) : 0;
-      const overallPct = Math.max(0, Math.min(100, Math.max(fiPct, goalProg)));
-      ["calTopProgressPct", "aiScoreBadge"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = `${overallPct}%`;
-      });
-      ["calTopProgressBar", "aiProgressBar"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.style.width = `${Math.max(4, overallPct)}%`;
-      });
-
-      // Render FI & Wealth Trajectory SVG Chart (Bottom = Years, Right = Target Amounts, Below 0 = Red Negative Zone)
+      // Render TradingView-Style Live Pulse Chart (Current Low/Negative Position Blinking at Bottom + Target Markers)
       const tvSvg = document.getElementById("tradingViewGrowthSvg");
       if (tvSvg) {
         const yearsCount = Math.max(2, endYear - startYear + 1);
         const startVal = agg.netWorth;
-        const annualNetFlow = agg.yNet > 0 ? agg.yNet : Math.max(0, agg.mNet * 12);
-        const naturalProj = startVal + annualNetFlow * (yearsCount - 1);
-        const endVal = fullFi > 0 ? fullFi : (stage1 > 0 ? stage1 : Math.max(100000, naturalProj, startVal + 100000));
-        const rawVals = [];
-        for (let i = 0; i < yearsCount; i++) {
-          const t = i / (yearsCount - 1);
-          const curved = startVal + (endVal - startVal) * Math.pow(t, 1.12);
-          rawVals.push({ yr: startYear + i, val: curved });
-        }
-        const maxVal = Math.max(endVal, stage1, startVal, 100000);
+        const endVal = fullFi > 0 ? fullFi : (stage1 > 0 ? stage1 : 10000000);
+        const maxVal = Math.max(endVal, stage1, startVal, 10000000);
         const minVal = Math.min(0, startVal, -Math.abs(agg.totalDebt));
         const span = Math.max(1, maxVal - minVal);
-        const padL = 14, padR = 286, padT = 18, padB = 152;
+        const padL = 14, padR = 282, padT = 18, padB = 152;
         const mapY = (v) => padB - ((v - minVal) / span) * (padB - padT);
         const zeroY = mapY(0);
         const stage1Y = mapY(stage1);
         const fullY = mapY(endVal);
-        const labelFill = appState.theme === "light" ? "#52525b" : "#a1a1aa";
+        const labelFill = appState.theme === "light" ? "#09090b" : "#a1a1aa";
+        const gridStroke = appState.theme === "light" ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.08)";
 
-        const pts = rawVals.map((item, idx) => {
-          const x = padL + (idx / Math.max(1, yearsCount - 1)) * (padR - padL);
-          return { x, y: mapY(item.val), yr: item.yr, val: item.val };
-        });
-
-        const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
-        const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${zeroY.toFixed(1)} L ${pts[0].x.toFixed(1)} ${zeroY.toFixed(1)} Z`;
+        // Build realistic TradingView-style price action history leading down into the current low point
+        const curX = 76;
+        const curY = mapY(startVal);
         const strokeColor = startVal < 0 ? "#ef4444" : "#10b981";
+        const historyPts = [
+          { x: padL, y: Math.min(padB - 4, Math.max(padT + 4, zeroY - 6)) },
+          { x: padL + 16, y: Math.min(padB - 4, Math.max(padT + 4, (zeroY + curY) * 0.45)) },
+          { x: padL + 32, y: Math.min(padB - 4, Math.max(padT + 4, (zeroY + curY) * 0.35)) },
+          { x: padL + 48, y: Math.min(padB - 4, Math.max(padT + 4, (zeroY + curY) * 0.78)) },
+          { x: curX, y: curY }
+        ];
+
+        const histLine = historyPts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+        const histArea = `${histLine} L ${curX.toFixed(1)} ${zeroY.toFixed(1)} L ${padL} ${zeroY.toFixed(1)} Z`;
 
         let svgHtml = `
           <defs>
             <linearGradient id="fiAreaGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.32" />
-              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.02" />
+              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.03" />
             </linearGradient>
           </defs>
         `;
+
+        // Subtle TradingView horizontal grid lines
+        [0.25, 0.5, 0.75].forEach((ratio) => {
+          const gy = padT + (padB - padT) * ratio;
+          svgHtml += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${padR}" y2="${gy.toFixed(1)}" stroke="${gridStroke}" stroke-width="1" />`;
+        });
 
         if (minVal < 0) {
           svgHtml += `<rect x="${padL}" y="${zeroY.toFixed(1)}" width="${padR - padL}" height="${Math.max(0, padB - zeroY).toFixed(1)}" fill="rgba(239, 68, 68, 0.14)" />`;
         }
 
-        // Grid & Right-Side Target Labels
+        // Right-Side 1 Cr Target, Stage-1 & Zero Reference Lines + Labels
         svgHtml += `
-          <line x1="${padL}" y1="${fullY.toFixed(1)}" x2="${padR}" y2="${fullY.toFixed(1)}" stroke="rgba(147, 51, 234, 0.45)" stroke-dasharray="3 3" />
-          <text x="290" y="${(fullY + 3).toFixed(1)}" fill="#a855f7" font-size="8" font-weight="900">${formatShortINR(endVal)}</text>
+          <line x1="${padL}" y1="${fullY.toFixed(1)}" x2="${padR}" y2="${fullY.toFixed(1)}" stroke="rgba(147, 51, 234, 0.55)" stroke-dasharray="3 3" />
+          <text x="286" y="${(fullY + 3).toFixed(1)}" fill="#a855f7" font-size="8.5" font-weight="900">${formatShortINR(endVal)}</text>
 
           ${stage1 > 0 && stage1 !== endVal ? `
-            <line x1="${padL}" y1="${stage1Y.toFixed(1)}" x2="${padR}" y2="${stage1Y.toFixed(1)}" stroke="rgba(234, 179, 8, 0.4)" stroke-dasharray="3 3" />
-            <text x="290" y="${(stage1Y + 3).toFixed(1)}" fill="#eab308" font-size="8" font-weight="900">${formatShortINR(stage1)}</text>
+            <line x1="${padL}" y1="${stage1Y.toFixed(1)}" x2="${padR}" y2="${stage1Y.toFixed(1)}" stroke="rgba(234, 179, 8, 0.45)" stroke-dasharray="3 3" />
+            <text x="286" y="${(stage1Y + 3).toFixed(1)}" fill="#eab308" font-size="8" font-weight="900">${formatShortINR(stage1)}</text>
           ` : ""}
 
           <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${padR}" y2="${zeroY.toFixed(1)}" stroke="rgba(161, 161, 170, 0.55)" stroke-width="1.2" />
-          <text x="290" y="${(zeroY + 3).toFixed(1)}" fill="${labelFill}" font-size="8" font-weight="900">₹0</text>
-          ${minVal < 0 ? `<text x="290" y="${padB}" fill="#ef4444" font-size="8" font-weight="900">${formatShortINR(minVal)}</text>` : ""}
+          <text x="286" y="${(zeroY + 3).toFixed(1)}" fill="${labelFill}" font-size="8" font-weight="900">₹0</text>
+          ${minVal < 0 ? `<text x="286" y="${padB}" fill="#ef4444" font-size="8" font-weight="900">${formatShortINR(minVal)}</text>` : ""}
 
-          <path d="${areaPath}" fill="url(#fiAreaGrad)" />
-          <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Short TradingView Price Curve Leading Into Current Low Point (No Giant Upward Line) -->
+          <path d="${histArea}" fill="url(#fiAreaGrad)" />
+          <path d="${histLine}" fill="none" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Horizontal TradingView Live Price Crosshair Line at Current Value -->
+          <line x1="${padL}" y1="${curY.toFixed(1)}" x2="${padR}" y2="${curY.toFixed(1)}" stroke="${strokeColor}" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.85" />
+          <rect x="284" y="${(curY - 7).toFixed(1)}" width="52" height="14" rx="3" fill="${strokeColor}" />
+          <text x="310" y="${(curY + 2.5).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="900">${formatShortINR(startVal)}</text>
         `;
 
-        pts.forEach((p) => {
-          const dotCol = p.val < 0 ? "#ef4444" : "#10b981";
-          svgHtml += `
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="${dotCol}" />
-            <text x="${p.x.toFixed(1)}" y="172" text-anchor="middle" fill="${labelFill}" font-size="8.5" font-weight="800">${p.yr}</text>
-          `;
-        });
+        // Bottom X-Axis Years (2026 -> 2031)
+        for (let i = 0; i < yearsCount; i++) {
+          const x = padL + (i / Math.max(1, yearsCount - 1)) * (padR - padL);
+          svgHtml += `<text x="${x.toFixed(1)}" y="172" text-anchor="middle" fill="${labelFill}" font-size="8.5" font-weight="800">${startYear + i}</text>`;
+        }
+
+        // Blinking Live TradingView Beacon Dot at Current Low Curve Position
+        const tagY = Math.max(16, Math.min(138, curY - 12));
+        const tagText = `LIVE: ${formatShortINR(startVal)}`;
+        svgHtml += `
+          <g>
+            <circle cx="${curX}" cy="${curY.toFixed(1)}" r="6" fill="${strokeColor}" class="tv-pulse-ring" />
+            <circle cx="${curX}" cy="${curY.toFixed(1)}" r="4.8" fill="${strokeColor}" stroke="#ffffff" stroke-width="1.6" />
+            <rect x="${curX - 36}" y="${tagY - 10}" width="74" height="14" rx="4" fill="${strokeColor}" />
+            <text x="${curX + 1}" y="${tagY - 0.5}" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="900">${tagText}</text>
+          </g>
+        `;
+
         tvSvg.innerHTML = svgHtml;
       }
 
