@@ -643,6 +643,14 @@
           <div class="w-full h-2.5 rounded-full bg-neutral-500/25 overflow-hidden">
             <div id="calTopProgressBar" class="h-full bg-gradient-to-r from-emerald-500 via-purple-500 to-yellow-400 rounded-full transition-all duration-300" style="width: 4%"></div>
           </div>
+          <!-- Inline AI Overview Box right below Overall Progress -->
+          <div id="inlineAiOverviewBox" class="sub-surface p-3 border-l-4 border-purple-500 space-y-1.5 text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-black flex items-center gap-1.5">🤖 <span data-i18n="inline_ai_ov_hdr">AI ஓவர்வியூ (நிகழ்நேர நிதி பகுப்பாய்வு)</span></span>
+              <span id="inlineAiOvBadge" class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[9.5px] font-black">LIVE AI</span>
+            </div>
+            <p id="inlineAiOverviewText" class="text-muted leading-relaxed font-medium"></p>
+          </div>
         </section>
 
         <!-- 3. Calendar & Daily Performance -->
@@ -729,7 +737,7 @@
             </div>
           </div>
 
-          <div class="sub-surface p-3 space-y-2">
+          <div id="sec-summary" class="sub-surface p-3 space-y-2">
             <div class="flex items-center justify-between text-[11px] font-black gap-2">
               <span data-i18n="monthly_perf">மாதாந்திர செயல்பாடு</span>
               <div class="flex items-center gap-1.5">
@@ -757,24 +765,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="sub-surface p-3 space-y-1.5">
-              <div class="flex items-center justify-between text-xs font-black">
-                <span class="val-positive" data-i18n="rec_hdr">பெற்ற வரவு</span>
-                <span id="receivedTotalBadge" class="val-positive">₹0</span>
-              </div>
-              <div id="receivedList" class="max-h-36 overflow-y-auto no-scrollbar"></div>
-            </div>
-            <div class="sub-surface p-3 space-y-1.5">
-              <div class="flex items-center justify-between text-xs font-black">
-                <span class="val-negative" data-i18n="sp_hdr">செய்த செலவு</span>
-                <span id="spendTotalBadge" class="val-negative">₹0</span>
-              </div>
-              <div id="spendList" class="max-h-36 overflow-y-auto no-scrollbar"></div>
-            </div>
-          </div>
-
-          <div class="sub-surface p-3 space-y-2">
+          <div id="sec-yearly-summary" class="sub-surface p-3 space-y-2">
             <div class="flex items-center justify-between text-[11px] font-black gap-2">
               <span data-i18n="yearly_perf">📆 வருடாந்திர செயல்பாடு</span>
               <div class="flex items-center gap-1.5">
@@ -1423,8 +1414,8 @@
     const I18N_DICT = {
       ta: {
         app_sub_name: "நிதி ஆப்",
-        ov_title: "Portfolio Overview",
-        ov_net_sub: "நிகர கையிருப்பு (Net Balance = Income − Spend)",
+        ov_title: "போர்ட்ஃபோலியோ ஓவர்வியூ",
+        ov_net_sub: "நிகர கையிருப்பு (வருமானம் − செலவு)",
         btn_edit_ov: "✏️ திருத்து",
         btn_ai_ov: "AI ஓவர்வியூ",
         tab_overall: "ஒட்டுமொத்தம்",
@@ -1435,7 +1426,7 @@
         lbl_invest: "முதலீடு",
         lbl_debt: "கடன்",
         lbl_hand: "கையிருப்பு",
-        lbl_savings: "மொத்த சேமிப்பு (Goals Saved + Surplus)",
+        lbl_savings: "மொத்த சேமிப்பு (இலக்கு சேமிப்பு + உபரி)",
         sep_m_hdr: "மாதாந்திர கணக்கு",
         sep_m_inc: "மாதாந்திர வரவு:",
         sep_m_exp: "மாதாந்திர செலவு:",
@@ -1457,6 +1448,7 @@
         qa_holdings: "பங்கு முதலீடுகள்",
         qa_goals: "இலக்குகள்",
         cal_top_prog_lbl: "ஒட்டுமொத்த வளர்ச்சி & இலக்கு முன்னேற்றம்",
+        inline_ai_ov_hdr: "AI ஓவர்வியூ (நிகழ்நேர நிதி பகுப்பாய்வு)",
         sec_cal: "📅 காலண்டர் & தினசரி செயல்பாடு",
         btn_day_entry: "+ நாள் பதிவு",
         cal_month_perf: "மாதாந்திர ஒட்டுமொத்த செயல்பாடு",
@@ -1478,7 +1470,7 @@
         comp_req: "மொத்த தேவை",
         comp_done: "முடித்தது",
         comp_pend: "மீதமுள்ளது",
-        sec_bills: "🧾 பில்கள் & செலுத்த வேண்டியவை (Airtel, EB, Phone)",
+        sec_bills: "🧾 பில்கள் & செலுத்த வேண்டியவை (ஏர்டெல், மின்சாரம், போன்)",
         sub_bills: "பில் செலுத்தியதும் தானாக மாதச் செலவில் பதிவாகும்",
         btn_add_bill: "+ பில் சேர்",
         bills_unpaid_lbl: "செலுத்த வேண்டிய பில்கள்",
@@ -1521,17 +1513,17 @@
         debt_prio_hdr: "முன்னுரிமை நிலை:",
         ai_debt_hdr: "🤖 AI கடன் & EMI அடைப்பு ஆலோசனை",
         sec_holdings: "🌐 பங்கு முதலீடுகள் (My Holdings)",
-        sub_holdings: "ஐகானை கிளிக் செய்து Stocks • ETF • MF நிர்வகிக்கவும்",
+        sub_holdings: "ஐகானை கிளிக் செய்து பங்குகள் • ETF • மியூச்சுவல் ஃபண்ட் நிர்வகிக்கவும்",
         btn_add_hold: "+ முதலீடு சேர்",
         mkt_indian: "இந்திய சந்தை",
         mkt_foreign: "வெளிநாட்டு சந்தை",
         sec_sip: "📈 எனது SIP திட்டங்கள் (My SIP)",
         sub_sip: "ஐகானை கிளிக் செய்து இந்திய & வெளிநாட்டு SIP-ஐ பார்க்கவும்",
         btn_add_sip: "+ SIP சேர்",
-        sec_swp: "♾️ Lifelong SWP Regular Income Plan",
+        sec_swp: "♾️ வாழ்நாள் நிரந்தர SWP வருமானத் திட்டம்",
         sub_swp: "₹10 முதல் ₹1,00,000/மாதம் வரை வாழ்நாள் நிரந்தர வருமானப் படிநிலை",
-        btn_set_swp: "✏️ Edit இலக்கு",
-        swp_fund_hdr: "🏦 Lifelong SWP Mutual Fund / Hybrid Suggestions",
+        btn_set_swp: "✏️ இலக்கு திருத்து",
+        swp_fund_hdr: "🏦 வாழ்நாள் SWP மியூச்சுவல் ஃபண்ட் / ஹைப்ரிட் பரிந்துரைகள்",
         nav_ov: "முகப்பு",
         nav_cal: "காலண்டர்",
         nav_goals: "இலக்குகள்",
@@ -1574,6 +1566,7 @@
         qa_holdings: "Holdings",
         qa_goals: "Goals",
         cal_top_prog_lbl: "Overall Growth & Goal Progress",
+        inline_ai_ov_hdr: "AI Overview (Live Wealth Summary)",
         sec_cal: "📅 Calendar & Daily Activity",
         btn_day_entry: "+ Day Entry",
         cal_month_perf: "Monthly Overall Performance",
@@ -1656,6 +1649,14 @@
         nav_fi: "Chart"
       }
     };
+
+    function isEn() {
+      return appState.lang === "en";
+    }
+
+    function t(taText, enText) {
+      return isEn() ? enText : taText;
+    }
 
     const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -2037,6 +2038,411 @@
     }
 
     // =========================================================================
+    // MASTER RENDER & ACTION MODAL CONTROLLERS
+    // =========================================================================
+    let currentModalSaveHandler = null;
+
+    function openActionModal({ icon = "✨", title = "Action", subtitle = "Nidhi AI Instant Sync", bodyHtml = "", hideSave = false, onSave = null }) {
+      const backdrop = document.getElementById("actionModalBackdrop");
+      if (!backdrop) return;
+      document.getElementById("modalIconBadge").textContent = icon;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalSubtitle").textContent = subtitle;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+
+      const saveBtn = document.getElementById("modalSaveBtn");
+      const cancelBtn = document.getElementById("modalCancelBtn");
+      if (saveBtn) {
+        saveBtn.style.display = hideSave ? "none" : "inline-flex";
+        saveBtn.textContent = t("சேமி ✓", "Save ✓");
+      }
+      if (cancelBtn) {
+        cancelBtn.textContent = hideSave ? t("மூடு", "Close") : t("ரத்து", "Cancel");
+      }
+
+      currentModalSaveHandler = onSave;
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    function closeActionModal() {
+      const backdrop = document.getElementById("actionModalBackdrop");
+      if (!backdrop) return;
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+      currentModalSaveHandler = null;
+    }
+
+    function renderAll() {
+      applyThemeAndLang();
+      renderOverview();
+      renderCalendarAndSummary();
+      renderListsAndGoals();
+      renderAnalyticsAndDebt();
+      renderHoldingsSipAndSwp();
+      saveState();
+    }
+
+    function handleQuickAction(actionType, presetDate = "") {
+      const defaultDate = presetDate || `${appState.selectedMonth}-${String(appState.selectedDay || 1).padStart(2, "0")}`;
+
+      if (actionType === "todayEntry" || actionType === "addIncome" || actionType === "addExpense") {
+        const defaultType = actionType === "addExpense" ? "expense" : "income";
+        const dayEntries = (appState.entries || []).filter(e => e.date === defaultDate);
+        const dayNote = appState.dayNotes?.[defaultDate] || "";
+
+        const existingHtml = dayEntries.length > 0 ? `
+          <div class="sub-surface p-2.5 space-y-1 max-h-28 overflow-y-auto no-scrollbar">
+            <div class="text-[10px] font-black text-muted uppercase">${t("இந்த தேதியின் பதிவுகள்", "Recorded on this date")} (${defaultDate})</div>
+            ${dayEntries.map(e => `
+              <div class="flex items-center justify-between text-[11px] py-0.5 border-b border-white/5">
+                <span class="font-bold truncate">${escapeHtml(e.title)}</span>
+                <span class="font-black ${e.type === "income" ? "val-positive" : e.type === "expense" ? "val-negative" : "val-highlight"}">${e.type === "expense" ? "-" : "+"}${formatINR(e.amount)}</span>
+              </div>
+            `).join("")}
+          </div>
+        ` : "";
+
+        openActionModal({
+          icon: defaultType === "expense" ? "🧾" : "💰",
+          title: t(`தினசரி பதிவு (${defaultDate})`, `Daily Entry (${defaultDate})`),
+          subtitle: t("வரவு • செலவு • முதலீடு • சேமிப்பு", "Income • Spend • Investment • Savings"),
+          bodyHtml: `
+            ${existingHtml}
+            <div class="grid grid-cols-2 gap-2">
+              <div class="premium-field-group">
+                <label>${t("வகை (Type)", "Entry Type")}</label>
+                <select id="mEntryType">
+                  <option value="income" ${defaultType === "income" ? "selected" : ""}>${t("💰 வருமானம் (Income)", "💰 Income")}</option>
+                  <option value="expense" ${defaultType === "expense" ? "selected" : ""}>${t("💸 செலவு (Spend)", "💸 Spend")}</option>
+                  <option value="investment">${t("📈 முதலீடு (Investment)", "📈 Investment")}</option>
+                  <option value="savings">${t("🏦 சேமிப்பு (Savings)", "🏦 Savings")}</option>
+                </select>
+              </div>
+              <div class="premium-field-group">
+                <label>${t("தேதி (Date)", "Date")}</label>
+                <input id="mEntryDate" type="date" value="${defaultDate}" />
+              </div>
+            </div>
+            <div class="premium-field-group">
+              <label>${t("விவரம் / காரணம்", "Title / Description")}</label>
+              <input id="mEntryTitle" type="text" placeholder="${t("உம்: சம்பளம், உணவு, பெட்ரோல்...", "e.g., Salary, Food, Petrol...")}" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="premium-field-group">
+                <label>${t("தொகை (₹)", "Amount (₹)")}</label>
+                <input id="mEntryAmt" type="number" placeholder="500" />
+              </div>
+              <div class="premium-field-group">
+                <label>${t("நாள் குறிப்பு (Note)", "Day Note")}</label>
+                <input id="mEntryNote" type="text" value="${escapeHtml(dayNote)}" placeholder="${t("விருப்பக் குறிப்பு", "Optional note")}" />
+              </div>
+            </div>
+          `,
+          onSave: () => {
+            const type = document.getElementById("mEntryType").value;
+            const date = document.getElementById("mEntryDate").value || defaultDate;
+            const title = document.getElementById("mEntryTitle").value.trim() || (type === "income" ? "Income" : type === "expense" ? "Spend" : type === "investment" ? "Investment" : "Savings");
+            const amount = Number(document.getElementById("mEntryAmt").value) || 0;
+            const note = document.getElementById("mEntryNote").value.trim();
+
+            if (note) appState.dayNotes[date] = note;
+            if (amount > 0) {
+              appState.entries.unshift({
+                id: "ent_" + Date.now(),
+                type,
+                title,
+                amount,
+                date
+              });
+              appState.selectedMonth = date.slice(0, 7);
+              appState.selectedDay = Number(date.slice(8, 10)) || 1;
+            }
+            renderAll();
+            closeActionModal();
+            showToast(t("✅ பதிவு சேமிக்கப்பட்டது!", "✅ Entry Saved!"));
+          }
+        });
+        return;
+      }
+
+      if (actionType === "addCompulsory") {
+        openActionModal({
+          icon: "🛡️",
+          title: t("புதிய கட்டாயத் தேவை சேர்", "Add Compulsory Commitment"),
+          bodyHtml: `
+            <div class="premium-field-group"><label>${t("தேவையின் பெயர்", "Commitment Title")}</label><input id="mCompTitle" type="text" placeholder="RENT / EMI / EB" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="premium-field-group"><label>${t("தேவைத் தொகை (₹)", "Required Amount (₹)")}</label><input id="mCompReq" type="number" placeholder="3500" /></div>
+              <div class="premium-field-group"><label>${t("கடைசி தேதி குறிப்பு", "Due Note")}</label><input id="mCompDue" type="text" placeholder="10TH" /></div>
+            </div>
+          `,
+          onSave: () => {
+            const title = document.getElementById("mCompTitle").value.trim();
+            const required = Number(document.getElementById("mCompReq").value) || 0;
+            const dueNote = document.getElementById("mCompDue").value.trim();
+            if (title && required > 0) {
+              appState.compulsory.push({
+                id: "comp_" + Date.now(),
+                month: appState.selectedMonth,
+                title,
+                required,
+                covered: 0,
+                dueNote
+              });
+              renderAll();
+              closeActionModal();
+              showToast(t("✅ கட்டாயத் தேவை சேர்க்கப்பட்டது!", "✅ Compulsory Item Added!"));
+            }
+          }
+        });
+        return;
+      }
+
+      if (actionType === "addBill") {
+        openActionModal({
+          icon: "🧾",
+          title: t("புதிய பில் சேர்", "Add Bill / Due Payable"),
+          bodyHtml: `
+            <div class="premium-field-group"><label>${t("பில் பெயர்", "Bill Name")}</label><input id="mBillTitle" type="text" placeholder="AIRTEL / EB BILL" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="premium-field-group"><label>${t("தொகை (₹)", "Amount (₹)")}</label><input id="mBillAmt" type="number" placeholder="1179" /></div>
+              <div class="premium-field-group"><label>${t("கடைசி தேதி", "Due Date")}</label><input id="mBillDate" type="date" value="${defaultDate}" /></div>
+            </div>
+          `,
+          onSave: () => {
+            const title = document.getElementById("mBillTitle").value.trim();
+            const amount = Number(document.getElementById("mBillAmt").value) || 0;
+            const dueDate = document.getElementById("mBillDate").value || defaultDate;
+            if (title && amount > 0) {
+              appState.bills.unshift({ id: "bill_" + Date.now(), title, amount, dueDate, paid: false });
+              renderAll();
+              closeActionModal();
+              showToast(t("✅ பில் சேர்க்கப்பட்டது!", "✅ Bill Added!"));
+            }
+          }
+        });
+        return;
+      }
+
+      if (actionType === "addGoal") {
+        openActionModal({
+          icon: "🎯",
+          title: t("புதிய சேமிப்பு இலக்கு சேர்", "Add Savings Goal"),
+          bodyHtml: `
+            <div class="premium-field-group">
+              <label>${t("கால அளவு (Horizon)", "Goal Horizon")}</label>
+              <select id="mGoalHorizon">
+                <option value="short">${t("குறுகிய காலம் (Short-Term)", "Short-Term")}</option>
+                <option value="mid">${t("நடுத்தர காலம் (Mid-Term)", "Mid-Term")}</option>
+                <option value="long">${t("நீண்ட காலம் (Long-Term)", "Long-Term")}</option>
+              </select>
+            </div>
+            <div class="premium-field-group"><label>${t("இலக்கு பெயர்", "Goal Title")}</label><input id="mGoalTitle" type="text" placeholder="Emergency Fund / Bike / House" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="premium-field-group"><label>${t("இலக்குத் தொகை (₹)", "Target Amount (₹)")}</label><input id="mGoalTgt" type="number" placeholder="15000" /></div>
+              <div class="premium-field-group"><label>${t("ஏற்கனவே சேமித்தது (₹)", "Initial Saved (₹)")}</label><input id="mGoalSav" type="number" value="0" /></div>
+            </div>
+          `,
+          onSave: () => {
+            const horizon = document.getElementById("mGoalHorizon").value;
+            const title = document.getElementById("mGoalTitle").value.trim();
+            const target = Number(document.getElementById("mGoalTgt").value) || 0;
+            const saved = Number(document.getElementById("mGoalSav").value) || 0;
+            if (title && target > 0) {
+              appState.commitments.unshift({ id: "com_" + Date.now(), horizon, title, target, saved, timeline: "" });
+              appState.activeCommitTab = horizon;
+              renderAll();
+              closeActionModal();
+              showToast(t("✅ இலக்கு சேர்க்கப்பட்டது!", "✅ Goal Added!"));
+            }
+          }
+        });
+        return;
+      }
+
+      if (actionType === "addProfitHorizon") {
+        openActionModal({
+          icon: "🚀",
+          title: t("புதிய வருமானம் / லாப இலக்கு", "Add Income / Profit Goal"),
+          bodyHtml: `
+            <div class="premium-field-group">
+              <label>${t("கால அளவு", "Horizon")}</label>
+              <select id="mProfHorizon">
+                <option value="short">${t("குறுகிய காலம் (Short-Term)", "Short-Term")}</option>
+                <option value="mid">${t("நடுத்தர காலம் (Mid-Term)", "Mid-Term")}</option>
+                <option value="long">${t("நீண்ட காலம் (Long-Term)", "Long-Term")}</option>
+              </select>
+            </div>
+            <div class="premium-field-group"><label>${t("வருமான ஆதாரம்", "Income / Profit Source")}</label><input id="mProfTitle" type="text" placeholder="Freelance / Trading / Business" /></div>
+            <div class="premium-field-group"><label>${t("இலக்கு லாபம் (₹)", "Target Profit (₹)")}</label><input id="mProfTgt" type="number" placeholder="25000" /></div>
+          `,
+          onSave: () => {
+            const horizon = document.getElementById("mProfHorizon").value;
+            const title = document.getElementById("mProfTitle").value.trim();
+            const target = Number(document.getElementById("mProfTgt").value) || 0;
+            if (title && target > 0) {
+              appState.profitHorizons.unshift({ id: "prf_" + Date.now(), horizon, title, target, achieved: 0, note: "" });
+              appState.activeProfitTab = horizon;
+              renderAll();
+              closeActionModal();
+              showToast(t("✅ லாப இலக்கு சேர்க்கப்பட்டது!", "✅ Profit Goal Added!"));
+            }
+          }
+        });
+        return;
+      }
+
+      if (actionType === "addDebt") {
+        openActionModal({
+          icon: "💳",
+          title: t("புதிய கடன் / EMI சேர்", "Add Debt / EMI Liability"),
+          bodyHtml: `
+            <div class="premium-field-group"><label>${t("கடன் / வங்கி பெயர்", "Loan / Lender Name")}</label><input id="mDebtTitle" type="text" placeholder="HDFC Loan / Personal" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="premium-field-group"><label>${t("மொத்த கடன் (₹)", "Total Debt (₹)")}</label><input id="mDebtTot" type="number" placeholder="50000" /></div>
+              <div class="premium-field-group"><label>${t("மாத EMI (₹)", "Monthly EMI (₹)")}</label><input id="mDebtEmi" type="number" placeholder="2500" /></div>
+            </div>
+            <div class="premium-field-group">
+              <label>${t("முன்னுரிமை நிலை", "Priority Level")}</label>
+              <select id="mDebtPrio">
+                <option value="aggressive">🔥 Aggressive (அதிக வட்டி / உடனடி)</option>
+                <option value="moderate">⚖️ Moderate (நடுத்தர)</option>
+                <option value="quick">⚡ Quick (சிறிய தொகை)</option>
+              </select>
+            </div>
+          `,
+          onSave: () => {
+            const title = document.getElementById("mDebtTitle").value.trim();
+            const total = Number(document.getElementById("mDebtTot").value) || 0;
+            const emi = Number(document.getElementById("mDebtEmi").value) || 0;
+            const priority = document.getElementById("mDebtPrio").value;
+            if (title && total > 0) {
+              appState.debts.unshift({ id: "debt_" + Date.now(), title, total, paid: 0, emi, priority });
+              renderAll();
+              closeActionModal();
+              showToast(t("✅ கடன் விவரம் சேர்க்கப்பட்டது!", "✅ Debt Added!"));
+            }
+          }
+        });
+        return;
+      }
+
+      if (actionType === "addHolding") {
+        openActionModal({
+          icon: "🌐",
+          title: t("புதிய பங்கு / முதலீடு சேர்", "Add Investment Holding"),
+          bodyHtml: `
+            <div class="grid grid-cols-2 gap-2">
+              <div class="premium-field-group">
+                <label>${t("சந்தை (Market)", "Market")}</label>
+                <select id="mHoldMkt">
+                  <option value="indian">🇮🇳 Indian Market</option>
+                  <option value="foreign">🌍 Foreign / Forex</option>
+                </select>
+              </div>
+              <div class="premium-field-group">
+                <label>${t("வகை (Category)", "Category")}</label>
+                <select id="mHoldCat">
+                  <option value="stocks">Stocks</option>
+                  <option value="etf">ETF / Gold</option>
+                  <option value="mf">Mutual Fund</option>
+                </select>
+              </div>
+            </div>
+            <div class="premium-field-group"><label>${t("பங்கு / ஃபண்ட் பெயர்", "Asset Name")}</label><input id="mHoldName" type="text" placeholder="NIFTYBEES / RELIANCE / S&P 500" /></div>
+            <div class="premium-field-group"><label>${t("தற்போதைய மதிப்பு (₹)", "Current Value (₹)")}</label><input id="mHoldVal" type="number" placeholder="10000" /></div>
+          `,
+          onSave: () => {
+            const market = document.getElementById("mHoldMkt").value;
+            const category = document.getElementById("mHoldCat").value;
+            const name = document.getElementById("mHoldName").value.trim();
+            const val = Number(document.getElementById("mHoldVal").value) || 0;
+            if (name && val > 0) {
+              appState.holdings.unshift({ id: "hold_" + Date.now(), market, category, name, invested: val, currentValue: val });
+              renderAll();
+              closeActionModal();
+              showToast(t("✅ முதலீடு சேர்க்கப்பட்டது!", "✅ Holding Added!"));
+            }
+          }
+        });
+        return;
+      }
+
+      if (actionType === "addSip") {
+        openActionModal({
+          icon: "📈",
+          title: t("புதிய SIP திட்டம் சேர்", "Add Monthly SIP Plan"),
+          bodyHtml: `
+            <div class="premium-field-group">
+              <label>${t("சந்தை (Market)", "Market")}</label>
+              <select id="mSipMkt">
+                <option value="indian">🇮🇳 Indian Market</option>
+                <option value="foreign">🌍 Foreign Market</option>
+              </select>
+            </div>
+            <div class="premium-field-group"><label>${t("ஃபண்ட் / திட்டம் பெயர்", "Fund / Plan Name")}</label><input id="mSipName" type="text" placeholder="Parag Parikh Flexi Cap / Nifty 50" /></div>
+            <div class="premium-field-group"><label>${t("மாதாந்திர SIP தொகை (₹)", "Monthly Installment (₹)")}</label><input id="mSipAmt" type="number" placeholder="1000" /></div>
+          `,
+          onSave: () => {
+            const market = document.getElementById("mSipMkt").value;
+            const name = document.getElementById("mSipName").value.trim();
+            const installment = Number(document.getElementById("mSipAmt").value) || 0;
+            if (name && installment > 0) {
+              appState.sipItems.unshift({ id: "sip_" + Date.now(), market, category: "mf", name, frequency: "monthly", installment, invested: 0, currentValue: 0 });
+              renderAll();
+              closeActionModal();
+              showToast(t("✅ SIP திட்டம் சேர்க்கப்பட்டது!", "✅ SIP Plan Added!"));
+            }
+          }
+        });
+        return;
+      }
+
+      if (actionType === "setOneYearTarget") {
+        openActionModal({
+          icon: "🎯",
+          title: t("நிதி சுதந்திர இலக்கு & ஆண்டு திருத்து", "Edit Wealth Target & Year"),
+          bodyHtml: `
+            <div class="premium-field-group"><label>${t("முதல் கட்ட இலக்கு (Stage 1 Target ₹)", "Stage 1 Target (₹)")}</label><input id="mStage1Tgt" type="number" value="${appState.oneYearTarget || 2000000}" /></div>
+            <div class="premium-field-group"><label>${t("முழு FI இலக்கு (Full FI Target ₹)", "Full FI Target (₹)")}</label><input id="mFullFiTgt" type="number" value="${appState.goal2030Target || 10000000}" /></div>
+            <div class="premium-field-group"><label>${t("இலக்கு ஆண்டு (Target Year)", "Target Year")}</label><input id="mFiYear" type="number" value="${appState.targetYear || 2030}" /></div>
+          `,
+          onSave: () => {
+            appState.oneYearTarget = Number(document.getElementById("mStage1Tgt").value) || 2000000;
+            appState.goal2030Target = Number(document.getElementById("mFullFiTgt").value) || 10000000;
+            appState.targetYear = Number(document.getElementById("mFiYear").value) || 2030;
+            renderAll();
+            closeActionModal();
+            showToast(t("✅ இலக்குகள் புதுப்பிக்கப்பட்டன!", "✅ Targets Updated!"));
+          }
+        });
+        return;
+      }
+
+      if (actionType === "editSwpSteps") {
+        const nextSwp = (appState.swpSteps || []).find(s => !s.done) || appState.swpSteps[0];
+        openActionModal({
+          icon: "♾️",
+          title: t("SWP அடுத்த இலக்கைத் திருத்து", "Edit Current SWP Milestone"),
+          bodyHtml: `
+            <div class="premium-field-group"><label>${t("மாதாந்திர நிரந்தர வருமானம் (₹/mo)", "Monthly Passive Income (₹/mo)")}</label><input id="mSwpInc" type="number" value="${nextSwp?.monthlyIncome || 10}" /></div>
+            <div class="premium-field-group"><label>${t("தேவையான மூலதனம் (Required Corpus ₹)", "Required Corpus (₹)")}</label><input id="mSwpCorp" type="number" value="${nextSwp?.requiredCorpus || 2000}" /></div>
+          `,
+          onSave: () => {
+            if (nextSwp) {
+              nextSwp.monthlyIncome = Number(document.getElementById("mSwpInc").value) || 10;
+              nextSwp.requiredCorpus = Number(document.getElementById("mSwpCorp").value) || 2000;
+              renderAll();
+              closeActionModal();
+              showToast(t("✅ SWP இலக்கு புதுப்பிக்கப்பட்டது!", "✅ SWP Step Updated!"));
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================================
     // CENTRALIZED FINANCIAL METRICS ENGINE
     // =========================================================================
     function computeMetrics() {
@@ -2234,12 +2640,24 @@
       // Short-Term Goal Remaining ONLY + Compulsory Remaining + Next SWP Step
       setTxt("ovShortNeed", formatINR(m.shortRem));
       setTxt("ovCompulsoryNeed", formatINR(m.compRem));
+      setTxt("ovDonutCaption", t("ஒட்டுமொத்த செல்வ விகிதம் ⤢", "Overall Wealth Ratio ⤢"));
 
       const nextSwp = (appState.swpSteps || []).find(s => !s.done) || (appState.swpSteps || [])[0];
       if (nextSwp) {
         const remSwp = Math.max(0, (Number(nextSwp.requiredCorpus) || 0) - m.totalSavings);
-        setTxt("ovSwpTargetLabel", `♾️ SWP ரெகுலர் இன்கம் இலக்கு (${formatINR(nextSwp.monthlyIncome)}/mo):`);
-        setTxt("ovSwpTargetVal", remSwp === 0 ? "✅ இலக்கு தயார்!" : `${formatINR(remSwp)} தேவை`);
+        setTxt(
+          "ovSwpTargetLabel",
+          t(
+            `♾️ SWP ரெகுலர் இன்கம் இலக்கு (${formatINR(nextSwp.monthlyIncome)}/மாதம்):`,
+            `♾️ SWP Regular Income Goal (${formatINR(nextSwp.monthlyIncome)}/mo):`
+          )
+        );
+        setTxt(
+          "ovSwpTargetVal",
+          remSwp === 0
+            ? t("✅ இலக்கு தயார்!", "✅ Goal Ready!")
+            : t(`${formatINR(remSwp)} தேவை`, `${formatINR(remSwp)} Needed`)
+        );
       }
 
       // Donut Chart SVG
@@ -2322,6 +2740,15 @@
       const aiBar = document.getElementById("aiProgressBar");
       if (aiBar) aiBar.style.width = `${progPct}%`;
 
+      // Inline AI Overview Box right below Overall Progress
+      const inlineAiTextEl = document.getElementById("inlineAiOverviewText");
+      if (inlineAiTextEl) {
+        const netLabel = m.netCash >= 0 ? t("உபரி கையிருப்பு", "Surplus Balance") : t("பற்றாக்குறை", "Deficit");
+        inlineAiTextEl.innerHTML = isEn()
+          ? `• <strong>Net Cash (${netLabel}):</strong> <span class="${m.netCash >= 0 ? "val-positive" : "val-negative"} font-black">${formatINR(m.netCash)}</span> &nbsp;|&nbsp; <strong>Total Savings:</strong> <span class="val-positive font-black">${formatINR(m.totalSavings)}</span><br/>• <strong>Short-Term Goals Remaining:</strong> <span class="val-highlight font-black">${formatINR(m.shortRem)}</span> &nbsp;|&nbsp; <strong>Compulsory Pending (${m.selMonth}):</strong> <span class="val-negative font-black">${formatINR(m.compRem)}</span><br/>• <strong>Action Tip:</strong> ${m.compRem > 0 ? `Clear your pending compulsory commitments (${formatINR(m.compRem)}) first, then allocate surplus toward Aggressive debt payoff.` : `All compulsory commitments for ${m.selMonth} are covered! Direct surplus toward your Short-Term goals.`}`
+          : `• <strong>நிகர கையிருப்பு (${netLabel}):</strong> <span class="${m.netCash >= 0 ? "val-positive" : "val-negative"} font-black">${formatINR(m.netCash)}</span> &nbsp;|&nbsp; <strong>மொத்த சேமிப்பு:</strong> <span class="val-positive font-black">${formatINR(m.totalSavings)}</span><br/>• <strong>குறுகிய கால இலக்கு மீதம்:</strong> <span class="val-highlight font-black">${formatINR(m.shortRem)}</span> &nbsp;|&nbsp; <strong>கட்டாயத் தேவை மீதம் (${m.selMonth}):</strong> <span class="val-negative font-black">${formatINR(m.compRem)}</span><br/>• <strong>AI வழிகாட்டல்:</strong> ${m.compRem > 0 ? `முதலில் இந்த மாதக் கட்டாயத் தேவை மீதமான ${formatINR(m.compRem)}-ஐ முடித்துவிட்டு, மீதமுள்ள தொகையை Aggressive கடன் அடைப்பிற்குப் பயன்படுத்துங்கள்.` : `${m.selMonth} மாதக் கட்டாயத் தேவைகள் அனைத்தும் முடிந்துவிட்டன! உபரித் தொகையை குறுகிய கால இலக்குகளில் சேமியுங்கள்.`}`;
+      }
+
       // Build Calendar Grid
       const grid = document.getElementById("calendarGrid");
       if (grid) {
@@ -2363,7 +2790,7 @@
       const brkList = document.getElementById("dayBreakdownList");
       if (brkList) {
         if (selDayEntries.length === 0) {
-          brkList.innerHTML = `<div class="py-2 text-[11px] text-muted text-center">இந்த தேதியில் பதிவுகள் இல்லை</div>`;
+          brkList.innerHTML = `<div class="py-2 text-[11px] text-muted text-center">${t("இந்த தேதியில் பதிவுகள் இல்லை", "No entries recorded on this date")}</div>`;
         } else {
           brkList.innerHTML = selDayEntries.map(e => {
             const cls = e.type === "income" ? "val-positive" : e.type === "expense" ? "val-negative" : "val-highlight";
@@ -2394,7 +2821,7 @@
       const recListEl = document.getElementById("receivedList");
       if (recListEl) {
         recListEl.innerHTML = recEntries.length === 0
-          ? `<div class="text-[11px] text-muted py-2">வரவு பதிவுகள் இல்லை</div>`
+          ? `<div class="text-[11px] text-muted py-2">${t("வரவு பதிவுகள் இல்லை", "No income entries")}</div>`
           : recEntries.map(e => `
             <div class="py-1 flex items-center justify-between gap-1 text-[11px] border-b border-white/5">
               <div class="truncate"><span class="font-bold">${escapeHtml(e.title)}</span> <span class="text-[9.5px] text-muted">(${e.date.slice(5)})</span></div>
@@ -2409,7 +2836,7 @@
       const spListEl = document.getElementById("spendList");
       if (spListEl) {
         spListEl.innerHTML = expEntries.length === 0
-          ? `<div class="text-[11px] text-muted py-2">செலவு பதிவுகள் இல்லை</div>`
+          ? `<div class="text-[11px] text-muted py-2">${t("செலவு பதிவுகள் இல்லை", "No spend entries")}</div>`
           : expEntries.map(e => `
             <div class="py-1 flex items-center justify-between gap-1 text-[11px] border-b border-white/5">
               <div class="truncate"><span class="font-bold">${escapeHtml(e.title)}</span> <span class="text-[9.5px] text-muted">(${e.date.slice(5)})</span></div>
@@ -2424,7 +2851,7 @@
       const invSavListEl = document.getElementById("invSavList");
       if (invSavListEl) {
         invSavListEl.innerHTML = invSavEntries.length === 0
-          ? `<div class="text-[11px] text-muted py-2">முதலீடு / சேமிப்பு இல்லை</div>`
+          ? `<div class="text-[11px] text-muted py-2">${t("முதலீடு / சேமிப்பு இல்லை", "No invest / savings entries")}</div>`
           : invSavEntries.map(e => `
             <div class="py-1 flex items-center justify-between gap-1 text-[11px] border-b border-white/5">
               <div class="truncate"><span class="font-bold">${escapeHtml(e.title)}</span> <span class="text-[9px] text-muted">(${e.type === "investment" ? "INV" : "SAV"} • ${e.date.slice(5)})</span></div>
@@ -2449,9 +2876,9 @@
             activeMonths.push({ label: `${MONTH_NAMES[mo - 1]} ${yy}`, mi, me, net: mi - me });
           }
         }
-        setTxt("yearlyActiveMonthsBadge", `${activeMonths.length} Months`);
+        setTxt("yearlyActiveMonthsBadge", `${activeMonths.length} ${t("மாதங்கள்", "Months")}`);
         yHistEl.innerHTML = activeMonths.length === 0
-          ? `<div class="text-[11px] text-muted py-1">இந்த ஆண்டில் பதிவுகள் இல்லை</div>`
+          ? `<div class="text-[11px] text-muted py-1">${t("இந்த ஆண்டில் பதிவுகள் இல்லை", "No records in this year")}</div>`
           : activeMonths.map(x => `
             <div class="py-1 flex items-center justify-between text-[11px] border-b border-white/5">
               <span class="font-black">${x.label}</span>
@@ -2480,18 +2907,18 @@
       const monthComps = (appState.compulsory || []).filter(c => (c.month || m.selMonth) === m.selMonth);
       if (compList) {
         compList.innerHTML = monthComps.length === 0
-          ? `<div class="text-[11px] text-muted text-center py-2">இந்த மாத கட்டாயத் தேவைகள் இல்லை</div>`
+          ? `<div class="text-[11px] text-muted text-center py-2">${t("இந்த மாத கட்டாயத் தேவைகள் இல்லை", "No compulsory commitments for this month")}</div>`
           : monthComps.map(c => {
             const done = (Number(c.covered) || 0) >= (Number(c.required) || 0) && c.required > 0;
             return `
               <div class="sub-surface p-2.5 flex items-center justify-between gap-2 text-[11px]">
                 <div class="min-w-0">
                   <div class="font-black truncate ${done ? "line-through text-muted" : ""}">${escapeHtml(c.title)}</div>
-                  <div class="text-[10px] text-muted">தேவை: ${formatINR(c.required)} ${c.dueNote ? `• Due: ${escapeHtml(c.dueNote)}` : ""}</div>
+                  <div class="text-[10px] text-muted">${t("தேவை", "Needed")}: ${formatINR(c.required)} ${c.dueNote ? `• Due: ${escapeHtml(c.dueNote)}` : ""}</div>
                 </div>
                 <div class="flex items-center gap-1.5 flex-shrink-0">
                   <button type="button" data-toggle-comp="${c.id}" class="pill-btn px-2.5 py-1 rounded-lg text-[10px] font-black ${done ? "bg-emerald-500 text-black" : "btn-purple"}">
-                    ${done ? "✅ முடிந்தது" : "முடி"}
+                    ${done ? t("✅ முடிந்தது", "✅ Completed") : t("முடி", "Done")}
                   </button>
                   <button type="button" data-del-comp="${c.id}" class="text-red-400 font-black px-1">✕</button>
                 </div>
@@ -2509,7 +2936,7 @@
       const billsBox = document.getElementById("billsListBox");
       if (billsBox) {
         billsBox.innerHTML = (appState.bills || []).length === 0
-          ? `<div class="text-[11px] text-muted text-center py-2">பில்கள் எதுவும் இல்லை</div>`
+          ? `<div class="text-[11px] text-muted text-center py-2">${t("பில்கள் எதுவும் இல்லை", "No bills added yet")}</div>`
           : (appState.bills || []).map(b => `
             <div class="sub-surface p-2.5 flex items-center justify-between gap-2 text-[11px]">
               <div class="min-w-0">
@@ -2518,7 +2945,7 @@
               </div>
               <div class="flex items-center gap-1.5 flex-shrink-0">
                 <button type="button" data-toggle-bill="${b.id}" class="pill-btn px-2.5 py-1 rounded-lg text-[10px] font-black ${b.paid ? "bg-emerald-500 text-black" : "btn-purple"}">
-                  ${b.paid ? "✅ Paid" : "Pay Now"}
+                  ${b.paid ? t("✅ செலுத்தப்பட்டது", "✅ Paid") : t("செலுத்து", "Pay Now")}
                 </button>
                 <button type="button" data-del-bill="${b.id}" class="text-red-400 font-black px-1">✕</button>
               </div>
@@ -2529,8 +2956,8 @@
       // 3. Goals (Short / Mid / Long)
       const cTab = appState.activeCommitTab || "short";
       document.querySelectorAll(".commit-tab-btn").forEach(btn => {
-        const t = btn.getAttribute("data-commit-tab");
-        btn.className = t === cTab
+        const tAttr = btn.getAttribute("data-commit-tab");
+        btn.className = tAttr === cTab
           ? "commit-tab-btn pill-btn py-2 rounded-xl bg-white text-black text-xs font-black"
           : "commit-tab-btn pill-btn sub-surface py-2 text-xs font-extrabold";
       });
@@ -2544,7 +2971,7 @@
       const cList = document.getElementById("commitmentList");
       if (cList) {
         cList.innerHTML = tabGoals.length === 0
-          ? `<div class="text-[11px] text-muted text-center py-2">இந்தப் பிரிவில் இலக்குகள் இல்லை</div>`
+          ? `<div class="text-[11px] text-muted text-center py-2">${t("இந்தப் பிரிவில் இலக்குகள் இல்லை", "No goals in this horizon")}</div>`
           : tabGoals.map(g => {
             const pct = g.target > 0 ? Math.min(100, Math.round(((Number(g.saved) || 0) / Number(g.target)) * 100)) : 0;
             return `
@@ -2552,12 +2979,12 @@
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-black truncate">${escapeHtml(g.title)}</span>
                   <div class="flex items-center gap-1.5 flex-shrink-0">
-                    <button type="button" data-add-goal-save="${g.id}" class="pill-btn bg-emerald-500 text-black px-2 py-0.5 rounded-lg text-[10px] font-black">+ சேமி</button>
+                    <button type="button" data-add-goal-save="${g.id}" class="pill-btn bg-emerald-500 text-black px-2 py-0.5 rounded-lg text-[10px] font-black">${t("+ சேமி", "+ Save")}</button>
                     <button type="button" data-del-goal="${g.id}" class="text-red-400 font-black px-1">✕</button>
                   </div>
                 </div>
                 <div class="flex justify-between text-[10px] text-muted font-bold">
-                  <span>சேமித்தது: <strong class="val-positive">${formatINR(g.saved)}</strong> / ${formatINR(g.target)}</span>
+                  <span>${t("சேமித்தது", "Saved")}: <strong class="val-positive">${formatINR(g.saved)}</strong> / ${formatINR(g.target)}</span>
                   <span>${pct}% ${g.timeline ? `• ${escapeHtml(g.timeline)}` : ""}</span>
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-neutral-500/25 overflow-hidden">
@@ -2571,8 +2998,8 @@
       // 4. Profit Horizons
       const pTab = appState.activeProfitTab || "short";
       document.querySelectorAll(".profit-tab-btn").forEach(btn => {
-        const t = btn.getAttribute("data-profit-tab");
-        btn.className = t === pTab
+        const tAttr = btn.getAttribute("data-profit-tab");
+        btn.className = tAttr === pTab
           ? "profit-tab-btn pill-btn py-2 rounded-xl bg-white text-black text-xs font-black"
           : "profit-tab-btn pill-btn sub-surface py-2 text-xs font-extrabold";
       });
@@ -2586,15 +3013,15 @@
       const pList = document.getElementById("profitHorizonList");
       if (pList) {
         pList.innerHTML = tabProfits.length === 0
-          ? `<div class="text-[11px] text-muted text-center py-2">லாப இலக்குகள் இல்லை</div>`
+          ? `<div class="text-[11px] text-muted text-center py-2">${t("லாப இலக்குகள் இல்லை", "No profit goals added")}</div>`
           : tabProfits.map(p => `
             <div class="sub-surface p-2.5 flex items-center justify-between gap-2 text-[11px]">
               <div class="min-w-0">
                 <div class="font-black truncate">${escapeHtml(p.title)}</div>
-                <div class="text-[10px] text-muted">அடைந்தது: <strong class="val-positive">${formatINR(p.achieved)}</strong> / ${formatINR(p.target)}</div>
+                <div class="text-[10px] text-muted">${t("அடைந்தது", "Achieved")}: <strong class="val-positive">${formatINR(p.achieved)}</strong> / ${formatINR(p.target)}</div>
               </div>
               <div class="flex items-center gap-1.5 flex-shrink-0">
-                <button type="button" data-add-profit-ach="${p.id}" class="pill-btn btn-purple px-2 py-0.5 rounded-lg text-[10px] font-black">+ சேர்</button>
+                <button type="button" data-add-profit-ach="${p.id}" class="pill-btn btn-purple px-2 py-0.5 rounded-lg text-[10px] font-black">${t("+ சேர்", "+ Add")}</button>
                 <button type="button" data-del-profit="${p.id}" class="text-red-400 font-black px-1">✕</button>
               </div>
             </div>
@@ -2639,16 +3066,27 @@
 
       const aiSugg = document.getElementById("box1YrAiSuggestion");
       if (aiSugg) {
-        aiSugg.innerHTML = `
-          <div>• தற்போதைய நிகர சொத்து: <strong>${formatINR(m.netWorth)}</strong> | இலக்கு (${tgtYear}): <strong>${formatINR(fullFiTgt)}</strong>.</div>
-          <div>• முதல் கட்ட இலக்கான <strong>${formatINR(stage1Tgt)}</strong> அடைய மாதம் <strong>${formatINR(Math.ceil(rem1Yr / 12))}</strong> சேமிக்க வேண்டும்.</div>
-        `;
+        aiSugg.innerHTML = isEn()
+          ? `
+            <div>• Current Net Worth: <strong>${formatINR(m.netWorth)}</strong> | Full FI Target (${tgtYear}): <strong>${formatINR(fullFiTgt)}</strong>.</div>
+            <div>• To achieve Stage 1 Target of <strong>${formatINR(stage1Tgt)}</strong>, save <strong>${formatINR(Math.ceil(rem1Yr / 12))}/month</strong>.</div>
+          `
+          : `
+            <div>• தற்போதைய நிகர சொத்து: <strong>${formatINR(m.netWorth)}</strong> | இலக்கு (${tgtYear}): <strong>${formatINR(fullFiTgt)}</strong>.</div>
+            <div>• முதல் கட்ட இலக்கான <strong>${formatINR(stage1Tgt)}</strong> அடைய மாதம் <strong>${formatINR(Math.ceil(rem1Yr / 12))}</strong> சேமிக்க வேண்டும்.</div>
+          `;
       }
 
       renderTradingViewSvg("tradingViewGrowthSvg", m.netWorth, fullFiTgt, tgtYear);
 
       // Debt & EMI Monitor
-      setTxt("totalMonthlyEmiBadge", `மொத்த மாதாந்திர EMI: ${formatINR(m.totalMonthlyEmi)} • மீதமுள்ள கடன்: ${formatINR(m.totalDebtRem)}`);
+      setTxt(
+        "totalMonthlyEmiBadge",
+        t(
+          `மொத்த மாதாந்திர EMI: ${formatINR(m.totalMonthlyEmi)} • மீதமுள்ள கடன்: ${formatINR(m.totalDebtRem)}`,
+          `Total Monthly EMI: ${formatINR(m.totalMonthlyEmi)} • Remaining Debt: ${formatINR(m.totalDebtRem)}`
+        )
+      );
       const aggCount = (appState.debts || []).filter(d => d.priority === "aggressive").length;
       const modCount = (appState.debts || []).filter(d => (d.priority || "moderate") === "moderate").length;
       const qckCount = (appState.debts || []).filter(d => d.priority === "quick").length;
@@ -2659,7 +3097,7 @@
       const debtBox = document.getElementById("debtListBox");
       if (debtBox) {
         debtBox.innerHTML = (appState.debts || []).length === 0
-          ? `<div class="text-[11px] text-muted text-center py-2">கடன்கள் எதுவும் இல்லை 🎉</div>`
+          ? `<div class="text-[11px] text-muted text-center py-2">${t("கடன்கள் எதுவும் இல்லை 🎉", "Zero active debts 🎉")}</div>`
           : (appState.debts || []).map(d => {
             const rem = Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0));
             const pct = d.total > 0 ? Math.min(100, Math.round(((Number(d.paid) || 0) / Number(d.total)) * 100)) : 0;
@@ -2672,12 +3110,12 @@
                     <span class="text-[9.5px] font-black uppercase ml-1.5 ${badgeColor}">[${d.priority || "moderate"}]</span>
                   </div>
                   <div class="flex items-center gap-1.5 flex-shrink-0">
-                    <button type="button" data-pay-debt="${d.id}" class="pill-btn bg-emerald-500 text-black px-2 py-0.5 rounded-lg text-[10px] font-black">+ கட்டு</button>
+                    <button type="button" data-pay-debt="${d.id}" class="pill-btn bg-emerald-500 text-black px-2 py-0.5 rounded-lg text-[10px] font-black">${t("+ கட்டு", "+ Pay")}</button>
                     <button type="button" data-del-debt="${d.id}" class="text-red-400 font-black px-1">✕</button>
                   </div>
                 </div>
                 <div class="flex justify-between text-[10px] text-muted">
-                  <span>மீதம்: <strong class="val-negative">${formatINR(rem)}</strong> / ${formatINR(d.total)}</span>
+                  <span>${t("மீதம்", "Remaining")}: <strong class="val-negative">${formatINR(rem)}</strong> / ${formatINR(d.total)}</span>
                   <span>EMI: ${formatINR(d.emi)} (${pct}%)</span>
                 </div>
               </div>
@@ -2689,8 +3127,14 @@
       const debtAiEl = document.getElementById("debtAiSuggestionText");
       if (debtAiEl) {
         debtAiEl.textContent = firstAgg
-          ? `முதலில் "${firstAgg.title}" (மீதம்: ${formatINR(firstAgg.total - firstAgg.paid)}, EMI: ${formatINR(firstAgg.emi)}) கடனை முடித்தால் மாதாந்திர பணப்புழக்கம் உடனடியாக உயரும்.`
-          : "அனைத்து Aggressive கடன்களும் கட்டுப்பாட்டில் உள்ளன! தொடர்ச்சியாக சேமிப்பை உயர்த்துங்கள்.";
+          ? t(
+              `முதலில் "${firstAgg.title}" (மீதம்: ${formatINR(firstAgg.total - firstAgg.paid)}, EMI: ${formatINR(firstAgg.emi)}) கடனை முடித்தால் மாதாந்திர பணப்புழக்கம் உடனடியாக உயரும்.`,
+              `Pay off "${firstAgg.title}" first (Remaining: ${formatINR(firstAgg.total - firstAgg.paid)}, EMI: ${formatINR(firstAgg.emi)}) to immediately free up monthly cash flow.`
+            )
+          : t(
+              "அனைத்து Aggressive கடன்களும் கட்டுப்பாட்டில் உள்ளன! தொடர்ச்சியாக சேமிப்பை உயர்த்துங்கள்.",
+              "All Aggressive debts are under control! Keep channeling surplus into savings."
+            );
       }
     }
 
@@ -2699,47 +3143,82 @@
       if (!svg) return;
       const isLight = appState.theme === "light";
       const axisText = isLight ? "#09090b" : "#a1a1aa";
-      const gridStroke = isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.08)";
+      const gridStroke = isLight ? "rgba(0,0,0,0.09)" : "rgba(255,255,255,0.09)";
 
-      const maxVal = Math.max(targetVal, 10000000);
-      const minVal = Math.min(currentNetWorth * 1.25, -1000000);
-      const range = Math.max(1, maxVal - minVal);
+      // Right-side milestone scale: -8L, 0, 1L, 5L, 10L, 20L, 50L (plus dynamic target if higher)
+      const milestones = [-800000, 0, 100000, 500000, 1000000, 2000000, 5000000];
+      if (targetVal > 5000000 && !milestones.includes(targetVal)) {
+        milestones.push(targetVal);
+      }
+      milestones.sort((a, b) => a - b);
 
-      const topY = 20, botY = 152, leftX = 14, rightX = 276;
-      const toY = v => botY - ((v - minVal) / range) * (botY - topY);
+      const topY = 14, botY = 156, leftX = 12, rightX = 278;
+      // Evenly spaced visual ladder on the right axis so every milestone (-8L to 50L) is crystal clear
+      const stepCount = milestones.length - 1;
+      const getMilestoneY = idx => botY - (idx / stepCount) * (botY - topY);
 
-      const y1Cr = toY(targetVal);
-      const yZero = toY(0);
-      const yNow = toY(currentNetWorth);
-      const nowX = 95;
-      const dotColor = currentNetWorth >= 0 ? "#10b981" : "#ef4444";
+      // Piecewise linear interpolation so the curve & live dot align accurately with the right-side scale
+      const valueToY = val => {
+        if (val <= milestones[0]) return botY;
+        if (val >= milestones[stepCount]) return topY;
+        for (let i = 0; i < stepCount; i++) {
+          const v0 = milestones[i];
+          const v1 = milestones[i + 1];
+          if (val >= v0 && val <= v1) {
+            const ratio = (val - v0) / Math.max(1, v1 - v0);
+            const y0 = getMilestoneY(i);
+            const y1 = getMilestoneY(i + 1);
+            return y0 + ratio * (y1 - y0);
+          }
+        }
+        return getMilestoneY(1);
+      };
+
+      const zeroIdx = milestones.indexOf(0);
+      const yZero = getMilestoneY(zeroIdx >= 0 ? zeroIdx : 1);
+      const yNow = valueToY(currentNetWorth);
+      const nowX = 104;
+      const isPositive = currentNetWorth >= 0;
+      const dotColor = isPositive ? "#10b981" : "#ef4444";
 
       const curYr = TODAY_INFO.year;
       const yrs = [curYr, curYr + 1, curYr + 2, curYr + 3, Math.max(curYr + 4, targetYear)];
 
+      // Build Right-Side Milestone Lines & Labels (-8L, 0, 1L, 5L, 10L, 20L, 50L)
+      const rightTicksHtml = milestones.map((val, idx) => {
+        const yPos = getMilestoneY(idx);
+        const isZero = val === 0;
+        const isNeg = val < 0;
+        const lbl = isZero ? "₹0" : formatCompactINR(val);
+        const strokeCol = isZero ? (isLight ? "rgba(0,0,0,0.45)" : "rgba(255,255,255,0.45)") : isNeg ? "rgba(239,68,68,0.28)" : gridStroke;
+        const textCol = isZero ? (isLight ? "#000000" : "#ffffff") : isNeg ? "#ef4444" : "#10b981";
+
+        return `
+          <line x1="${leftX}" y1="${yPos}" x2="${rightX}" y2="${yPos}" stroke="${strokeCol}" stroke-width="${isZero ? "1.4" : "0.9"}" ${isZero ? "" : 'stroke-dasharray="3 3"'} />
+          <text x="${rightX + 6}" y="${yPos + 3}" fill="${textCol}" font-size="8.2" font-weight="${isZero ? "900" : "800"}">${lbl}</text>
+        `;
+      }).join("");
+
       svg.innerHTML = `
-        <!-- Grid lines -->
-        <line x1="${leftX}" y1="${y1Cr}" x2="${rightX}" y2="${y1Cr}" stroke="#eab308" stroke-width="1.2" stroke-dasharray="4 3" />
-        <line x1="${leftX}" y1="${yZero}" x2="${rightX}" y2="${yZero}" stroke="${gridStroke}" stroke-width="1" />
-        <line x1="${leftX}" y1="${botY}" x2="${rightX}" y2="${botY}" stroke="${gridStroke}" stroke-width="1" />
+        <!-- Shaded Minus Zone below ₹0 -->
+        <rect x="${leftX}" y="${yZero}" width="${rightX - leftX}" height="${Math.max(0, botY - yZero)}" fill="rgba(239,68,68,0.06)" />
 
-        <!-- Right-side 1 Cr Target Badge -->
-        <rect x="${rightX + 3}" y="${y1Cr - 8}" width="58" height="16" rx="4" fill="#eab308" />
-        <text x="${rightX + 32}" y="${y1Cr + 3}" text-anchor="middle" fill="#000000" font-size="8.5" font-weight="900">${formatCompactINR(targetVal)}</text>
+        <!-- Right-Side Milestone Ladder (-8L, 0, 1L, 5L, 10L, 20L, 50L) -->
+        ${rightTicksHtml}
 
-        <!-- Zero Line Tag -->
-        <text x="${rightX + 6}" y="${yZero + 3}" fill="${axisText}" font-size="8" font-weight="700">₹0</text>
+        <!-- Trajectory Curve from ₹0 to Current Net Worth -->
+        <path d="M ${leftX} ${yZero} Q 56 ${(yZero + yNow) / 2 + (isPositive ? -8 : 8)}, ${nowX} ${yNow}" fill="none" stroke="${dotColor}" stroke-width="2.5" stroke-linecap="round" />
 
-        <!-- Historical Dip Curve to Current Status -->
-        <path d="M ${leftX} ${yZero} Q 52 ${Math.min(botY - 4, yNow + 14)}, ${nowX} ${yNow}" fill="none" stroke="${dotColor}" stroke-width="2.4" stroke-linecap="round" />
+        <!-- Projected Growth Guide Line towards Target -->
+        <path d="M ${nowX} ${yNow} Q 190 ${Math.min(yNow, topY + 28)}, ${rightX - 4} ${valueToY(Math.min(targetVal, 5000000))}" fill="none" stroke="#eab308" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.75" />
 
         <!-- TradingView Live Blinking Dot at Current Status -->
         <circle cx="${nowX}" cy="${yNow}" r="6" fill="${dotColor}" class="tv-pulse-ring" />
         <circle cx="${nowX}" cy="${yNow}" r="3.8" fill="${dotColor}" stroke="#ffffff" stroke-width="1.4" />
 
-        <!-- Current Status Callout Pill -->
-        <rect x="${nowX + 10}" y="${Math.max(topY, yNow - 11)}" width="92" height="18" rx="5" fill="${dotColor}" />
-        <text x="${nowX + 56}" y="${Math.max(topY + 11, yNow + 1)}" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="900">NOW: ${formatCompactINR(currentNetWorth)}</text>
+        <!-- Current Status Callout Pill (Green above 0, Red below 0) -->
+        <rect x="${nowX + 10}" y="${Math.max(topY, Math.min(botY - 18, yNow - 9))}" width="96" height="18" rx="5" fill="${dotColor}" />
+        <text x="${nowX + 58}" y="${Math.max(topY + 12, Math.min(botY - 6, yNow + 3))}" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="900">${isPositive ? "+" : ""}${formatCompactINR(currentNetWorth)}</text>
 
         <!-- Bottom Year Labels -->
         ${yrs.map((yr, idx) => {
@@ -2763,9 +3242,9 @@
       const forHoldTotal = forHolds.reduce((s, x) => s + (Number(x.currentValue || x.invested) || 0), 0);
 
       setTxt("holdIndCardVal", formatINR(indHoldTotal));
-      setTxt("holdIndCardSub", `${indHolds.length} Assets • Tap to View`);
+      setTxt("holdIndCardSub", `${indHolds.length} ${t("சொத்துக்கள் • பார்க்க கிளிக் செய்க", "Assets • Tap to View")}`);
       setTxt("holdForCardVal", formatINR(forHoldTotal));
-      setTxt("holdForCardSub", `${forHolds.length} Assets • Tap to View`);
+      setTxt("holdForCardSub", `${forHolds.length} ${t("சொத்துக்கள் • பார்க்க கிளிக் செய்க", "Assets • Tap to View")}`);
 
       // SIP Cards
       const indSips = (appState.sipItems || []).filter(s => (s.market || "indian") === "indian");
@@ -2773,10 +3252,10 @@
       const indSipTotal = indSips.reduce((s, x) => s + (Number(x.installment) || 0), 0);
       const forSipTotal = forSips.reduce((s, x) => s + (Number(x.installment) || 0), 0);
 
-      setTxt("sipIndCardVal", `${formatINR(indSipTotal)}/mo`);
-      setTxt("sipIndCardSub", `${indSips.length} Plans • Tap to View`);
-      setTxt("sipForCardVal", `${formatINR(forSipTotal)}/mo`);
-      setTxt("sipForCardSub", `${forSips.length} Plans • Tap to View`);
+      setTxt("sipIndCardVal", `${formatINR(indSipTotal)}${t("/மாதம்", "/mo")}`);
+      setTxt("sipIndCardSub", `${indSips.length} ${t("திட்டங்கள் • பார்க்க கிளிக் செய்க", "Plans • Tap to View")}`);
+      setTxt("sipForCardVal", `${formatINR(forSipTotal)}${t("/மாதம்", "/mo")}`);
+      setTxt("sipForCardSub", `${forSips.length} ${t("திட்டங்கள் • பார்க்க கிளிக் செய்க", "Plans • Tap to View")}`);
 
       // Lifelong SWP Ladder
       const steps = appState.swpSteps || [];
@@ -2784,17 +3263,35 @@
       const nextStep = steps.find(s => !s.done);
       const swpPct = steps.length > 0 ? Math.max(4, Math.round((doneCount / steps.length) * 100)) : 0;
 
-      setTxt("swpLinePctText", `${doneCount}/${steps.length} படிகள் முடிந்தது`);
-      setTxt("swpCorpusBadge", `தற்போதைய சேமிப்பு: ${formatINR(m.totalSavings)}`);
+      setTxt("swpLinePctText", t(`${doneCount}/${steps.length} படிகள் முடிந்தது`, `${doneCount}/${steps.length} Steps Completed`));
+      setTxt("swpCorpusBadge", t(`தற்போதைய சேமிப்பு: ${formatINR(m.totalSavings)}`, `Current Savings: ${formatINR(m.totalSavings)}`));
       const swpBar = document.getElementById("swpProgressBar");
       if (swpBar) swpBar.style.width = `${swpPct}%`;
 
       if (nextStep) {
-        setTxt("swpStageStatusBadge", `🚀 அடுத்த இலக்கு: ${formatINR(nextStep.requiredCorpus)} → ${formatINR(nextStep.monthlyIncome)}/mo`);
-        setTxt("swpMotivationText", `முதல் இலக்காக ${formatINR(nextStep.requiredCorpus)} சேர்த்தால் மாதம் ${formatINR(nextStep.monthlyIncome)} நிரந்தர SWP வருமானம் தொடங்கும்!`);
+        setTxt(
+          "swpStageStatusBadge",
+          t(
+            `🚀 அடுத்த இலக்கு: ${formatINR(nextStep.requiredCorpus)} → ${formatINR(nextStep.monthlyIncome)}/மாதம்`,
+            `🚀 Next Goal: ${formatINR(nextStep.requiredCorpus)} → ${formatINR(nextStep.monthlyIncome)}/mo`
+          )
+        );
+        setTxt(
+          "swpMotivationText",
+          t(
+            `முதல் இலக்காக ${formatINR(nextStep.requiredCorpus)} சேர்த்தால் மாதம் ${formatINR(nextStep.monthlyIncome)} நிரந்தர SWP வருமானம் தொடங்கும்!`,
+            `Build a corpus of ${formatINR(nextStep.requiredCorpus)} to unlock ${formatINR(nextStep.monthlyIncome)}/month lifelong SWP income!`
+          )
+        );
       } else {
-        setTxt("swpStageStatusBadge", `🏆 அனைத்து SWP படிகளும் நிறைவடைந்தன!`);
-        setTxt("swpMotivationText", `வாழ்த்துகள்! நீங்கள் அனைத்து வாழ்நாள் நிரந்தர வருமான இலக்குகளையும் நிறைவு செய்துவிட்டீர்கள்.`);
+        setTxt("swpStageStatusBadge", t("🏆 அனைத்து SWP படிகளும் நிறைவடைந்தன!", "🏆 All SWP Steps Accomplished!"));
+        setTxt(
+          "swpMotivationText",
+          t(
+            "வாழ்த்துகள்! நீங்கள் அனைத்து வாழ்நாள் நிரந்தர வருமான இலக்குகளையும் நிறைவு செய்துவிட்டீர்கள்.",
+            "Congratulations! You have completed all lifelong passive SWP income milestones."
+          )
+        );
       }
 
       const ladderEl = document.getElementById("swpLadderList");
@@ -2802,11 +3299,11 @@
         ladderEl.innerHTML = steps.map((st, idx) => `
           <div class="sub-surface p-2.5 flex items-center justify-between gap-2 text-[11px]">
             <div class="min-w-0">
-              <div class="font-black ${st.done ? "val-positive" : ""}">Step ${idx + 1}: மாதம் ${formatINR(st.monthlyIncome)} நிரந்தர வருமானம்</div>
-              <div class="text-[10px] text-muted">தேவையான மூலதனம்: <strong>${formatINR(st.requiredCorpus)}</strong></div>
+              <div class="font-black ${st.done ? "val-positive" : ""}">${t(`படி ${idx + 1}: மாதம் ${formatINR(st.monthlyIncome)} நிரந்தர வருமானம்`, `Step ${idx + 1}: ${formatINR(st.monthlyIncome)}/mo Lifelong Income`)}</div>
+              <div class="text-[10px] text-muted">${t("தேவையான மூலதனம்", "Required Corpus")}: <strong>${formatINR(st.requiredCorpus)}</strong></div>
             </div>
             <button type="button" data-toggle-swp="${st.id}" class="pill-btn px-2.5 py-1 rounded-lg text-[10px] font-black flex-shrink-0 ${st.done ? "bg-emerald-500 text-black" : "btn-purple"}">
-              ${st.done ? "✅ DONE" : "Mark Done"}
+              ${st.done ? "✅ DONE" : t("முடி", "Mark Done")}
             </button>
           </div>
         `).join("");
@@ -2814,364 +3311,325 @@
 
       const fundEl = document.getElementById("swpFundSuggestions");
       if (fundEl) {
-        fundEl.innerHTML = `
-          • <strong>Balanced Advantage Funds (BAF):</strong> ICICI Prudential BAF / HDFC Balanced Advantage Fund (6% SWP பாதுகாப்பிற்கு சிறந்தது).<br/>
-          • <strong>Equity Savings Funds:</strong> Kotak Equity Savings / SBI Equity Savings (குறைந்த ஏற்ற இறக்கத்துடன் மாத வருமானத்திற்கு).
-        `;
+        fundEl.innerHTML = isEn()
+          ? `
+            • <strong>Balanced Advantage Funds (BAF):</strong> ICICI Prudential BAF / HDFC Balanced Advantage Fund (Ideal for 6% safe SWP withdrawals).<br/>
+            • <strong>Equity Savings Funds:</strong> Kotak Equity Savings / SBI Equity Savings (Low-volatility monthly regular income).
+          `
+          : `
+            • <strong>Balanced Advantage Funds (BAF):</strong> ICICI Prudential BAF / HDFC Balanced Advantage Fund (6% SWP பாதுகாப்பிற்கு சிறந்தது).<br/>
+            • <strong>Equity Savings Funds:</strong> Kotak Equity Savings / SBI Equity Savings (குறைந்த ஏற்ற இறக்கத்துடன் மாத வருமானத்திற்கு).
+          `;
       }
     }
 
     // =========================================================================
-    // MASTER RENDER FUNCTION & ACTION MODAL CONTROLLER
+    // CLEAN BLACK & WHITE PRINTABLE / XEROX-STYLE PDF REPORT GENERATOR
     // =========================================================================
-    let currentModalSaveHandler = null;
+    async function downloadSectionPdf(sectionKey) {
+      const m = computeMetrics();
+      const [yy, mm] = m.selMonth.split("-");
+      const mLabel = `${MONTH_NAMES[Number(mm) - 1] || mm} ${yy}`;
 
-    function openActionModal({ icon = "✨", title = "Action", subtitle = "Nidhi AI Instant Sync", bodyHtml = "", onSave = null, hideSave = false }) {
-      const backdrop = document.getElementById("actionModalBackdrop");
-      if (!backdrop) return;
-      document.getElementById("modalIconBadge").textContent = icon;
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalSubtitle").textContent = subtitle;
-      document.getElementById("modalBody").innerHTML = bodyHtml;
-      const saveBtn = document.getElementById("modalSaveBtn");
-      if (saveBtn) saveBtn.style.display = hideSave ? "none" : "inline-flex";
-      currentModalSaveHandler = onSave;
-      backdrop.classList.remove("hidden");
-      backdrop.classList.add("flex");
-    }
+      let reportTitle = "";
+      let summaryCards = [];
+      let tableHeaders = [];
+      let tableRows = [];
+      let footerNote = "";
 
-    function closeActionModal() {
-      const backdrop = document.getElementById("actionModalBackdrop");
-      if (!backdrop) return;
-      backdrop.classList.add("hidden");
-      backdrop.classList.remove("flex");
-      currentModalSaveHandler = null;
-    }
+      if (sectionKey === "overall") {
+        reportTitle = "COMPLETE PERSONAL WEALTH & PORTFOLIO STATEMENT";
+        summaryCards = [
+          { lbl: "Total Income", val: formatINR(m.allInc) },
+          { lbl: "Total Spend", val: formatINR(m.allExp) },
+          { lbl: "Net Balance", val: formatINR(m.netCash) },
+          { lbl: "Total Savings", val: formatINR(m.totalSavings) },
+          { lbl: "Total Investments", val: formatINR(m.totalInvest) },
+          { lbl: "Remaining Debt", val: formatINR(m.totalDebtRem) }
+        ];
+        tableHeaders = ["Date", "Type", "Description", "Amount (INR)"];
+        tableRows = (appState.entries || []).slice(0, 60).map(e => [
+          e.date || "-",
+          String(e.type || "").toUpperCase(),
+          e.title || "-",
+          (e.type === "expense" ? "- " : "+ ") + formatINR(e.amount)
+        ]);
+        footerNote = `Short-Term Goals Remaining: ${formatINR(m.shortRem)} | Monthly Compulsory Pending (${m.selMonth}): ${formatINR(m.compRem)}`;
+      } else if (sectionKey === "monthly") {
+        reportTitle = `MONTHLY INCOME & EXPENSE STATEMENT — ${mLabel}`;
+        summaryCards = [
+          { lbl: "Monthly Income", val: formatINR(m.monthInc) },
+          { lbl: "Monthly Spend", val: formatINR(m.monthExp) },
+          { lbl: "Monthly Invest/Save", val: formatINR(m.monthInvSav) },
+          { lbl: "Monthly Net Balance", val: formatINR(m.monthNet) }
+        ];
+        tableHeaders = ["Date", "Category", "Description", "Amount (INR)"];
+        const mEntries = (appState.entries || []).filter(e => String(e.date || "").startsWith(m.selMonth));
+        tableRows = mEntries.map(e => [
+          e.date || "-",
+          String(e.type || "").toUpperCase(),
+          e.title || "-",
+          (e.type === "expense" ? "- " : "+ ") + formatINR(e.amount)
+        ]);
+      } else if (sectionKey === "yearly") {
+        reportTitle = `ANNUAL FINANCIAL PERFORMANCE STATEMENT — YEAR ${yy}`;
+        summaryCards = [
+          { lbl: "Annual Income", val: formatINR(m.yearInc) },
+          { lbl: "Annual Spend", val: formatINR(m.yearExp) },
+          { lbl: "Annual Net Balance", val: formatINR(m.yearNet) },
+          { lbl: "Total Investments", val: formatINR(m.totalInvest) }
+        ];
+        tableHeaders = ["Month", "Income (INR)", "Spend (INR)", "Net Balance (INR)"];
+        for (let mo = 1; mo <= 12; mo++) {
+          const mk = `${yy}-${String(mo).padStart(2, "0")}`;
+          const mEnts = (appState.entries || []).filter(e => String(e.date || "").startsWith(mk));
+          if (mEnts.length > 0) {
+            const mi = mEnts.filter(e => e.type === "income").reduce((s, e) => s + (Number(e.amount) || 0), 0);
+            const me = mEnts.filter(e => e.type === "expense").reduce((s, e) => s + (Number(e.amount) || 0), 0);
+            tableRows.push([`${MONTH_NAMES[mo - 1]} ${yy}`, formatINR(mi), formatINR(me), formatINR(mi - me)]);
+          }
+        }
+      } else if (sectionKey === "compulsory") {
+        reportTitle = `MONTHLY COMPULSORY COMMITMENTS — ${mLabel}`;
+        summaryCards = [
+          { lbl: "Total Required", val: formatINR(m.compReq) },
+          { lbl: "Completed", val: formatINR(m.compCov) },
+          { lbl: "Remaining Pending", val: formatINR(m.compRem) }
+        ];
+        tableHeaders = ["Commitment Item", "Due Note", "Required (INR)", "Status"];
+        const mComps = (appState.compulsory || []).filter(c => (c.month || m.selMonth) === m.selMonth);
+        tableRows = mComps.map(c => [
+          c.title || "-",
+          c.dueNote || "-",
+          formatINR(c.required),
+          (Number(c.covered) >= Number(c.required) && c.required > 0) ? "COMPLETED" : "PENDING"
+        ]);
+      } else if (sectionKey === "bills") {
+        reportTitle = "BILLS & DUE PAYABLE STATEMENT";
+        const unpaid = (appState.bills || []).filter(b => !b.paid).reduce((s, b) => s + (Number(b.amount) || 0), 0);
+        const paid = (appState.bills || []).filter(b => b.paid).reduce((s, b) => s + (Number(b.amount) || 0), 0);
+        summaryCards = [
+          { lbl: "Unpaid Bills Total", val: formatINR(unpaid) },
+          { lbl: "Paid Bills Total", val: formatINR(paid) }
+        ];
+        tableHeaders = ["Bill Name", "Due Date", "Amount (INR)", "Payment Status"];
+        tableRows = (appState.bills || []).map(b => [
+          b.title || "-",
+          b.dueDate || "-",
+          formatINR(b.amount),
+          b.paid ? "PAID" : "UNPAID"
+        ]);
+      } else if (sectionKey === "goals") {
+        reportTitle = "SHORT, MID & LONG-TERM GOALS STATEMENT";
+        const totTgt = (appState.commitments || []).reduce((s, g) => s + (Number(g.target) || 0), 0);
+        summaryCards = [
+          { lbl: "Total Goals Target", val: formatINR(totTgt) },
+          { lbl: "Total Saved", val: formatINR(m.goalsSavedTotal) },
+          { lbl: "Short-Term Remaining", val: formatINR(m.shortRem) }
+        ];
+        tableHeaders = ["Horizon", "Goal Name", "Timeline", "Saved / Target (INR)"];
+        tableRows = (appState.commitments || []).map(g => [
+          String(g.horizon || "short").toUpperCase(),
+          g.title || "-",
+          g.timeline || "-",
+          `${formatINR(g.saved)} / ${formatINR(g.target)}`
+        ]);
+      } else if (sectionKey === "profit") {
+        reportTitle = "INCOME & PROFIT HORIZONS STATEMENT";
+        const pTgt = (appState.profitHorizons || []).reduce((s, p) => s + (Number(p.target) || 0), 0);
+        const pAch = (appState.profitHorizons || []).reduce((s, p) => s + (Number(p.achieved) || 0), 0);
+        summaryCards = [
+          { lbl: "Target Profit", val: formatINR(pTgt) },
+          { lbl: "Achieved Profit", val: formatINR(pAch) },
+          { lbl: "Remaining Gap", val: formatINR(Math.max(0, pTgt - pAch)) }
+        ];
+        tableHeaders = ["Horizon", "Income / Profit Source", "Target (INR)", "Achieved (INR)"];
+        tableRows = (appState.profitHorizons || []).map(p => [
+          String(p.horizon || "short").toUpperCase(),
+          p.title || "-",
+          formatINR(p.target),
+          formatINR(p.achieved)
+        ]);
+      } else if (sectionKey === "debt") {
+        reportTitle = "DEBT & EMI LIABILITY SCHEDULE";
+        summaryCards = [
+          { lbl: "Total Remaining Debt", val: formatINR(m.totalDebtRem) },
+          { lbl: "Total Monthly EMI", val: formatINR(m.totalMonthlyEmi) },
+          { lbl: "Active Loans", val: String((appState.debts || []).length) }
+        ];
+        tableHeaders = ["Loan / Creditor", "Priority", "Monthly EMI", "Paid / Total", "Remaining (INR)"];
+        tableRows = (appState.debts || []).map(d => [
+          d.title || "-",
+          String(d.priority || "moderate").toUpperCase(),
+          formatINR(d.emi),
+          `${formatINR(d.paid)} / ${formatINR(d.total)}`,
+          formatINR(Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0)))
+        ]);
+      } else if (sectionKey === "holdings") {
+        reportTitle = "MY INVESTMENT HOLDINGS STATEMENT";
+        summaryCards = [
+          { lbl: "Total Holdings Value", val: formatINR(m.holdingsInvest) },
+          { lbl: "Total Assets", val: String((appState.holdings || []).length) }
+        ];
+        tableHeaders = ["Market", "Category", "Asset Name", "Current Value (INR)"];
+        tableRows = (appState.holdings || []).map(h => [
+          String(h.market || "indian").toUpperCase(),
+          String(h.category || "stocks").toUpperCase(),
+          h.name || "-",
+          formatINR(h.currentValue || h.invested)
+        ]);
+      } else if (sectionKey === "sip") {
+        reportTitle = "MONTHLY SIP INVESTMENT SCHEDULE";
+        summaryCards = [
+          { lbl: "Monthly SIP Total", val: formatINR(m.sipMonthlyInstallment) },
+          { lbl: "Active SIP Plans", val: String((appState.sipItems || []).length) }
+        ];
+        tableHeaders = ["Market", "Fund / Plan Name", "Frequency", "Monthly SIP (INR)"];
+        tableRows = (appState.sipItems || []).map(s => [
+          String(s.market || "indian").toUpperCase(),
+          s.name || "-",
+          String(s.frequency || "monthly").toUpperCase(),
+          formatINR(s.installment)
+        ]);
+      } else if (sectionKey === "swp") {
+        reportTitle = "LIFELONG SWP REGULAR INCOME LADDER";
+        summaryCards = [
+          { lbl: "Current Savings Corpus", val: formatINR(m.totalSavings) },
+          { lbl: "Withdrawal Rule", val: "6% Safe SWP" }
+        ];
+        tableHeaders = ["Step", "Monthly Passive Income", "Required Corpus (INR)", "Status"];
+        tableRows = (appState.swpSteps || []).map((st, idx) => [
+          `Step ${idx + 1}`,
+          `${formatINR(st.monthlyIncome)} / month`,
+          formatINR(st.requiredCorpus),
+          st.done ? "ACHIEVED" : "IN PROGRESS"
+        ]);
+      } else if (sectionKey === "chart") {
+        reportTitle = "FINANCIAL INDEPENDENCE & WEALTH TRAJECTORY REPORT";
+        const stage1Tgt = Number(appState.oneYearTarget) || 2000000;
+        const fullFiTgt = Number(appState.goal2030Target) || 10000000;
+        const rem1Yr = Math.max(0, stage1Tgt - m.totalSavings);
+        summaryCards = [
+          { lbl: "Current Net Worth", val: formatINR(m.netWorth) },
+          { lbl: "Stage 1 Target", val: formatINR(stage1Tgt) },
+          { lbl: `Full FI Target (${appState.targetYear})`, val: formatINR(fullFiTgt) },
+          { lbl: "Required Monthly Save", val: formatINR(Math.ceil(rem1Yr / 12)) }
+        ];
+        tableHeaders = ["Metric", "Value"];
+        tableRows = [
+          ["Total Income", formatINR(m.allInc)],
+          ["Total Spend", formatINR(m.allExp)],
+          ["Total Savings", formatINR(m.totalSavings)],
+          ["Total Investments", formatINR(m.totalInvest)],
+          ["Total Debt Remaining", formatINR(m.totalDebtRem)],
+          ["Net Worth", formatINR(m.netWorth)]
+        ];
+      }
 
-    function renderAll() {
-      applyThemeAndLang();
-      renderOverview();
-      renderCalendarAndSummary();
-      renderListsAndGoals();
-      renderAnalyticsAndDebt();
-      renderHoldingsSipAndSwp();
-      saveState();
-    }
+      if (tableRows.length === 0) {
+        tableRows = [["-", "No records available in this section yet", "-", "-"].slice(0, tableHeaders.length)];
+      }
 
-    function handleQuickAction(action, overrideDateStr = null) {
-      const selDateStr = overrideDateStr || `${appState.selectedMonth}-${String(appState.selectedDay || 1).padStart(2, "0")}`;
+      showToast(t("🖨️ பிரிண்ட்-அவுட் PDF தயாராகிறது...", "🖨️ Generating Clean Printable PDF..."));
 
-      if (action === "todayEntry" || action === "addIncome" || action === "addExpense" || action === "addInvestment" || action === "addSavings") {
-        const defType = action === "addExpense" ? "expense" : (action === "addInvestment" ? "investment" : (action === "addSavings" ? "savings" : "income"));
-        const dayEnts = (appState.entries || []).filter(e => e.date === selDateStr);
-        const dInc = dayEnts.filter(e => e.type === "income").reduce((s, e) => s + (Number(e.amount) || 0), 0);
-        const dExp = dayEnts.filter(e => e.type === "expense").reduce((s, e) => s + (Number(e.amount) || 0), 0);
-        const dInv = dayEnts.filter(e => e.type === "investment").reduce((s, e) => s + (Number(e.amount) || 0), 0);
-        const dSav = dayEnts.filter(e => e.type === "savings").reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      // Build an off-screen pure white & black Xerox/Print-Ready A4 Sheet
+      const printSheet = document.createElement("div");
+      printSheet.style.cssText = [
+        "position: fixed",
+        "left: -9999px",
+        "top: 0",
+        "width: 794px",
+        "background: #ffffff",
+        "color: #000000",
+        "padding: 36px 40px",
+        "font-family: 'Inter', Arial, sans-serif",
+        "box-sizing: border-box",
+        "z-index: -1"
+      ].join(";");
 
-        openActionModal({
-          icon: "📅",
-          title: `தினசரி பதிவு • ${selDateStr}`,
-          subtitle: "வருமானம் • செலவு • முதலீடு • சேமிப்பு",
-          bodyHtml: `
-            <div class="grid grid-cols-4 gap-1.5 text-center text-[10.5px]">
-              <div class="sub-surface p-2"><div class="text-[9px] text-muted font-bold">வருமானம்</div><div class="font-black val-positive">${formatINR(dInc)}</div></div>
-              <div class="sub-surface p-2"><div class="text-[9px] text-muted font-bold">செலவு</div><div class="font-black val-negative">${formatINR(dExp)}</div></div>
-              <div class="sub-surface p-2"><div class="text-[9px] text-muted font-bold">முதலீடு</div><div class="font-black val-highlight">${formatINR(dInv)}</div></div>
-              <div class="sub-surface p-2"><div class="text-[9px] text-muted font-bold">சேமிப்பு</div><div class="font-black text-purple-400">${formatINR(dSav)}</div></div>
+      printSheet.innerHTML = `
+        <div style="border-bottom: 2px solid #000000; padding-bottom: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end;">
+          <div>
+            <div style="font-size: 20px; font-weight: 900; letter-spacing: 0.5px; color: #000000;">NIDHI AI — PERSONAL WEALTH STATEMENT</div>
+            <div style="font-size: 12px; font-weight: 700; color: #333333; margin-top: 3px;">${escapeHtml(reportTitle)}</div>
+          </div>
+          <div style="text-align: right; font-size: 10px; color: #222222; line-height: 1.5;">
+            <div><strong>Account:</strong> ${escapeHtml(appState.profile?.name || "Member")}</div>
+            <div><strong>ID:</strong> ${escapeHtml(appState.profile?.accountId || "NIDHI-IND-849201")}</div>
+            <div><strong>Date:</strong> ${TODAY_INFO.dateStr}</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(${Math.min(3, summaryCards.length)}, 1fr); gap: 10px; margin-bottom: 20px;">
+          ${summaryCards.map(c => `
+            <div style="border: 1.5px solid #000000; border-radius: 6px; padding: 10px 12px; background: #ffffff;">
+              <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: #444444;">${escapeHtml(c.lbl)}</div>
+              <div style="font-size: 15px; font-weight: 900; color: #000000; margin-top: 4px;">${escapeHtml(c.val)}</div>
             </div>
-            <div class="premium-field-group">
-              <label>வகை (Type)</label>
-              <select id="mEntryType">
-                <option value="income" ${defType === "income" ? "selected" : ""}>💰 வருமானம் (Income +)</option>
-                <option value="expense" ${defType === "expense" ? "selected" : ""}>💸 செலவு (Spend −)</option>
-                <option value="investment" ${defType === "investment" ? "selected" : ""}>📈 முதலீடு (Investment)</option>
-                <option value="savings" ${defType === "savings" ? "selected" : ""}>🏦 சேமிப்பு (Savings)</option>
-              </select>
-            </div>
-            <div class="premium-field-group">
-              <label>விவரம் (Description)</label>
-              <input id="mEntryTitle" type="text" placeholder="உதா: Salary, Food, SIP, Gold Savings..." />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div class="premium-field-group">
-                <label>தொகை (Amount ₹)</label>
-                <input id="mEntryAmount" type="number" placeholder="0" />
-              </div>
-              <div class="premium-field-group">
-                <label>தேதி (Date)</label>
-                <input id="mEntryDate" type="date" value="${selDateStr}" />
-              </div>
-            </div>
-            ${dayEnts.length > 0 ? `
-              <div class="sub-surface p-2.5 space-y-1 max-h-28 overflow-y-auto no-scrollbar">
-                <div class="text-[10px] font-black text-muted uppercase">இந்த நாளின் பதிவுகள் (${dayEnts.length})</div>
-                ${dayEnts.map(x => `
-                  <div class="flex justify-between items-center text-[11px] py-0.5 border-b border-white/5">
-                    <span class="truncate font-bold">${escapeHtml(x.title)}</span>
-                    <span class="font-black ${x.type === "income" ? "val-positive" : x.type === "expense" ? "val-negative" : "val-highlight"}">${formatINR(x.amount)}</span>
-                  </div>
-                `).join("")}
-              </div>
-            ` : ""}
-          `,
-          onSave: () => {
-            const type = document.getElementById("mEntryType").value;
-            const defaultLabel = type === "income" ? "Income" : type === "expense" ? "Spend" : type === "investment" ? "Investment" : "Savings";
-            const title = document.getElementById("mEntryTitle").value.trim() || defaultLabel;
-            const amount = Number(document.getElementById("mEntryAmount").value) || 0;
-            const date = document.getElementById("mEntryDate").value || selDateStr;
-            if (amount <= 0) return showToast("சரியான தொகையை உள்ளிடவும்!");
-            appState.entries.unshift({ id: "ent_" + Date.now(), type, title, amount, date });
-            appState.selectedMonth = date.slice(0, 7);
-            appState.selectedDay = Number(date.slice(8, 10)) || 1;
-            renderAll();
-            closeActionModal();
-            showToast("✅ பதிவு சேமிக்கப்பட்டது!");
-          }
+          `).join("")}
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 11px; color: #000000;">
+          <thead>
+            <tr>
+              ${tableHeaders.map(h => `<th style="border: 1.5px solid #000000; background: #f2f2f2; padding: 8px 10px; text-align: left; font-weight: 900; text-transform: uppercase; font-size: 10px;">${escapeHtml(h)}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${tableRows.map((row, rIdx) => `
+              <tr style="background: ${rIdx % 2 === 1 ? "#fafafa" : "#ffffff"};">
+                ${row.map((cell, cIdx) => `<td style="border: 1px solid #000000; padding: 7px 10px; font-weight: ${cIdx === row.length - 1 ? "800" : "600"};">${escapeHtml(cell)}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+
+        ${footerNote ? `<div style="margin-top: 14px; padding: 10px 12px; border: 1px solid #000000; font-size: 11px; font-weight: 700;">${escapeHtml(footerNote)}</div>` : ""}
+
+        <div style="margin-top: 24px; padding-top: 10px; border-top: 1px solid #666666; display: flex; justify-content: space-between; font-size: 9.5px; color: #444444;">
+          <span>Generated by Nidhi AI Personal Wealth OS (Print / Xerox Ready Format)</span>
+          <span>Verified Statement • ${TODAY_INFO.dateStr}</span>
+        </div>
+      `;
+
+      document.body.appendChild(printSheet);
+
+      try {
+        const canvas = await html2canvas(printSheet, {
+          scale: 2,
+          backgroundColor: "#ffffff",
+          logging: false
         });
-      } else if (action === "addBill") {
-        openActionModal({
-          icon: "🧾",
-          title: "புதிய பில் சேர் (Add Bill)",
-          bodyHtml: `
-            <div class="premium-field-group"><label>பில் பெயர் (Bill Name)</label><input id="mBillTitle" type="text" placeholder="Airtel, EB Bill, Wifi..." /></div>
-            <div class="grid grid-cols-2 gap-2">
-              <div class="premium-field-group"><label>தொகை (₹)</label><input id="mBillAmt" type="number" placeholder="0" /></div>
-              <div class="premium-field-group"><label>கடைசி தேதி</label><input id="mBillDue" type="date" value="${selDateStr}" /></div>
-            </div>
-          `,
-          onSave: () => {
-            const title = document.getElementById("mBillTitle").value.trim() || "Bill";
-            const amount = Number(document.getElementById("mBillAmt").value) || 0;
-            const dueDate = document.getElementById("mBillDue").value || selDateStr;
-            if (amount <= 0) return showToast("தொகையை உள்ளிடவும்!");
-            appState.bills.unshift({ id: "bill_" + Date.now(), title, amount, dueDate, paid: false });
-            renderAll();
-            closeActionModal();
-            showToast("✅ பில் சேர்க்கப்பட்டது!");
-          }
-        });
-      } else if (action === "addCompulsory") {
-        openActionModal({
-          icon: "🛡️",
-          title: "மாதாந்திர கட்டாயத் தேவை சேர்",
-          bodyHtml: `
-            <div class="premium-field-group"><label>தேவை பெயர் (Title)</label><input id="mCompTitle" type="text" placeholder="Rent, EMI, Food..." /></div>
-            <div class="grid grid-cols-2 gap-2">
-              <div class="premium-field-group"><label>தேவை தொகை (₹)</label><input id="mCompReq" type="number" placeholder="0" /></div>
-              <div class="premium-field-group"><label>Due Note</label><input id="mCompDue" type="text" placeholder="10th" /></div>
-            </div>
-          `,
-          onSave: () => {
-            const title = document.getElementById("mCompTitle").value.trim() || "Compulsory";
-            const required = Number(document.getElementById("mCompReq").value) || 0;
-            const dueNote = document.getElementById("mCompDue").value.trim();
-            if (required <= 0) return showToast("தொகையை உள்ளிடவும்!");
-            appState.compulsory.push({ id: "comp_" + Date.now(), month: appState.selectedMonth, title, required, covered: 0, dueNote });
-            renderAll();
-            closeActionModal();
-            showToast("✅ கட்டாயத் தேவை சேர்க்கப்பட்டது!");
-          }
-        });
-      } else if (action === "addDebt") {
-        openActionModal({
-          icon: "💳",
-          title: "கடன் / EMI சேர்",
-          bodyHtml: `
-            <div class="premium-field-group"><label>கடன் பெயர் (Loan Name)</label><input id="mDebtTitle" type="text" placeholder="Bank Loan, Gold Loan..." /></div>
-            <div class="grid grid-cols-2 gap-2">
-              <div class="premium-field-group"><label>மொத்த கடன் (₹)</label><input id="mDebtTot" type="number" placeholder="0" /></div>
-              <div class="premium-field-group"><label>மாத EMI (₹)</label><input id="mDebtEmi" type="number" placeholder="0" /></div>
-            </div>
-            <div class="premium-field-group">
-              <label>முன்னுரிமை (Priority)</label>
-              <select id="mDebtPrio">
-                <option value="aggressive">🔥 Aggressive (முதலில் அடைக்க)</option>
-                <option value="moderate">⚖️ Moderate</option>
-                <option value="quick">⚡ Quick Payoff</option>
-              </select>
-            </div>
-          `,
-          onSave: () => {
-            const title = document.getElementById("mDebtTitle").value.trim() || "Loan";
-            const total = Number(document.getElementById("mDebtTot").value) || 0;
-            const emi = Number(document.getElementById("mDebtEmi").value) || 0;
-            const priority = document.getElementById("mDebtPrio").value;
-            if (total <= 0) return showToast("மொத்த கடன் தொகையை உள்ளிடவும்!");
-            appState.debts.unshift({ id: "debt_" + Date.now(), title, total, paid: 0, emi, priority });
-            renderAll();
-            closeActionModal();
-            showToast("✅ கடன் விவரம் சேர்க்கப்பட்டது!");
-          }
-        });
-      } else if (action === "addGoal") {
-        openActionModal({
-          icon: "🎯",
-          title: "புதிய இலக்கு சேர் (Add Goal)",
-          bodyHtml: `
-            <div class="premium-field-group">
-              <label>கால அளவு (Horizon)</label>
-              <select id="mGoalHor">
-                <option value="short">குறுகிய காலம் (Short-Term)</option>
-                <option value="mid">நடுத்தர காலம் (Mid-Term)</option>
-                <option value="long">நீண்ட காலம் (Long-Term)</option>
-              </select>
-            </div>
-            <div class="premium-field-group"><label>இலக்கு பெயர் (Goal Title)</label><input id="mGoalTitle" type="text" placeholder="House Advance, Emergency Fund..." /></div>
-            <div class="grid grid-cols-2 gap-2">
-              <div class="premium-field-group"><label>இலக்கு தொகை (₹)</label><input id="mGoalTgt" type="number" placeholder="0" /></div>
-              <div class="premium-field-group"><label>ஏற்கனவே சேமித்தது (₹)</label><input id="mGoalSav" type="number" placeholder="0" /></div>
-            </div>
-          `,
-          onSave: () => {
-            const horizon = document.getElementById("mGoalHor").value;
-            const title = document.getElementById("mGoalTitle").value.trim() || "Goal";
-            const target = Number(document.getElementById("mGoalTgt").value) || 0;
-            const saved = Number(document.getElementById("mGoalSav").value) || 0;
-            if (target <= 0) return showToast("இலக்கு தொகையை உள்ளிடவும்!");
-            appState.commitments.unshift({ id: "com_" + Date.now(), horizon, title, target, saved, timeline: "" });
-            appState.activeCommitTab = horizon;
-            renderAll();
-            closeActionModal();
-            showToast("✅ இலக்கு சேர்க்கப்பட்டது!");
-          }
-        });
-      } else if (action === "addProfitHorizon") {
-        openActionModal({
-          icon: "🚀",
-          title: "வருமானம் / லாப இலக்கு சேர்",
-          bodyHtml: `
-            <div class="premium-field-group">
-              <label>கால அளவு</label>
-              <select id="mProfHor">
-                <option value="short">குறுகிய காலம் (Short-Term)</option>
-                <option value="mid">நடுத்தர காலம் (Mid-Term)</option>
-                <option value="long">நீண்ட காலம் (Long-Term)</option>
-              </select>
-            </div>
-            <div class="premium-field-group"><label>வருமான வழி / தலைப்பு</label><input id="mProfTitle" type="text" placeholder="Freelance, Trading, Business..." /></div>
-            <div class="premium-field-group"><label>இலக்கு தொகை (₹)</label><input id="mProfTgt" type="number" placeholder="0" /></div>
-          `,
-          onSave: () => {
-            const horizon = document.getElementById("mProfHor").value;
-            const title = document.getElementById("mProfTitle").value.trim() || "Profit Goal";
-            const target = Number(document.getElementById("mProfTgt").value) || 0;
-            if (target <= 0) return showToast("தொகையை உள்ளிடவும்!");
-            appState.profitHorizons.unshift({ id: "prf_" + Date.now(), horizon, title, target, achieved: 0, note: "" });
-            appState.activeProfitTab = horizon;
-            renderAll();
-            closeActionModal();
-            showToast("✅ லாப இலக்கு சேர்க்கப்பட்டது!");
-          }
-        });
-      } else if (action === "addHolding") {
-        openActionModal({
-          icon: "🌐",
-          title: "புதிய முதலீடு சேர் (Add Holding)",
-          bodyHtml: `
-            <div class="grid grid-cols-2 gap-2">
-              <div class="premium-field-group">
-                <label>சந்தை (Market)</label>
-                <select id="mHoldMkt">
-                  <option value="indian">🇮🇳 இந்திய சந்தை</option>
-                  <option value="foreign">🌍 வெளிநாட்டு சந்தை</option>
-                </select>
-              </div>
-              <div class="premium-field-group">
-                <label>வகை (Category)</label>
-                <select id="mHoldCat">
-                  <option value="stocks">Stocks</option>
-                  <option value="etf">ETF</option>
-                  <option value="mf">Mutual Fund</option>
-                  <option value="forex">Forex / Gold</option>
-                </select>
-              </div>
-            </div>
-            <div class="premium-field-group"><label>பங்கு / ஃபண்ட் பெயர்</label><input id="mHoldName" type="text" placeholder="Nifty Bees, Reliance, S&P 500..." /></div>
-            <div class="premium-field-group"><label>தற்போதைய மதிப்பு (₹)</label><input id="mHoldVal" type="number" placeholder="0" /></div>
-          `,
-          onSave: () => {
-            const market = document.getElementById("mHoldMkt").value;
-            const category = document.getElementById("mHoldCat").value;
-            const name = document.getElementById("mHoldName").value.trim() || "Asset";
-            const currentValue = Number(document.getElementById("mHoldVal").value) || 0;
-            if (currentValue <= 0) return showToast("தொகையை உள்ளிடவும்!");
-            appState.holdings.unshift({ id: "hld_" + Date.now(), market, category, name, invested: currentValue, currentValue });
-            renderAll();
-            closeActionModal();
-            showToast("✅ முதலீடு சேர்க்கப்பட்டது!");
-          }
-        });
-      } else if (action === "addSip") {
-        openActionModal({
-          icon: "📈",
-          title: "புதிய SIP திட்டம் சேர்",
-          bodyHtml: `
-            <div class="premium-field-group">
-              <label>சந்தை (Market)</label>
-              <select id="mSipMkt">
-                <option value="indian">🇮🇳 இந்திய சந்தை SIP</option>
-                <option value="foreign">🌍 வெளிநாட்டு சந்தை SIP</option>
-              </select>
-            </div>
-            <div class="premium-field-group"><label>ஃபண்ட் பெயர் (Fund Name)</label><input id="mSipName" type="text" placeholder="Nifty 50 Index, Hybrid Fund..." /></div>
-            <div class="premium-field-group"><label>மாதாந்திர SIP தொகை (₹)</label><input id="mSipAmt" type="number" placeholder="500" /></div>
-          `,
-          onSave: () => {
-            const market = document.getElementById("mSipMkt").value;
-            const name = document.getElementById("mSipName").value.trim() || "SIP Plan";
-            const installment = Number(document.getElementById("mSipAmt").value) || 0;
-            if (installment <= 0) return showToast("மாதாந்திர தொகையை உள்ளிடவும்!");
-            appState.sipItems.unshift({ id: "sip_" + Date.now(), market, category: "mf", name, frequency: "monthly", installment, invested: 0, currentValue: 0 });
-            renderAll();
-            closeActionModal();
-            showToast("✅ SIP திட்டம் சேர்க்கப்பட்டது!");
-          }
-        });
-      } else if (action === "setOneYearTarget") {
-        openActionModal({
-          icon: "📅",
-          title: "நிதி சுதந்திர இலக்கு & ஆண்டு திருத்து",
-          bodyHtml: `
-            <div class="premium-field-group"><label>முதல் கட்ட இலக்கு (Stage 1 Target ₹)</label><input id="mTgt1Yr" type="number" value="${appState.oneYearTarget}" /></div>
-            <div class="premium-field-group"><label>முழு FI இலக்கு (Full FI Target ₹)</label><input id="mTgtFi" type="number" value="${appState.goal2030Target}" /></div>
-            <div class="premium-field-group"><label>இலக்கு ஆண்டு (Target Year)</label><input id="mTgtYr" type="number" value="${appState.targetYear}" /></div>
-          `,
-          onSave: () => {
-            appState.oneYearTarget = Number(document.getElementById("mTgt1Yr").value) || 2000000;
-            appState.goal2030Target = Number(document.getElementById("mTgtFi").value) || 10000000;
-            appState.targetYear = Number(document.getElementById("mTgtYr").value) || 2030;
-            renderAll();
-            closeActionModal();
-            showToast("✅ இலக்கு புதுப்பிக்கப்பட்டது!");
-          }
-        });
-      } else if (action === "editSwpSteps") {
-        openActionModal({
-          icon: "♾️",
-          title: "SWP படிநிலை இலக்கு திருத்து",
-          bodyHtml: `
-            <div class="space-y-2">
-              ${(appState.swpSteps || []).map((st, idx) => `
-                <div class="sub-surface p-2 flex items-center justify-between gap-2">
-                  <span class="font-bold">Step ${idx + 1} (${formatINR(st.monthlyIncome)}/mo)</span>
-                  <input type="number" data-swp-edit-id="${st.id}" value="${st.requiredCorpus}" class="!w-28 !py-1 !text-xs text-right" />
-                </div>
-              `).join("")}
-            </div>
-          `,
-          onSave: () => {
-            document.querySelectorAll("[data-swp-edit-id]").forEach(inp => {
-              const id = inp.getAttribute("data-swp-edit-id");
-              const st = appState.swpSteps.find(x => x.id === id);
-              if (st) st.requiredCorpus = Number(inp.value) || st.requiredCorpus;
-            });
-            renderAll();
-            closeActionModal();
-            showToast("✅ SWP இலக்குகள் சேமிக்கப்பட்டன!");
-          }
-        });
+        document.body.removeChild(printSheet);
+
+        const imgData = canvas.toDataURL("image/png");
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4" });
+
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 8;
+        const usableW = pageW - margin * 2;
+        const imgH = (canvas.height * usableW) / canvas.width;
+
+        let heightLeft = imgH;
+        let position = margin;
+
+        pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
+        heightLeft -= (pageH - margin * 2);
+
+        while (heightLeft > 0) {
+          position = heightLeft - imgH + margin;
+          pdf.addPage();
+          pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
+          heightLeft -= (pageH - margin * 2);
+        }
+
+        pdf.save(`Nidhi_AI_${sectionKey.toUpperCase()}_Statement_${TODAY_INFO.dateStr}.pdf`);
+        showToast(t("✅ பிரிண்ட்-அவுட் PDF பதிவிறக்கப்பட்டது!", "✅ Clean Printable PDF Downloaded!"));
+      } catch (err) {
+        if (printSheet.parentNode) document.body.removeChild(printSheet);
+        showToast(t("❌ PDF உருவாக்குவதில் பிழை ஏற்பட்டது", "❌ Error generating PDF"));
       }
     }
 
@@ -3202,100 +3660,6 @@
               </div>
             `).join("")}</div>`
       });
-    }
-
-    // =========================================================================
-    // FULL COLORED VISUAL CARD PDF REPORT GENERATOR (HTML2CANVAS + JSPDF)
-    // =========================================================================
-    async function downloadSectionPdf(sectionKey) {
-      const sectionMap = {
-        overall: "dashboardCaptureRoot",
-        monthly: "sec-summary",
-        yearly: "sec-summary",
-        compulsory: "sec-compulsory",
-        bills: "sec-bills",
-        goals: "sec-commitments",
-        profit: "sec-profit",
-        chart: "sec-analytics",
-        debt: "sec-debt",
-        holdings: "sec-holdings",
-        sip: "sec-sip",
-        swp: "sec-swp"
-      };
-
-      const targetId = sectionMap[sectionKey] || "dashboardCaptureRoot";
-      const targetEl = document.getElementById(targetId);
-      if (!targetEl) return showToast("❌ பிரிவு கண்டறியப்படவில்லை!");
-
-      showToast("🎨 வண்ண PDF தயாராகிறது... காத்திருக்கவும்");
-
-      // Temporarily expand scrollable inner lists so ALL content inside the box is captured
-      const scrollBoxes = Array.from(targetEl.querySelectorAll(".overflow-y-auto"));
-      const prevStyles = scrollBoxes.map(box => ({
-        maxHeight: box.style.maxHeight,
-        overflow: box.style.overflow
-      }));
-      scrollBoxes.forEach(box => {
-        box.style.maxHeight = "none";
-        box.style.overflow = "visible";
-      });
-
-      try {
-        const bgHex = appState.theme === "light" ? "#f5f5f7" : "#000000";
-        const canvas = await html2canvas(targetEl, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: bgHex,
-          logging: false
-        });
-
-        // Restore scroll containers
-        scrollBoxes.forEach((box, idx) => {
-          box.style.maxHeight = prevStyles[idx].maxHeight;
-          box.style.overflow = prevStyles[idx].overflow;
-        });
-
-        const imgData = canvas.toDataURL("image/png");
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({
-          orientation: canvas.width > canvas.height ? "l" : "p",
-          unit: "mm",
-          format: "a4"
-        });
-
-        const pageW = pdf.internal.pageSize.getWidth();
-        const pageH = pdf.internal.pageSize.getHeight();
-        const margin = 8;
-        const usableW = pageW - margin * 2;
-        const imgH = (canvas.height * usableW) / canvas.width;
-
-        let heightLeft = imgH;
-        let position = margin;
-
-        // Paint full background color on first page so dark/light theme colors look exact
-        pdf.setFillColor(bgHex);
-        pdf.rect(0, 0, pageW, pageH, "F");
-        pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
-        heightLeft -= (pageH - margin * 2);
-
-        while (heightLeft > 0) {
-          position = heightLeft - imgH + margin;
-          pdf.addPage();
-          pdf.setFillColor(bgHex);
-          pdf.rect(0, 0, pageW, pageH, "F");
-          pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
-          heightLeft -= (pageH - margin * 2);
-        }
-
-        pdf.save(`Nidhi_AI_${sectionKey.toUpperCase()}_${TODAY_INFO.dateStr}.pdf`);
-        showToast("✅ வண்ண PDF பதிவிறக்கப்பட்டது!");
-      } catch (err) {
-        scrollBoxes.forEach((box, idx) => {
-          box.style.maxHeight = prevStyles[idx].maxHeight;
-          box.style.overflow = prevStyles[idx].overflow;
-        });
-        showToast("❌ PDF உருவாக்குவதில் பிழை ஏற்பட்டது");
-      }
     }
 
     // =========================================================================
