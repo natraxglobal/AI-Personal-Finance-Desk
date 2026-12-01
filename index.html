@@ -461,30 +461,29 @@
       </div>
     </header>
 
-    <!-- Main 2-Column Bento Grid -->
-    <main class="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <!-- Main 2-Column Responsive Bento Grid -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       <!-- LEFT COLUMN -->
       <div class="lg:col-span-6 space-y-4 min-w-0">
         <!-- 1. Portfolio Overview -->
-        <section id="sec-overview" class="overview-gradient rounded-3xl p-4 sm:p-5 shadow-xl space-y-3.5">
+        <section id="sec-overview" class="overview-gradient rounded-3xl p-4 space-y-3 shadow-2xl">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="text-[11px] uppercase tracking-wider font-extrabold text-muted" data-i18n="ov_title">Portfolio Overview</div>
-              <div id="netBalanceDisplay" class="text-2xl sm:text-3xl font-black tracking-tight mt-0.5 val-positive">₹0</div>
-              <div id="ovNetSubLabel" class="text-[11px] text-muted font-semibold mt-0.5" data-i18n="ov_net_sub">நிகர கையிருப்பு (Net Balance = Income − Spend)</div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm font-black tracking-tight ov-base-text text-white" data-i18n="ov_title">Portfolio Overview</h2>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[9.5px] font-black">LIVE</span>
+              </div>
+              <p class="text-[10.5px] text-muted font-semibold mt-0.5" data-i18n="ov_net_sub">நிகர கையிருப்பு (Net Balance = Income − Spend)</p>
+              <div id="netBalanceDisplay" class="text-2xl sm:text-3xl font-black tracking-tight val-positive mt-0.5">₹0</div>
             </div>
-            <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
-              <!-- Purple Accent Button #1: திருத்து -->
-              <button id="editOverviewBtn" type="button" class="pill-btn btn-purple px-3 py-1.5 rounded-xl text-xs font-black" data-i18n="btn_edit_ov">
-                ✏️ திருத்து
-              </button>
-              <button id="openOverallAiOverviewBtn" type="button" class="pill-btn ov-sub-box px-2.5 py-1 rounded-xl bg-black/70 text-white ov-base-text text-[10.5px] font-black shadow-md flex items-center gap-1.5 border border-white/20">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
-                <span data-i18n="btn_ai_ov">AI ஓவர்வியூ</span>
-              </button>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+              <button type="button" data-pdf-report="overall" class="pill-btn ov-sub-box bg-black/50 border border-white/15 px-2.5 py-1.5 rounded-xl text-[10.5px] font-black">📄 PDF</button>
+              <button id="editOverviewBtn" type="button" class="pill-btn ov-sub-box bg-black/50 border border-white/15 px-2.5 py-1.5 rounded-xl text-[10.5px] font-black" data-i18n="btn_edit_ov">✏️ திருத்து</button>
+              <button id="openOverallAiOverviewBtn" type="button" class="pill-btn btn-purple px-2.5 py-1.5 rounded-xl text-[10.5px] font-black" data-i18n="btn_ai_ov">AI ஓவர்வியூ</button>
             </div>
           </div>
-          <!-- Overall / Annual / Monthly Scope Switcher with Clean Monochrome SVG Icons -->
+
+          <!-- Overall / Annual / Monthly Scope Switcher -->
           <div class="grid grid-cols-3 gap-1.5">
             <button type="button" data-ov-period="overall" class="ov-period-btn pill-btn py-1.5 px-1.5 rounded-xl bg-white text-black border border-black/15 text-[10px] font-black flex items-center justify-center gap-1 truncate">
               <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18"/></svg>
@@ -706,27 +705,27 @@
           <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
 
           <!-- Selected Date Entries Breakdown -->
-          <div class="sub-surface p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <div>
-                <span id="selectedDateLabel" class="text-xs font-black">2026-12-01</span>
-                <div id="dayDetailStats" class="text-[11px] font-bold text-muted mt-0.5">Income: ₹0 • Spend: ₹0</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="sub-surface p-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-black">
+                <span class="val-positive" data-i18n="rec_hdr">பெற்ற வரவு</span>
+                <span id="receivedTotalBadge" class="val-positive">₹0</span>
               </div>
-              <button id="clearSelectedDayBtn" type="button" class="pill-btn px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400 text-[10.5px] font-black" data-i18n="btn_clear_day">அழி</button>
+              <div id="receivedList" class="max-h-36 overflow-y-auto no-scrollbar"></div>
             </div>
-            <p id="dayDetailNote" class="text-[11px] text-muted"></p>
-            <div id="dayBreakdownList" class="divide-y divide-white/10"></div>
-          </div>
-        </section>
-
-        <!-- 4. Income & Spend Summary -->
-        <section id="sec-summary" class="surface-card p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-black" data-i18n="sec_summary">💰 வரவு &amp; செலவு சுருக்கம்</h2>
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-pdf-report="monthly" class="pill-btn sub-surface px-2.5 py-1 rounded-xl text-[11px] font-black flex items-center gap-1" title="Download Monthly Transactions PDF">📄 PDF</button>
-              <button type="button" data-action="addIncome" class="pill-btn px-2.5 py-1 rounded-xl bg-emerald-500 text-black text-[11px] font-black" data-i18n="btn_received">+ வரவு</button>
-              <button type="button" data-action="addExpense" class="pill-btn btn-purple px-2.5 py-1 rounded-xl text-[11px] font-black" data-i18n="btn_spend">+ செலவு</button>
+            <div class="sub-surface p-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-black">
+                <span class="val-negative" data-i18n="sp_hdr">செய்த செலவு</span>
+                <span id="spendTotalBadge" class="val-negative">₹0</span>
+              </div>
+              <div id="spendList" class="max-h-36 overflow-y-auto no-scrollbar"></div>
+            </div>
+            <div class="sub-surface p-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-black">
+                <span class="val-highlight" data-i18n="inv_sav_hdr">முதலீடு &amp; சேமிப்பு</span>
+                <span id="invSavTotalBadge" class="val-highlight">₹0</span>
+              </div>
+              <div id="invSavList" class="max-h-36 overflow-y-auto no-scrollbar"></div>
             </div>
           </div>
 
@@ -1101,11 +1100,19 @@
             </div>
           </div>
 
-          <div id="swpLadderList" class="space-y-1.5 max-h-56 overflow-y-auto no-scrollbar"></div>
-
-          <div class="sub-surface p-2.5 space-y-1 text-[10.5px]">
-            <div class="font-black uppercase val-highlight" data-i18n="swp_fund_hdr">🏦 Lifelong SWP Mutual Fund / Hybrid Suggestions</div>
-            <div id="swpFundSuggestions" class="text-muted leading-relaxed"></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-open-market-popup="holdings:indian" class="pill-btn sub-surface p-3 flex flex-col items-center justify-center text-center gap-1 border border-emerald-500/25 hover:border-emerald-500">
+              <span class="text-2xl">🇮🇳</span>
+              <span class="text-xs font-black" data-i18n="mkt_indian">இந்திய சந்தை</span>
+              <span id="holdIndCardVal" class="text-sm font-black val-positive">₹0</span>
+              <span id="holdIndCardSub" class="text-[10px] text-muted font-bold">0 Assets • Tap to View</span>
+            </button>
+            <button type="button" data-open-market-popup="holdings:foreign" class="pill-btn sub-surface p-3 flex flex-col items-center justify-center text-center gap-1 border border-purple-500/25 hover:border-purple-500">
+              <span class="text-2xl">🌍</span>
+              <span class="text-xs font-black" data-i18n="mkt_foreign">வெளிநாட்டு சந்தை</span>
+              <span id="holdForCardVal" class="text-sm font-black val-highlight">₹0</span>
+              <span id="holdForCardSub" class="text-[10px] text-muted font-bold">0 Assets • Tap to View</span>
+            </button>
           </div>
         </section>
 
@@ -1166,6 +1173,13 @@
               <span>6% SWP Safe Withdrawal Rule</span>
             </div>
             <p id="swpMotivationText" class="text-[11px] leading-relaxed pt-1 border-t border-white/10"></p>
+          </div>
+
+          <div id="swpLadderList" class="space-y-1.5 max-h-56 overflow-y-auto no-scrollbar"></div>
+
+          <div class="sub-surface p-2.5 space-y-1 text-[10.5px]">
+            <div class="font-black uppercase val-highlight" data-i18n="swp_fund_hdr">🏦 Lifelong SWP Mutual Fund / Hybrid Suggestions</div>
+            <div id="swpFundSuggestions" class="text-muted leading-relaxed"></div>
           </div>
         </section>
       </div>
@@ -1455,6 +1469,7 @@
         monthly_perf: "மாதாந்திர செயல்பாடு",
         rec_hdr: "பெற்ற வரவு",
         sp_hdr: "செய்த செலவு",
+        inv_sav_hdr: "முதலீடு & சேமிப்பு",
         yearly_perf: "📆 வருடாந்திர செயல்பாடு",
         yearly_hist_hdr: "📊 வருடாந்திர மாத வாரியான வரலாறு",
         sec_compulsory: "🛡️ மாதாந்திர கட்டாயத் தேவைகள்",
@@ -1571,6 +1586,7 @@
         monthly_perf: "Monthly Performance",
         rec_hdr: "Received Income",
         sp_hdr: "Spent Expenses",
+        inv_sav_hdr: "Invest & Savings",
         yearly_perf: "📆 Annual Performance",
         yearly_hist_hdr: "📊 Annual Month-by-Month History",
         sec_compulsory: "🛡️ Monthly Compulsory Commitments",
@@ -1895,7 +1911,7 @@
             seenEntryIds.add(id);
             collectedEntries.push({
               id,
-              type: e.type === "expense" || e.type === "debit" ? "expense" : "income",
+              type: (e.type === "expense" || e.type === "debit") ? "expense" : (e.type === "investment" ? "investment" : (e.type === "savings" ? "savings" : "income")),
               title: e.title || e.note || "Entry",
               amount: Number(e.amount) || 0,
               date: e.date || `${out.selectedMonth}-01`
@@ -2027,9 +2043,9 @@
       const selMonth = appState.selectedMonth || TODAY_INFO.monthStr;
       const selYear = selMonth.slice(0, 4);
 
-      let allInc = 0, allExp = 0;
-      let monthInc = 0, monthExp = 0;
-      let yearInc = 0, yearExp = 0;
+      let allInc = 0, allExp = 0, allEntryInv = 0, allEntrySav = 0;
+      let monthInc = 0, monthExp = 0, monthEntryInv = 0, monthEntrySav = 0;
+      let yearInc = 0, yearExp = 0, yearEntryInv = 0, yearEntrySav = 0;
 
       (appState.entries || []).forEach(e => {
         const amt = Number(e.amount) || 0;
@@ -2038,10 +2054,18 @@
           allInc += amt;
           if (d.startsWith(selMonth)) monthInc += amt;
           if (d.startsWith(selYear)) yearInc += amt;
-        } else {
+        } else if (e.type === "expense") {
           allExp += amt;
           if (d.startsWith(selMonth)) monthExp += amt;
           if (d.startsWith(selYear)) yearExp += amt;
+        } else if (e.type === "investment") {
+          allEntryInv += amt;
+          if (d.startsWith(selMonth)) monthEntryInv += amt;
+          if (d.startsWith(selYear)) yearEntryInv += amt;
+        } else if (e.type === "savings") {
+          allEntrySav += amt;
+          if (d.startsWith(selMonth)) monthEntrySav += amt;
+          if (d.startsWith(selYear)) yearEntrySav += amt;
         }
       });
 
@@ -2053,10 +2077,10 @@
       const holdingsInvest = (appState.holdings || []).reduce((s, h) => s + (Number(h.currentValue || h.invested) || 0), 0);
       const sipInvest = (appState.sipItems || []).reduce((s, x) => s + (Number(x.currentValue || x.invested) || 0), 0);
       const sipMonthlyInstallment = (appState.sipItems || []).reduce((s, x) => s + (Number(x.installment) || 0), 0);
-      const totalInvest = holdingsInvest + sipInvest;
+      const totalInvest = holdingsInvest + sipInvest + allEntryInv;
 
       // Goals / Commitments
-      const goalsSavedTotal = (appState.commitments || []).reduce((s, g) => s + (Number(g.saved) || 0), 0);
+      const goalsSavedTotal = (appState.commitments || []).reduce((s, g) => s + (Number(g.saved) || 0), 0) + allEntrySav;
       const shortGoals = (appState.commitments || []).filter(g => g.horizon === "short");
       const shortRem = shortGoals.reduce((s, g) => s + Math.max(0, (Number(g.target) || 0) - (Number(g.saved) || 0)), 0);
 
@@ -2074,7 +2098,7 @@
         totalMonthlyEmi += (Number(d.emi) || 0);
       });
 
-      const netCash = allInc - allExp;
+      const netCash = allInc - allExp - allEntryInv - allEntrySav;
       const totalSavings = Math.max(0, goalsSavedTotal + Math.max(0, netCash));
       const netWorth = netCash + totalInvest + goalsSavedTotal - totalDebtRem;
 
@@ -2083,13 +2107,20 @@
         selYear,
         allInc,
         allExp,
+        allEntryInv,
+        allEntrySav,
         netCash,
         monthInc,
         monthExp,
-        monthNet: monthInc - monthExp,
+        monthEntryInv,
+        monthEntrySav,
+        monthInvSav: monthEntryInv + monthEntrySav,
+        monthNet: monthInc - monthExp - monthEntryInv - monthEntrySav,
         yearInc,
         yearExp,
-        yearNet: yearInc - yearExp,
+        yearEntryInv,
+        yearEntrySav,
+        yearNet: yearInc - yearExp - yearEntryInv - yearEntrySav,
         holdingsInvest,
         sipInvest,
         sipMonthlyInstallment,
@@ -2266,19 +2297,19 @@
       setTxt("calMonthlyPerfTag", mLabel);
       setTxt("calMonthInc", formatINR(m.monthInc));
       setTxt("calMonthExp", formatINR(m.monthExp));
-      setTxt("calMonthInv", formatINR(m.sipMonthlyInstallment));
+      setTxt("calMonthInv", formatINR(m.sipMonthlyInstallment + m.monthInvSav));
       setTxt("calMonthHand", formatINR(m.monthNet));
 
       setTxt("sumMonthLabel", mLabel);
       setTxt("sumMonthInc", formatINR(m.monthInc));
       setTxt("sumMonthExp", formatINR(m.monthExp));
-      setTxt("sumMonthInv", formatINR(m.sipMonthlyInstallment));
+      setTxt("sumMonthInv", formatINR(m.sipMonthlyInstallment + m.monthInvSav));
       setTxt("sumMonthHand", formatINR(m.monthNet));
 
       setTxt("sumYearLabel", yy);
       setTxt("sumYearInc", formatINR(m.yearInc));
       setTxt("sumYearExp", formatINR(m.yearExp));
-      setTxt("sumYearInv", formatINR(m.totalInvest));
+      setTxt("sumYearInv", formatINR(m.totalInvest + m.allEntrySav));
       setTxt("sumYearHand", formatINR(m.yearNet));
 
       // Overall Progress Bar
@@ -2305,12 +2336,14 @@
           const dayEntries = (appState.entries || []).filter(e => e.date === dStr);
           const dInc = dayEntries.filter(e => e.type === "income").reduce((s, e) => s + (Number(e.amount) || 0), 0);
           const dExp = dayEntries.filter(e => e.type === "expense").reduce((s, e) => s + (Number(e.amount) || 0), 0);
+          const dInvSav = dayEntries.filter(e => e.type === "investment" || e.type === "savings").reduce((s, e) => s + (Number(e.amount) || 0), 0);
           const isSel = Number(appState.selectedDay) === d;
           html += `
             <button type="button" data-cal-day="${d}" class="cal-day sub-surface p-1 ${isSel ? "selected" : ""}">
               <span>${d}</span>
               ${dInc > 0 ? `<span class="text-[8.5px] font-black val-positive leading-none mt-0.5">+${formatCompactINR(dInc).replace("₹", "")}</span>` : ""}
               ${dExp > 0 ? `<span class="text-[8.5px] font-black val-negative leading-none mt-0.5">-${formatCompactINR(dExp).replace("₹", "")}</span>` : ""}
+              ${dInvSav > 0 ? `<span class="text-[8.5px] font-black val-highlight leading-none mt-0.5">★${formatCompactINR(dInvSav).replace("₹", "")}</span>` : ""}
             </button>
           `;
         }
@@ -2323,7 +2356,8 @@
       const selDayEntries = (appState.entries || []).filter(e => e.date === selDateStr);
       const sdInc = selDayEntries.filter(e => e.type === "income").reduce((s, e) => s + (Number(e.amount) || 0), 0);
       const sdExp = selDayEntries.filter(e => e.type === "expense").reduce((s, e) => s + (Number(e.amount) || 0), 0);
-      setTxt("dayDetailStats", `Income: ${formatINR(sdInc)} • Spend: ${formatINR(sdExp)}`);
+      const sdInvSav = selDayEntries.filter(e => e.type === "investment" || e.type === "savings").reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      setTxt("dayDetailStats", `Income: ${formatINR(sdInc)} • Spend: ${formatINR(sdExp)} • Inv/Sav: ${formatINR(sdInvSav)}`);
       setTxt("dayDetailNote", appState.dayNotes?.[selDateStr] ? `📝 ${appState.dayNotes[selDateStr]}` : "");
 
       const brkList = document.getElementById("dayBreakdownList");
@@ -2331,24 +2365,31 @@
         if (selDayEntries.length === 0) {
           brkList.innerHTML = `<div class="py-2 text-[11px] text-muted text-center">இந்த தேதியில் பதிவுகள் இல்லை</div>`;
         } else {
-          brkList.innerHTML = selDayEntries.map(e => `
+          brkList.innerHTML = selDayEntries.map(e => {
+            const cls = e.type === "income" ? "val-positive" : e.type === "expense" ? "val-negative" : "val-highlight";
+            const prefix = e.type === "income" ? "+" : e.type === "expense" ? "-" : "★";
+            const badge = e.type === "investment" ? " [INV]" : e.type === "savings" ? " [SAV]" : "";
+            return `
             <div class="py-1.5 flex items-center justify-between gap-2 text-[11px]">
-              <span class="font-bold truncate">${escapeHtml(e.title)}</span>
+              <span class="font-bold truncate">${escapeHtml(e.title)}<span class="text-[9.5px] val-highlight">${badge}</span></span>
               <div class="flex items-center gap-2 flex-shrink-0">
-                <span class="font-black ${e.type === "income" ? "val-positive" : "val-negative"}">${e.type === "income" ? "+" : "-"}${formatINR(e.amount)}</span>
+                <span class="font-black ${cls}">${prefix}${formatINR(e.amount)}</span>
                 <button type="button" data-del-entry="${e.id}" class="text-red-400 font-black px-1">✕</button>
               </div>
             </div>
-          `).join("");
+          `;
+          }).join("");
         }
       }
 
-      // Monthly Received & Spend Lists
+      // Monthly Received, Spend & Invest/Savings Lists
       const monthEntries = (appState.entries || []).filter(e => String(e.date || "").startsWith(m.selMonth));
       const recEntries = monthEntries.filter(e => e.type === "income");
       const expEntries = monthEntries.filter(e => e.type === "expense");
+      const invSavEntries = monthEntries.filter(e => e.type === "investment" || e.type === "savings");
       setTxt("receivedTotalBadge", formatINR(m.monthInc));
       setTxt("spendTotalBadge", formatINR(m.monthExp));
+      setTxt("invSavTotalBadge", formatINR(m.monthInvSav));
 
       const recListEl = document.getElementById("receivedList");
       if (recListEl) {
@@ -2374,6 +2415,21 @@
               <div class="truncate"><span class="font-bold">${escapeHtml(e.title)}</span> <span class="text-[9.5px] text-muted">(${e.date.slice(5)})</span></div>
               <div class="flex items-center gap-1 flex-shrink-0">
                 <span class="font-black val-negative">${formatINR(e.amount)}</span>
+                <button type="button" data-del-entry="${e.id}" class="text-red-400 text-[10px] px-1">✕</button>
+              </div>
+            </div>
+          `).join("");
+      }
+
+      const invSavListEl = document.getElementById("invSavList");
+      if (invSavListEl) {
+        invSavListEl.innerHTML = invSavEntries.length === 0
+          ? `<div class="text-[11px] text-muted py-2">முதலீடு / சேமிப்பு இல்லை</div>`
+          : invSavEntries.map(e => `
+            <div class="py-1 flex items-center justify-between gap-1 text-[11px] border-b border-white/5">
+              <div class="truncate"><span class="font-bold">${escapeHtml(e.title)}</span> <span class="text-[9px] text-muted">(${e.type === "investment" ? "INV" : "SAV"} • ${e.date.slice(5)})</span></div>
+              <div class="flex items-center gap-1 flex-shrink-0">
+                <span class="font-black val-highlight">${formatINR(e.amount)}</span>
                 <button type="button" data-del-entry="${e.id}" class="text-red-400 text-[10px] px-1">✕</button>
               </div>
             </div>
@@ -2700,6 +2756,17 @@
       const m = computeMetrics();
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
 
+      // Holdings Cards
+      const indHolds = (appState.holdings || []).filter(h => (h.market || "indian") === "indian");
+      const forHolds = (appState.holdings || []).filter(h => h.market === "foreign");
+      const indHoldTotal = indHolds.reduce((s, x) => s + (Number(x.currentValue || x.invested) || 0), 0);
+      const forHoldTotal = forHolds.reduce((s, x) => s + (Number(x.currentValue || x.invested) || 0), 0);
+
+      setTxt("holdIndCardVal", formatINR(indHoldTotal));
+      setTxt("holdIndCardSub", `${indHolds.length} Assets • Tap to View`);
+      setTxt("holdForCardVal", formatINR(forHoldTotal));
+      setTxt("holdForCardSub", `${forHolds.length} Assets • Tap to View`);
+
       // SIP Cards
       const indSips = (appState.sipItems || []).filter(s => (s.market || "indian") === "indian");
       const forSips = (appState.sipItems || []).filter(s => s.market === "foreign");
@@ -2755,8 +2822,32 @@
     }
 
     // =========================================================================
-    // MASTER RENDER FUNCTION
+    // MASTER RENDER FUNCTION & ACTION MODAL CONTROLLER
     // =========================================================================
+    let currentModalSaveHandler = null;
+
+    function openActionModal({ icon = "✨", title = "Action", subtitle = "Nidhi AI Instant Sync", bodyHtml = "", onSave = null, hideSave = false }) {
+      const backdrop = document.getElementById("actionModalBackdrop");
+      if (!backdrop) return;
+      document.getElementById("modalIconBadge").textContent = icon;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalSubtitle").textContent = subtitle;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      const saveBtn = document.getElementById("modalSaveBtn");
+      if (saveBtn) saveBtn.style.display = hideSave ? "none" : "inline-flex";
+      currentModalSaveHandler = onSave;
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    function closeActionModal() {
+      const backdrop = document.getElementById("actionModalBackdrop");
+      if (!backdrop) return;
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+      currentModalSaveHandler = null;
+    }
+
     function renderAll() {
       applyThemeAndLang();
       renderOverview();
@@ -2767,50 +2858,40 @@
       saveState();
     }
 
-    // =========================================================================
-    // MODAL & ACTION HANDLERS
-    // =========================================================================
-    let currentModalSaveHandler = null;
+    function handleQuickAction(action, overrideDateStr = null) {
+      const selDateStr = overrideDateStr || `${appState.selectedMonth}-${String(appState.selectedDay || 1).padStart(2, "0")}`;
 
-    function openActionModal({ icon = "✨", title, subtitle = "Nidhi AI Instant Sync", bodyHtml, onSave, hideSave = false }) {
-      const backdrop = document.getElementById("actionModalBackdrop");
-      document.getElementById("modalIconBadge").textContent = icon;
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalSubtitle").textContent = subtitle;
-      document.getElementById("modalBody").innerHTML = bodyHtml;
-      const saveBtn = document.getElementById("modalSaveBtn");
-      saveBtn.style.display = hideSave ? "none" : "inline-flex";
-      currentModalSaveHandler = onSave || null;
-      backdrop.classList.remove("hidden");
-      backdrop.classList.add("flex");
-    }
+      if (action === "todayEntry" || action === "addIncome" || action === "addExpense" || action === "addInvestment" || action === "addSavings") {
+        const defType = action === "addExpense" ? "expense" : (action === "addInvestment" ? "investment" : (action === "addSavings" ? "savings" : "income"));
+        const dayEnts = (appState.entries || []).filter(e => e.date === selDateStr);
+        const dInc = dayEnts.filter(e => e.type === "income").reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const dExp = dayEnts.filter(e => e.type === "expense").reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const dInv = dayEnts.filter(e => e.type === "investment").reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const dSav = dayEnts.filter(e => e.type === "savings").reduce((s, e) => s + (Number(e.amount) || 0), 0);
 
-    function closeActionModal() {
-      const backdrop = document.getElementById("actionModalBackdrop");
-      backdrop.classList.add("hidden");
-      backdrop.classList.remove("flex");
-      currentModalSaveHandler = null;
-    }
-
-    function handleQuickAction(action) {
-      const selDateStr = `${appState.selectedMonth}-${String(appState.selectedDay || 1).padStart(2, "0")}`;
-
-      if (action === "todayEntry" || action === "addIncome" || action === "addExpense") {
-        const defType = action === "addExpense" ? "expense" : "income";
         openActionModal({
-          icon: defType === "income" ? "💰" : "💸",
-          title: defType === "income" ? "வருமானம் சேர் (Add Income)" : "செலவு பதிவு (Add Spend)",
+          icon: "📅",
+          title: `தினசரி பதிவு • ${selDateStr}`,
+          subtitle: "வருமானம் • செலவு • முதலீடு • சேமிப்பு",
           bodyHtml: `
+            <div class="grid grid-cols-4 gap-1.5 text-center text-[10.5px]">
+              <div class="sub-surface p-2"><div class="text-[9px] text-muted font-bold">வருமானம்</div><div class="font-black val-positive">${formatINR(dInc)}</div></div>
+              <div class="sub-surface p-2"><div class="text-[9px] text-muted font-bold">செலவு</div><div class="font-black val-negative">${formatINR(dExp)}</div></div>
+              <div class="sub-surface p-2"><div class="text-[9px] text-muted font-bold">முதலீடு</div><div class="font-black val-highlight">${formatINR(dInv)}</div></div>
+              <div class="sub-surface p-2"><div class="text-[9px] text-muted font-bold">சேமிப்பு</div><div class="font-black text-purple-400">${formatINR(dSav)}</div></div>
+            </div>
             <div class="premium-field-group">
               <label>வகை (Type)</label>
               <select id="mEntryType">
-                <option value="income" ${defType === "income" ? "selected" : ""}>வருமானம் (Income +)</option>
-                <option value="expense" ${defType === "expense" ? "selected" : ""}>செலவு (Spend −)</option>
+                <option value="income" ${defType === "income" ? "selected" : ""}>💰 வருமானம் (Income +)</option>
+                <option value="expense" ${defType === "expense" ? "selected" : ""}>💸 செலவு (Spend −)</option>
+                <option value="investment" ${defType === "investment" ? "selected" : ""}>📈 முதலீடு (Investment)</option>
+                <option value="savings" ${defType === "savings" ? "selected" : ""}>🏦 சேமிப்பு (Savings)</option>
               </select>
             </div>
             <div class="premium-field-group">
               <label>விவரம் (Description)</label>
-              <input id="mEntryTitle" type="text" placeholder="உதா: Salary, Food, Petrol..." />
+              <input id="mEntryTitle" type="text" placeholder="உதா: Salary, Food, SIP, Gold Savings..." />
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div class="premium-field-group">
@@ -2822,10 +2903,22 @@
                 <input id="mEntryDate" type="date" value="${selDateStr}" />
               </div>
             </div>
+            ${dayEnts.length > 0 ? `
+              <div class="sub-surface p-2.5 space-y-1 max-h-28 overflow-y-auto no-scrollbar">
+                <div class="text-[10px] font-black text-muted uppercase">இந்த நாளின் பதிவுகள் (${dayEnts.length})</div>
+                ${dayEnts.map(x => `
+                  <div class="flex justify-between items-center text-[11px] py-0.5 border-b border-white/5">
+                    <span class="truncate font-bold">${escapeHtml(x.title)}</span>
+                    <span class="font-black ${x.type === "income" ? "val-positive" : x.type === "expense" ? "val-negative" : "val-highlight"}">${formatINR(x.amount)}</span>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
           `,
           onSave: () => {
             const type = document.getElementById("mEntryType").value;
-            const title = document.getElementById("mEntryTitle").value.trim() || (type === "income" ? "Income" : "Spend");
+            const defaultLabel = type === "income" ? "Income" : type === "expense" ? "Spend" : type === "investment" ? "Investment" : "Savings";
+            const title = document.getElementById("mEntryTitle").value.trim() || defaultLabel;
             const amount = Number(document.getElementById("mEntryAmount").value) || 0;
             const date = document.getElementById("mEntryDate").value || selDateStr;
             if (amount <= 0) return showToast("சரியான தொகையை உள்ளிடவும்!");
@@ -3112,56 +3205,97 @@
     }
 
     // =========================================================================
-    // PDF REPORT GENERATOR
+    // FULL COLORED VISUAL CARD PDF REPORT GENERATOR (HTML2CANVAS + JSPDF)
     // =========================================================================
-    function downloadSectionPdf(sectionKey) {
-      const m = computeMetrics();
-      const win = window.open("", "_blank", "width=850,height=700");
-      if (!win) return showToast("Pop-up அனுமதிக்கவும் (Allow Pop-ups for PDF)");
+    async function downloadSectionPdf(sectionKey) {
+      const sectionMap = {
+        overall: "dashboardCaptureRoot",
+        monthly: "sec-summary",
+        yearly: "sec-summary",
+        compulsory: "sec-compulsory",
+        bills: "sec-bills",
+        goals: "sec-commitments",
+        profit: "sec-profit",
+        chart: "sec-analytics",
+        debt: "sec-debt",
+        holdings: "sec-holdings",
+        sip: "sec-sip",
+        swp: "sec-swp"
+      };
 
-      let sectionTitle = "Nidhi AI — Personal Wealth Statement";
-      let rowsHtml = "";
+      const targetId = sectionMap[sectionKey] || "dashboardCaptureRoot";
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return showToast("❌ பிரிவு கண்டறியப்படவில்லை!");
 
-      if (sectionKey === "monthly") {
-        sectionTitle = `Monthly Transactions Report (${m.selMonth})`;
-        const list = (appState.entries || []).filter(e => String(e.date || "").startsWith(m.selMonth));
-        rowsHtml = list.map(e => `<tr><td>${e.date}</td><td>${escapeHtml(e.title)}</td><td>${e.type.toUpperCase()}</td><td style="text-align:right;color:${e.type === "income" ? "#059669" : "#dc2626"}">${formatINR(e.amount)}</td></tr>`).join("");
-      } else if (sectionKey === "yearly") {
-        sectionTitle = `Annual Wealth Summary (${m.selYear})`;
-        rowsHtml = `
-          <tr><td>Total Annual Income</td><td>${formatINR(m.yearInc)}</td></tr>
-          <tr><td>Total Annual Spend</td><td>${formatINR(m.yearExp)}</td></tr>
-          <tr><td>Net Annual Balance</td><td>${formatINR(m.yearNet)}</td></tr>
-        `;
-      } else if (sectionKey === "debt") {
-        sectionTitle = `Debt & EMI Schedule (Total Remaining: ${formatINR(m.totalDebtRem)})`;
-        rowsHtml = (appState.debts || []).map(d => `<tr><td>${escapeHtml(d.title)}</td><td>${d.priority}</td><td>EMI: ${formatINR(d.emi)}</td><td style="text-align:right">${formatINR(d.total - d.paid)}</td></tr>`).join("");
-      } else if (sectionKey === "goals") {
-        sectionTitle = "Short, Mid & Long-Term Goals Report";
-        rowsHtml = (appState.commitments || []).map(g => `<tr><td>${escapeHtml(g.title)}</td><td>${g.horizon.toUpperCase()}</td><td>Saved: ${formatINR(g.saved)}</td><td style="text-align:right">Target: ${formatINR(g.target)}</td></tr>`).join("");
-      } else {
-        sectionTitle = `Nidhi AI Complete Financial Summary (${TODAY_INFO.dateStr})`;
-        rowsHtml = `
-          <tr><td>Overall Income</td><td>${formatINR(m.allInc)}</td></tr>
-          <tr><td>Overall Spend</td><td>${formatINR(m.allExp)}</td></tr>
-          <tr><td>Net Cash Balance</td><td>${formatINR(m.netCash)}</td></tr>
-          <tr><td>Total Debt Remaining</td><td>${formatINR(m.totalDebtRem)}</td></tr>
-          <tr><td>Total Savings</td><td>${formatINR(m.totalSavings)}</td></tr>
-          <tr><td>Net Worth</td><td>${formatINR(m.netWorth)}</td></tr>
-        `;
+      showToast("🎨 வண்ண PDF தயாராகிறது... காத்திருக்கவும்");
+
+      // Temporarily expand scrollable inner lists so ALL content inside the box is captured
+      const scrollBoxes = Array.from(targetEl.querySelectorAll(".overflow-y-auto"));
+      const prevStyles = scrollBoxes.map(box => ({
+        maxHeight: box.style.maxHeight,
+        overflow: box.style.overflow
+      }));
+      scrollBoxes.forEach(box => {
+        box.style.maxHeight = "none";
+        box.style.overflow = "visible";
+      });
+
+      try {
+        const bgHex = appState.theme === "light" ? "#f5f5f7" : "#000000";
+        const canvas = await html2canvas(targetEl, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: bgHex,
+          logging: false
+        });
+
+        // Restore scroll containers
+        scrollBoxes.forEach((box, idx) => {
+          box.style.maxHeight = prevStyles[idx].maxHeight;
+          box.style.overflow = prevStyles[idx].overflow;
+        });
+
+        const imgData = canvas.toDataURL("image/png");
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: canvas.width > canvas.height ? "l" : "p",
+          unit: "mm",
+          format: "a4"
+        });
+
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 8;
+        const usableW = pageW - margin * 2;
+        const imgH = (canvas.height * usableW) / canvas.width;
+
+        let heightLeft = imgH;
+        let position = margin;
+
+        // Paint full background color on first page so dark/light theme colors look exact
+        pdf.setFillColor(bgHex);
+        pdf.rect(0, 0, pageW, pageH, "F");
+        pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
+        heightLeft -= (pageH - margin * 2);
+
+        while (heightLeft > 0) {
+          position = heightLeft - imgH + margin;
+          pdf.addPage();
+          pdf.setFillColor(bgHex);
+          pdf.rect(0, 0, pageW, pageH, "F");
+          pdf.addImage(imgData, "PNG", margin, position, usableW, imgH);
+          heightLeft -= (pageH - margin * 2);
+        }
+
+        pdf.save(`Nidhi_AI_${sectionKey.toUpperCase()}_${TODAY_INFO.dateStr}.pdf`);
+        showToast("✅ வண்ண PDF பதிவிறக்கப்பட்டது!");
+      } catch (err) {
+        scrollBoxes.forEach((box, idx) => {
+          box.style.maxHeight = prevStyles[idx].maxHeight;
+          box.style.overflow = prevStyles[idx].overflow;
+        });
+        showToast("❌ PDF உருவாக்குவதில் பிழை ஏற்பட்டது");
       }
-
-      win.document.write(`
-        <html><head><title>${sectionTitle}</title>
-        <style>body{font-family:Inter,sans-serif;padding:24px;color:#111}table{width:100%;border-collapse:collapse;margin-top:16px}td,th{border:1px solid #ddd;padding:8px;font-size:13px;text-align:left}th{background:#f3f4f6}</style>
-        </head><body>
-        <h2>Nidhi AI — ${sectionTitle}</h2>
-        <p>Generated on ${new Date().toLocaleString()}</p>
-        <table><tbody>${rowsHtml || "<tr><td>No records found</td></tr>"}</tbody></table>
-        <script>window.onload=function(){window.print();}<\/script>
-        </body></html>
-      `);
-      win.document.close();
     }
 
     // =========================================================================
@@ -3427,10 +3561,19 @@
         const target = e.target.closest("button");
         if (!target) return;
 
-        // Overview Period Switch
+        // Overview Period Switcher (Overall / Annual / Monthly)
         if (target.hasAttribute("data-ov-period")) {
           appState.ovPeriod = target.getAttribute("data-ov-period");
           renderOverview();
+          return;
+        }
+
+        // Calendar Day Selection -> Opens Direct Day Popup
+        if (target.hasAttribute("data-cal-day")) {
+          appState.selectedDay = Number(target.getAttribute("data-cal-day"));
+          renderCalendarAndSummary();
+          const clickedDateStr = `${appState.selectedMonth}-${String(appState.selectedDay).padStart(2, "0")}`;
+          handleQuickAction("todayEntry", clickedDateStr);
           return;
         }
 
@@ -3443,13 +3586,6 @@
         // PDF Report Buttons
         if (target.hasAttribute("data-pdf-report")) {
           downloadSectionPdf(target.getAttribute("data-pdf-report"));
-          return;
-        }
-
-        // Calendar Day Selection
-        if (target.hasAttribute("data-cal-day")) {
-          appState.selectedDay = Number(target.getAttribute("data-cal-day"));
-          renderCalendarAndSummary();
           return;
         }
 
