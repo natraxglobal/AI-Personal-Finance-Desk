@@ -589,11 +589,11 @@
               <span class="text-[10px] font-extrabold leading-tight line-clamp-1" data-i18n="qa_today">இன்றைய பதிவு</span>
             </button>
             <button type="button" data-action="addIncome" class="quick-action-btn pill-btn sub-surface p-2.5 min-h-[74px] flex flex-col items-center justify-center gap-1.5">
-              <div class="qa-icon-badge"><svg class="w-4 h-4 val-positive" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+              <div class="qa-icon-badge bg-emerald-500/10 border-emerald-500/35"><svg class="w-4 h-4 val-positive" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path stroke-linecap="round" d="M6 12h.01M18 12h.01"/></svg></div>
               <span class="text-[10px] font-extrabold leading-tight val-positive line-clamp-1" data-i18n="qa_income">வருமானம் சேர்</span>
             </button>
             <button type="button" data-action="addExpense" class="quick-action-btn pill-btn sub-surface p-2.5 min-h-[74px] flex flex-col items-center justify-center gap-1.5">
-              <div class="qa-icon-badge"><svg class="w-4 h-4 val-negative" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M19 12l-7 7-7-7"/></svg></div>
+              <div class="qa-icon-badge bg-red-500/10 border-red-500/35"><svg class="w-4 h-4 val-negative" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/><path stroke-linecap="round" d="M9 8h6M9 12h4"/></svg></div>
               <span class="text-[10px] font-extrabold leading-tight val-negative line-clamp-1" data-i18n="qa_expense">செலவு பதிவு</span>
             </button>
             <button type="button" data-action="addBill" class="quick-action-btn pill-btn sub-surface p-2.5 min-h-[74px] flex flex-col items-center justify-center gap-1.5">
@@ -1635,93 +1635,94 @@
         sec_cal: "📅 Calendar & Daily Performance",
         cal_month_perf: "Monthly Overall Performance",
         sec_summary: "💰 Income & Spend Summary",
-        btn_received: "+ Received",
+        btn_received: "+ Income",
         btn_spend: "+ Spend",
         monthly_perf: "Monthly Performance",
-        rec_hdr: "Received / Income",
-        sp_hdr: "Spend / Expense",
-        yearly_perf: "📆 Yearly Performance",
+        rec_hdr: "Received Income",
+        sp_hdr: "Total Spend",
+        yearly_perf: "📆 Annual Performance",
         yearly_hist_hdr: "📊 Annual Month-by-Month History",
-        sec_compulsory: "🛡️ Monthly Compulsory Commitment",
-        sub_compulsory: "Completed items automatically reflect in Monthly Spend & Overview",
+        sec_compulsory: "🛡️ Monthly Compulsory Commitments",
+        sub_compulsory: "Auto-syncs to monthly spend & overview when checked",
         btn_add_comp: "+ Compulsory",
-        comp_req: "Required",
+        comp_req: "Total Needed",
         comp_done: "Completed",
-        comp_pend: "Pending",
+        comp_pend: "Remaining",
         sec_bills: "🧾 Bills & Due Payable (Airtel, EB, Phone)",
-        sub_bills: "Paid bills automatically log into Monthly Expenses",
+        sub_bills: "Auto-logs into monthly spend when marked paid",
         btn_add_bill: "+ Add Bill",
-        sec_commit: "🎯 Short • Mid • Long-Term Commitments",
-        sub_commit: "Goals & Saved amounts sync directly into Overview Savings",
+        sec_commit: "🎯 Short • Mid • Long-Term Goals",
+        sub_commit: "Goals & saved corpus (directly adds to total savings)",
         btn_add_goal: "+ Add Goal",
-        lbl_overall_tgt: "Overall Target",
+        lbl_overall_tgt: "Total Target",
         lbl_saved: "Saved",
         lbl_needed: "Needed",
-        ai_commit_hdr: "AI Commitment & Priority Suggestion",
-        ai_commit_body: "Complete your Short-Term goals first before scaling into Mid-Term and Long-Term milestones.",
-        sec_profit: "🚀 Income / Profit (Short • Mid • Long-Term)",
-        sub_profit: "Achieved profit targets sync directly into Overview Income",
+        ai_commit_hdr: "AI Goal & Priority Advice",
+        ai_commit_body: "Complete your short-term goals first before scaling aggressively into mid- and long-term commitments.",
+        sec_profit: "🚀 Income / Profit Horizons (Short • Mid • Long)",
+        sub_profit: "Income & profit growth targets (achieved adds to income)",
         btn_add_profit: "+ Profit Goal",
         lbl_tgt_profit: "Target Profit",
         lbl_achieved: "Achieved",
         lbl_gap: "Gap",
         sec_analytics: "🎯 Financial Independence & Wealth Target",
-        btn_set_1yr: "📅 Edit Target & Date",
-        tv_net_worth: "Net Worth (After Debt)",
-        tv_debt_drag: "Debt Impact",
-        tv_pace_score: "FI Progress Index",
+        btn_set_1yr: "📅 Edit Target & Year",
+        tv_net_worth: "Net Worth",
+        tv_debt_drag: "Debt Drag",
+        tv_pace_score: "Growth Score",
         btn_edit_1yr: "📅 Edit Target",
         calc_1yr_days: "Monthly Savings Needed",
         calc_1yr_daily: "Daily Savings Needed",
-        ai_1yr_hdr: "🤖 AI Portfolio & Target Allocation Insight",
+        ai_1yr_hdr: "🤖 AI Portfolio & Target Guidance",
         sec_ai_prog: "Overall Growth & Goal Progress",
-        ai_guidance_body: "Log your daily income, expenses, and goals — Nidhi AI analyzes your wealth trajectory in real time.",
+        ai_guidance_body: "Log your daily income, expenses, and goals — AI analyzes your wealth trajectory in real time.",
         sec_calc: "🧮 Quick Calculator",
-        calc_tag: "Quick Math",
+        calc_tag: "Fast Math",
         sec_debt: "💳 Debt & EMI Monitor",
         debt_tot_lbl: "Total Debt",
         debt_emi_lbl: "Monthly EMI",
         debt_pend_lbl: "Pending Balance",
-        debt_prio_hdr: "Priority Status:",
+        debt_prio_hdr: "Priority Split:",
         ai_debt_hdr: "🤖 AI Debt & EMI Payoff Strategy",
-        sec_holdings: "🌐 My Holdings (Indian & Foreign Market)",
-        sub_holdings: "Stocks • ETFs • Mutual Funds (Synced with Overview Invest)",
+        sec_holdings: "🌐 My Holdings (Indian & Foreign Markets)",
+        sub_holdings: "Tap an icon to manage Stocks • ETF • Mutual Funds",
         hold_inv_lbl: "Invested",
         hold_cur_lbl: "Current Value",
-        hold_pnl_lbl: "P&L / Return",
-        sec_sip: "📈 My SIP (Daily • Weekly • Monthly)",
-        sub_sip: "Indian & Foreign • Stocks • ETFs • Mutual Funds",
-        sip_ov_inv: "Overall Invested",
+        hold_pnl_lbl: "P&L",
+        sec_sip: "📈 My SIP Plans (Daily • Weekly • Monthly)",
+        sub_sip: "Tap an icon to view Indian & Foreign SIP portfolios",
+        sip_ov_inv: "Total Invested",
         sip_cur_val: "Current Value",
-        sip_pnl_lbl: "P&L / Return",
-        sec_swp: "♾️ Lifelong SWP Regular Income Planner",
-        sub_swp: "Step-by-step ₹10 to ₹1L/mo Lifelong Passive SWP Income Ladder",
-        btn_set_swp: "⚙️ Set SWP Goal",
+        sip_pnl_lbl: "P&L",
+        sec_swp: "♾️ Lifelong SWP Regular Income Plan",
+        sub_swp: "Step-by-step lifelong income ladder from ₹10 to ₹1,00,000/month",
+        btn_set_swp: "✏️ Edit Ladder",
         swp_m_inc_lbl: "Monthly SWP Income",
         swp_req_corp_lbl: "Required Corpus (6% Rule)",
-        swp_rem_corp_lbl: "Remaining to Build",
+        swp_rem_corp_lbl: "Remaining to Save",
         swp_ladder_hdr: "🪜 Step-by-Step Lifelong SWP Income Ladder",
-        swp_fund_hdr: "🏦 Lifelong SWP Hybrid / Balanced Fund Suggestions"
+        swp_fund_hdr: "🏦 Lifelong SWP Mutual Fund / Hybrid Suggestions"
       }
     };
 
-    function getTodayInfo() {
+    const TODAY_INFO = (() => {
       const now = new Date();
       const y = String(now.getFullYear());
       const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return { y, m, d, ym: `${y}-${m}`, full: `${y}-${m}-${d}` };
-    }
-
-    const TODAY_INFO = getTodayInfo();
+      const d = now.getDate();
+      const dPad = String(d).padStart(2, "0");
+      return { y, m, d, ym: `${y}-${m}`, full: `${y}-${m}-${dPad}` };
+    })();
 
     function createDefaultState() {
-      const ym = TODAY_INFO.ym;
-      const futYr = Number(TODAY_INFO.y) + 5;
       return {
         theme: "dark",
         lang: "ta",
-        avatarDataUrl: "",
+        overviewPeriod: "overall",
+        selectedMonth: TODAY_INFO.ym,
+        selectedDay: TODAY_INFO.d,
+        activeCommitTab: "short",
+        activeProfitTab: "short",
         accountProfile: {
           id: "NIDHI-IND-849201",
           name: "Nidhi Wealth Member",
@@ -1732,34 +1733,11 @@
           broker: "none",
           bankFeed: "manual"
         },
-        overviewPeriod: "overall",
-        selectedMonth: ym,
-        selectedDay: TODAY_INFO.d,
-        activeCommitTab: "short",
-        activeProfitTab: "short",
-        activeHoldMarket: "indian",
-        activeHoldCategory: "stocks",
-        activeSipMarket: "indian",
-        activeSipCategory: "stocks",
-        activeSipFreq: "all",
-        swpMonthlyTarget: 100,
-        swpSafeRate: 6,
-        swpSteps: [
-          { id: "swp1", monthly: 10, corpus: 2000, done: false },
-          { id: "swp2", monthly: 100, corpus: 20000, done: false },
-          { id: "swp3", monthly: 500, corpus: 100000, done: false },
-          { id: "swp4", monthly: 1000, corpus: 200000, done: false },
-          { id: "swp5", monthly: 5000, corpus: 1000000, done: false },
-          { id: "swp6", monthly: 10000, corpus: 2000000, done: false },
-          { id: "swp7", monthly: 20000, corpus: 4000000, done: false },
-          { id: "swp8", monthly: 50000, corpus: 10000000, done: false },
-          { id: "swp9", monthly: 100000, corpus: 20000000, done: false }
-        ],
-        oneYearTarget: 0,
-        fiveYearTarget: 0,
-        targetYear: futYr,
-        targetDate: `${futYr}-12-31`,
+        avatarDataUrl: "",
         manualAdjust: { income: 0, expense: 0, invest: 0, debt: 0 },
+        oneYearTarget: 2000000,
+        fiveYearTarget: 10000000,
+        targetYear: Number(TODAY_INFO.y) + 5,
         entries: [],
         compulsory: [],
         bills: [],
@@ -1767,8 +1745,158 @@
         profitHorizons: [],
         debts: [],
         holdings: [],
-        sips: []
+        sips: [],
+        swpSteps: [
+          { id: "swp1", monthly: 10, corpus: 2000, done: false },
+          { id: "swp2", monthly: 100, corpus: 20000, done: false },
+          { id: "swp3", monthly: 500, corpus: 100000, done: false },
+          { id: "swp4", monthly: 1000, corpus: 200000, done: false },
+          { id: "swp5", monthly: 5000, corpus: 1000000, done: false },
+          { id: "swp6", monthly: 10000, corpus: 2000000, done: false },
+          { id: "swp7", monthly: 25000, corpus: 5000000, done: false },
+          { id: "swp8", monthly: 50000, corpus: 10000000, done: false },
+          { id: "swp9", monthly: 100000, corpus: 20000000, done: false }
+        ]
       };
+    }
+
+    function normalizeImportedState(raw) {
+      const base = createDefaultState();
+      if (!raw || typeof raw !== "object") return base;
+      const merged = { ...base, ...raw };
+
+      // Normalize entries (supports income/credit & expense/debit/spend)
+      const rawEntries = Array.isArray(raw.entries) ? raw.entries : (Array.isArray(raw.transactions) ? raw.transactions : []);
+      merged.entries = rawEntries.map((e, idx) => {
+        const tRaw = String(e.type || e.kind || "income").toLowerCase();
+        const isInc = tRaw === "income" || tRaw === "credit" || tRaw === "received" || tRaw === "in";
+        return {
+          id: e.id || `e_${Date.now()}_${idx}`,
+          type: isInc ? "income" : "expense",
+          title: e.title || e.name || e.note || (isInc ? "Income" : "Spend"),
+          amount: Math.abs(Number(e.amount ?? e.val ?? 0)) || 0,
+          date: (e.date || TODAY_INFO.full).slice(0, 10)
+        };
+      });
+
+      // Normalize compulsory commitments
+      const rawComp = Array.isArray(raw.compulsory) ? raw.compulsory : [];
+      merged.compulsory = rawComp.map((c, idx) => ({
+        id: c.id || `c_${Date.now()}_${idx}`,
+        month: (c.month || TODAY_INFO.ym).slice(0, 7),
+        title: c.title || c.name || "Compulsory",
+        amount: Math.abs(Number(c.amount ?? 0)) || 0,
+        done: Boolean(c.done || c.paid || c.completed)
+      }));
+
+      // Normalize bills
+      const rawBills = Array.isArray(raw.bills) ? raw.bills : [];
+      merged.bills = rawBills.map((b, idx) => ({
+        id: b.id || `b_${Date.now()}_${idx}`,
+        title: b.title || b.name || "Bill",
+        amount: Math.abs(Number(b.amount ?? 0)) || 0,
+        dueDate: (b.dueDate || b.date || TODAY_INFO.full).slice(0, 10),
+        paid: Boolean(b.paid || b.done)
+      }));
+
+      // Normalize Short / Mid / Long Commitments / Goals
+      const rawGoals = Array.isArray(raw.commitments) ? raw.commitments : (Array.isArray(raw.goals) ? raw.goals : []);
+      merged.commitments = rawGoals.map((g, idx) => {
+        const hRaw = String(g.horizon || g.term || "short").toLowerCase();
+        const horizon = hRaw.includes("long") ? "long" : hRaw.includes("mid") ? "mid" : "short";
+        return {
+          id: g.id || `g_${Date.now()}_${idx}`,
+          horizon,
+          title: g.title || g.name || "Goal",
+          target: Math.abs(Number(g.target ?? g.amount ?? 0)) || 0,
+          saved: Math.abs(Number(g.saved ?? g.current ?? 0)) || 0
+        };
+      });
+
+      // Normalize Profit Horizons
+      const rawProf = Array.isArray(raw.profitHorizons) ? raw.profitHorizons : (Array.isArray(raw.profits) ? raw.profits : []);
+      merged.profitHorizons = rawProf.map((p, idx) => {
+        const hRaw = String(p.horizon || p.term || "short").toLowerCase();
+        const horizon = hRaw.includes("long") ? "long" : hRaw.includes("mid") ? "mid" : "short";
+        return {
+          id: p.id || `p_${Date.now()}_${idx}`,
+          horizon,
+          title: p.title || p.name || "Profit Goal",
+          target: Math.abs(Number(p.target ?? 0)) || 0,
+          achieved: Math.abs(Number(p.achieved ?? p.saved ?? 0)) || 0
+        };
+      });
+
+      // Normalize Debts
+      const rawDebts = Array.isArray(raw.debts) ? raw.debts : [];
+      merged.debts = rawDebts.map((d, idx) => {
+        const rem = Math.abs(Number(d.remaining ?? d.balance ?? d.amount ?? d.total ?? 0)) || 0;
+        const tot = Math.max(rem, Math.abs(Number(d.total ?? rem)) || 0);
+        return {
+          id: d.id || `d_${Date.now()}_${idx}`,
+          title: d.title || d.name || "Debt",
+          total: tot,
+          remaining: rem,
+          emi: Math.abs(Number(d.emi ?? 0)) || 0,
+          priority: d.priority || "moderate"
+        };
+      });
+
+      // Normalize Holdings
+      const rawHold = Array.isArray(raw.holdings) ? raw.holdings : [];
+      merged.holdings = rawHold.map((h, idx) => {
+        const inv = Math.abs(Number(h.invested ?? h.amount ?? 0)) || 0;
+        const cur = Math.abs(Number(h.current ?? h.value ?? inv)) || 0;
+        return {
+          id: h.id || `h_${Date.now()}_${idx}`,
+          market: String(h.market || "indian").toLowerCase().includes("for") ? "foreign" : "indian",
+          category: h.category || "stocks",
+          symbol: h.symbol || h.name || h.title || "Asset",
+          invested: inv,
+          current: cur
+        };
+      });
+
+      // Normalize SIPs
+      const rawSip = Array.isArray(raw.sips) ? raw.sips : [];
+      merged.sips = rawSip.map((s, idx) => {
+        const amt = Math.abs(Number(s.amount ?? 0)) || 0;
+        const cur = Math.abs(Number(s.current ?? s.invested ?? amt)) || 0;
+        return {
+          id: s.id || `s_${Date.now()}_${idx}`,
+          market: String(s.market || "indian").toLowerCase().includes("for") ? "foreign" : "indian",
+          category: s.category || "mf",
+          freq: s.freq || "monthly",
+          name: s.name || s.title || "SIP",
+          amount: amt,
+          invested: Math.abs(Number(s.invested ?? cur)) || 0,
+          current: cur
+        };
+      });
+
+      // Normalize Manual Adjustments & Targets
+      const adj = raw.manualAdjust || {};
+      merged.manualAdjust = {
+        income: Number(adj.income) || 0,
+        expense: Number(adj.expense) || 0,
+        invest: Number(adj.invest) || 0,
+        debt: Number(adj.debt) || 0
+      };
+      merged.oneYearTarget = Number(raw.oneYearTarget ?? raw.stage1Target ?? 0) || 0;
+      merged.fiveYearTarget = Number(raw.fiveYearTarget ?? raw.fullTarget ?? 0) || 0;
+      merged.targetYear = Number(raw.targetYear) || (Number(TODAY_INFO.y) + 5);
+      merged.swpSteps = Array.isArray(raw.swpSteps) && raw.swpSteps.length ? raw.swpSteps : base.swpSteps;
+
+      // Auto-focus selectedMonth to the latest entry month if imported entries exist and current month has 0 entries
+      if (merged.entries.length > 0) {
+        const hasCurrent = merged.entries.some((x) => (x.date || "").startsWith(merged.selectedMonth));
+        if (!hasCurrent && merged.entries[0].date) {
+          merged.selectedMonth = merged.entries[0].date.slice(0, 7);
+          merged.selectedDay = Number(merged.entries[0].date.slice(8, 10)) || 1;
+        }
+      }
+
+      return merged;
     }
 
     function loadState() {
@@ -1778,7 +1906,7 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === "object") {
-              return { ...createDefaultState(), ...parsed };
+              return normalizeImportedState(parsed);
             }
           }
         } catch (e) {}
@@ -2291,11 +2419,11 @@
 
       const allGoals = appState.commitments || [];
       const tabGoals = allGoals.filter((g) => g.horizon === cTab);
-      const ovTgt = allGoals.reduce((s, x) => s + (Number(x.target) || 0), 0);
-      const ovSvd = allGoals.reduce((s, x) => s + (Number(x.saved) || 0), 0);
-      document.getElementById("commitOverallTarget").textContent = formatINR(ovTgt);
-      document.getElementById("commitOverallSaved").textContent = formatINR(ovSvd);
-      document.getElementById("commitOverallNeeded").textContent = formatINR(Math.max(0, ovTgt - ovSvd));
+      const tabTgt = tabGoals.reduce((s, x) => s + (Number(x.target) || 0), 0);
+      const tabSvd = tabGoals.reduce((s, x) => s + (Number(x.saved) || 0), 0);
+      document.getElementById("commitOverallTarget").textContent = formatINR(tabTgt);
+      document.getElementById("commitOverallSaved").textContent = formatINR(tabSvd);
+      document.getElementById("commitOverallNeeded").textContent = formatINR(Math.max(0, tabTgt - tabSvd));
 
       document.getElementById("commitmentList").innerHTML = tabGoals.length
         ? tabGoals.map((g) => {
@@ -2431,17 +2559,19 @@
       if (tvSvg) {
         const yearsCount = Math.max(2, endYear - startYear + 1);
         const startVal = agg.netWorth;
-        const endVal = fullFi > 0 ? fullFi : (stage1 > 0 ? stage1 : Math.max(100000, startVal + 100000));
+        const annualNetFlow = agg.yNet > 0 ? agg.yNet : Math.max(0, agg.mNet * 12);
+        const naturalProj = startVal + annualNetFlow * (yearsCount - 1);
+        const endVal = fullFi > 0 ? fullFi : (stage1 > 0 ? stage1 : Math.max(100000, naturalProj, startVal + 100000));
         const rawVals = [];
         for (let i = 0; i < yearsCount; i++) {
           const t = i / (yearsCount - 1);
-          const curved = startVal + (endVal - startVal) * Math.pow(t, 1.15);
+          const curved = startVal + (endVal - startVal) * Math.pow(t, 1.12);
           rawVals.push({ yr: startYear + i, val: curved });
         }
-        const maxVal = Math.max(endVal, stage1, 100000);
-        const minVal = Math.min(0, startVal);
+        const maxVal = Math.max(endVal, stage1, startVal, 100000);
+        const minVal = Math.min(0, startVal, -Math.abs(agg.totalDebt));
         const span = Math.max(1, maxVal - minVal);
-        const padL = 14, padR = 292, padT = 18, padB = 152;
+        const padL = 14, padR = 286, padT = 18, padB = 152;
         const mapY = (v) => padB - ((v - minVal) / span) * (padB - padT);
         const zeroY = mapY(0);
         const stage1Y = mapY(stage1);
@@ -2473,16 +2603,16 @@
         // Grid & Right-Side Target Labels
         svgHtml += `
           <line x1="${padL}" y1="${fullY.toFixed(1)}" x2="${padR}" y2="${fullY.toFixed(1)}" stroke="rgba(147, 51, 234, 0.45)" stroke-dasharray="3 3" />
-          <text x="296" y="${(fullY + 3).toFixed(1)}" fill="#a855f7" font-size="8" font-weight="900">${formatShortINR(endVal)}</text>
+          <text x="290" y="${(fullY + 3).toFixed(1)}" fill="#a855f7" font-size="8" font-weight="900">${formatShortINR(endVal)}</text>
 
           ${stage1 > 0 && stage1 !== endVal ? `
             <line x1="${padL}" y1="${stage1Y.toFixed(1)}" x2="${padR}" y2="${stage1Y.toFixed(1)}" stroke="rgba(234, 179, 8, 0.4)" stroke-dasharray="3 3" />
-            <text x="296" y="${(stage1Y + 3).toFixed(1)}" fill="#eab308" font-size="8" font-weight="900">${formatShortINR(stage1)}</text>
+            <text x="290" y="${(stage1Y + 3).toFixed(1)}" fill="#eab308" font-size="8" font-weight="900">${formatShortINR(stage1)}</text>
           ` : ""}
 
           <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${padR}" y2="${zeroY.toFixed(1)}" stroke="rgba(161, 161, 170, 0.55)" stroke-width="1.2" />
-          <text x="296" y="${(zeroY + 3).toFixed(1)}" fill="${labelFill}" font-size="8" font-weight="900">₹0</text>
-          ${minVal < 0 ? `<text x="296" y="${padB}" fill="#ef4444" font-size="8" font-weight="900">${formatShortINR(minVal)}</text>` : ""}
+          <text x="290" y="${(zeroY + 3).toFixed(1)}" fill="${labelFill}" font-size="8" font-weight="900">₹0</text>
+          ${minVal < 0 ? `<text x="290" y="${padB}" fill="#ef4444" font-size="8" font-weight="900">${formatShortINR(minVal)}</text>` : ""}
 
           <path d="${areaPath}" fill="url(#fiAreaGrad)" />
           <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -3709,11 +3839,11 @@
       reader.onload = () => {
         try {
           const imported = JSON.parse(reader.result);
-          appState = { ...createDefaultState(), ...imported };
+          appState = normalizeImportedState(imported);
           saveState();
           profileModalBackdrop.classList.add("hidden");
           profileModalBackdrop.classList.remove("flex");
-          showToast("Backup தரவுகள் மீட்டமைக்கப்பட்டன!");
+          showToast(`Backup மீட்டமைக்கப்பட்டது! (${appState.entries.length} Entries, ${appState.commitments.length} Goals, ${appState.debts.length} Debts)`);
         } catch {
           showToast("தவறான JSON கோப்பு");
         }
