@@ -403,7 +403,7 @@
             <div>
               <div class="text-[11px] uppercase tracking-wider font-extrabold text-muted" data-i18n="ov_title">Portfolio Overview</div>
               <div id="netBalanceDisplay" class="text-2xl sm:text-3xl font-black tracking-tight mt-0.5 val-positive">₹0</div>
-              <div class="text-[11px] text-muted font-semibold mt-0.5" data-i18n="ov_net_sub">நிகர கையிருப்பு (Net Balance = Income − Spend)</div>
+              <div id="ovNetSubLabel" class="text-[11px] text-muted font-semibold mt-0.5" data-i18n="ov_net_sub">நிகர கையிருப்பு (Net Balance = Income − Spend)</div>
             </div>
             <div class="flex flex-col items-end gap-1.5 flex-shrink-0">
               <!-- Purple Accent Button #1: திருத்து -->
@@ -417,23 +417,36 @@
             </div>
           </div>
 
-          <!-- Portfolio Circle + Semantic Metrics (Green = Positive, Red = Negative/Debt, Yellow = Highlight) -->
+          <!-- Overall / Annual / Monthly Scope Switcher for Pie Chart & Metrics -->
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-ov-period="overall" class="ov-period-btn pill-btn py-1.5 rounded-xl bg-white text-black border border-black/15 text-[11px] font-black">
+              🌐 Overall
+            </button>
+            <button type="button" data-ov-period="yearly" class="ov-period-btn pill-btn ov-sub-box bg-black/50 border border-white/15 text-muted py-1.5 rounded-xl text-[11px] font-extrabold">
+              📆 Annual (Year)
+            </button>
+            <button type="button" data-ov-period="monthly" class="ov-period-btn pill-btn ov-sub-box bg-black/50 border border-white/15 text-muted py-1.5 rounded-xl text-[11px] font-extrabold">
+              📅 Monthly
+            </button>
+          </div>
+
+          <!-- Portfolio Pie/Donut Chart + Period-Synced Metrics -->
           <div class="ov-sub-box grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-black/50 border border-white/15 rounded-2xl p-3">
-            <div id="donutChartCard" title="Click to Maximize Portfolio Circle" class="sm:col-span-5 flex flex-col items-center justify-center cursor-pointer">
+            <div id="donutChartCard" title="Click to Maximize Portfolio Pie Chart" class="sm:col-span-5 flex flex-col items-center justify-center cursor-pointer">
               <svg id="analyticsDonutSvg" viewBox="0 0 180 180" class="w-36 h-36 sm:w-40 sm:h-40 overflow-visible"></svg>
-              <div class="text-[10px] font-extrabold text-muted mt-1" data-i18n="donut_title">Nidhi Wealth விகிதம் ⤢</div>
+              <div id="ovDonutCaption" class="text-[10px] font-extrabold text-muted mt-1 text-center">Overall Wealth Ratio ⤢</div>
             </div>
             <div class="sm:col-span-7 grid grid-cols-2 gap-2">
               <div class="ov-sub-box bg-black/60 border border-white/15 rounded-xl p-2">
-                <div class="text-[10px] text-muted font-bold" data-i18n="lbl_income">வருமானம் (Income)</div>
+                <div id="ovIncTitleLbl" class="text-[10px] text-muted font-bold" data-i18n="lbl_income">வருமானம் (Income)</div>
                 <div id="ovIncome" class="text-sm font-black val-positive mt-0.5">₹0</div>
               </div>
               <div class="ov-sub-box bg-black/60 border border-white/15 rounded-xl p-2">
-                <div class="text-[10px] text-muted font-bold" data-i18n="lbl_expense">செலவு (Spend)</div>
+                <div id="ovExpTitleLbl" class="text-[10px] text-muted font-bold" data-i18n="lbl_expense">செலவு (Spend)</div>
                 <div id="ovExpense" class="text-sm font-black val-negative mt-0.5">₹0</div>
               </div>
               <div class="ov-sub-box bg-black/60 border border-white/15 rounded-xl p-2">
-                <div class="text-[10px] text-muted font-bold" data-i18n="lbl_invest">முதலீடு (Invest)</div>
+                <div id="ovInvTitleLbl" class="text-[10px] text-muted font-bold" data-i18n="lbl_invest">முதலீடு (Invest)</div>
                 <div id="ovInvest" class="text-sm font-black ov-base-text text-white mt-0.5">₹0</div>
               </div>
               <div class="ov-sub-box bg-black/60 border border-white/15 rounded-xl p-2">
@@ -441,8 +454,51 @@
                 <div id="ovDebt" class="text-sm font-black val-negative mt-0.5">₹0</div>
               </div>
               <div class="ov-sub-box col-span-2 bg-black/60 border border-white/20 rounded-xl p-2 flex items-center justify-between">
-                <span class="text-[10px] text-muted font-bold" data-i18n="lbl_savings">மொத்த சேமிப்பு (Goals Saved + Net Surplus)</span>
+                <span class="text-[10px] text-muted font-bold" data-i18n="lbl_savings">மொத்த சேமிப்பு (Goals Saved + Surplus)</span>
                 <span id="ovSavings" class="text-sm font-black val-positive">₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Separate Monthly vs Annual Income & Expenses Breakdown Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Monthly Income & Expenses Card -->
+            <div class="ov-sub-box bg-black/55 border border-white/15 rounded-2xl p-2.5 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between border-b border-white/10 pb-1">
+                <span class="text-[10.5px] font-black uppercase tracking-wide">📅 Monthly Cashflow</span>
+                <span id="ovSepMonthTag" class="text-[10px] font-extrabold text-muted">Dec 2026</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-muted font-bold">Monthly Income</span>
+                <span id="ovSepMonthInc" class="font-black val-positive">₹0</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-muted font-bold">Monthly Expenses</span>
+                <span id="ovSepMonthExp" class="font-black val-negative">₹0</span>
+              </div>
+              <div class="flex items-center justify-between pt-1 border-t border-white/10">
+                <span class="text-[10.5px] text-muted font-extrabold">Monthly Net</span>
+                <span id="ovSepMonthNet" class="font-black val-positive">₹0</span>
+              </div>
+            </div>
+
+            <!-- Annual (Yearly) Income & Expenses Card -->
+            <div class="ov-sub-box bg-black/55 border border-white/15 rounded-2xl p-2.5 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between border-b border-white/10 pb-1">
+                <span class="text-[10.5px] font-black uppercase tracking-wide">📆 Annual Cashflow</span>
+                <span id="ovSepYearTag" class="text-[10px] font-extrabold text-muted">2026 Year</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-muted font-bold">Annual Income</span>
+                <span id="ovSepYearInc" class="font-black val-positive">₹0</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] text-muted font-bold">Annual Expenses</span>
+                <span id="ovSepYearExp" class="font-black val-negative">₹0</span>
+              </div>
+              <div class="flex items-center justify-between pt-1 border-t border-white/10">
+                <span class="text-[10.5px] text-muted font-extrabold">Annual Net</span>
+                <span id="ovSepYearNet" class="font-black val-positive">₹0</span>
               </div>
             </div>
           </div>
@@ -1362,6 +1418,7 @@
         theme: "dark",
         lang: "ta",
         avatarDataUrl: "",
+        overviewPeriod: "overall",
         selectedMonth: ym,
         selectedDay: TODAY_INFO.d,
         activeCommitTab: "short",
@@ -1501,165 +1558,56 @@
     }
 
     // =========================================================================
-    // ACCURATE AGGREGATION ENGINE (ALL SECTIONS SYNCED TO OVERVIEW & CHART)
-    // =========================================================================
-    function getAggregates() {
-      const ym = appState.selectedMonth || TODAY_INFO.ym;
-      const yearPrefix = ym.slice(0, 4);
-      const bucket = getMonthBucket(appState, ym);
-
-      const monthIncome = (bucket.income || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      const monthExpense = (bucket.expense || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      const monthInvest = Number(bucket.invest) || 0;
-      const monthHand = monthIncome - monthExpense;
-
-      let yearIncome = 0;
-      let yearExpense = 0;
-      let yearInvest = 0;
-      let allMonthsIncome = 0;
-      let allMonthsExpense = 0;
-      let allMonthsInvest = 0;
-
-      Object.keys(appState.months || {}).forEach((k) => {
-        const b = appState.months[k] || {};
-        const inc = (b.income || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
-        const exp = (b.expense || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
-        const inv = Number(b.invest) || 0;
-
-        allMonthsIncome += inc;
-        allMonthsExpense += exp;
-        allMonthsInvest += inv;
-
-        if (k.startsWith(yearPrefix)) {
-          yearIncome += inc;
-          yearExpense += exp;
-          yearInvest += inv;
-        }
-      });
-
-      const yearHand = yearIncome - yearExpense;
-      const profitAchievedSum = (appState.profitHorizons || []).reduce((s, p) => s + (Number(p.achieved) || 0), 0);
-
-      const totalDebtRem = (appState.debts || []).reduce(
-        (s, d) => s + Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0)),
-        0
-      );
-
-      const holdingsCurrentTotal = (appState.holdings || []).reduce(
-        (s, h) => s + (Number(h.currentValue) || Number(h.invested) || 0),
-        0
-      );
-      const sipItemsCurrentTotal = (appState.sipItems || []).reduce(
-        (s, item) => s + (Number(item.currentValue) || Number(item.invested) || 0),
-        0
-      );
-      const legacySip = sipItemsCurrentTotal > 0 ? 0 : (Number(appState.sip && appState.sip.saved) || 0);
-      const totalInvestAll = allMonthsInvest + legacySip + sipItemsCurrentTotal + holdingsCurrentTotal;
-
-      const allCommitments = appState.commitments || [];
-      const totalGoalSavings = allCommitments.reduce((s, c) => s + (Number(c.saved) || 0), 0);
-      const allCommitmentsNeeded = allCommitments.reduce(
-        (s, c) => s + Math.max(0, (Number(c.target) || 0) - (Number(c.saved) || 0)),
-        0
-      );
-
-      const curCompList = bucket.compulsory || [];
-      const compulsoryNeeded = curCompList.reduce(
-        (s, c) => s + Math.max(0, (Number(c.required) || 0) - (Number(c.covered) || 0)),
-        0
-      );
-
-      const ov = appState.manualOverview || {};
-      const computedIncome = allMonthsIncome + profitAchievedSum;
-      const computedExpense = allMonthsExpense;
-      const computedBalance = computedIncome - computedExpense;
-      const computedSavings = totalGoalSavings + Math.max(0, computedBalance);
-      const netWorth = computedBalance + totalInvestAll + totalGoalSavings - totalDebtRem;
-
-      const dispInc = ov.enabled ? Number(ov.income) || 0 : computedIncome;
-      const dispExp = ov.enabled ? Number(ov.expense) || 0 : computedExpense;
-      const dispInv = ov.enabled ? Number(ov.invest) || 0 : totalInvestAll;
-      const dispDebt = ov.enabled ? Number(ov.debt) || 0 : totalDebtRem;
-      const dispBal = ov.enabled ? Number(ov.balance) || 0 : computedBalance;
-      const dispSavings = computedSavings;
-
-      return {
-        monthIncome,
-        monthExpense,
-        monthInvest,
-        monthHand,
-        yearIncome,
-        yearExpense,
-        yearInvest,
-        yearHand,
-        dispInc,
-        dispExp,
-        dispInv,
-        dispDebt,
-        dispSavings,
-        dispBal,
-        netWorth,
-        totalGoalSavings,
-        shortNeeded: allCommitmentsNeeded,
-        compulsoryNeeded
-      };
-    }
-
-    // =========================================================================
-    // BILINGUAL DICTIONARY
+    // CENTRAL AGGREGATES & THEME/LANGUAGE ENGINE (RESTORED)
     // =========================================================================
     const I18N_DICT = {
       ta: {
-        ov_title: "போர்ட்ஃபோலியோ ஓவர்வியூ (Portfolio Overview)",
+        ov_title: "Portfolio Overview",
         ov_net_sub: "நிகர கையிருப்பு (Net Balance = Income − Spend)",
-        ov_short_rem: "Short / Mid / Long இலக்கு மீதம்",
-        ov_comp_rem: "கட்டாயத் தேவை மீதம்",
-        sec_quick: "விரைவு செயல்பாடுகள்",
-        instant_sync: "உடனடி ஒத்திசைவு",
-        cal_top_prog_lbl: "ஒட்டுமொத்த வளர்ச்சி (Overall Progress)",
-        sec_cal: "📅 காலண்டர் & தினசரி செயல்பாடு",
-        cal_month_perf: "மாதாந்திர ஒட்டுமொத்த செயல்பாடு",
-        sec_summary: "💰 வரவு & செலவு சுருக்கம்",
-        btn_received: "+ வரவு",
-        btn_spend: "+ செலவு",
-        monthly_perf: "மாதாந்திர செயல்பாடு",
-        yearly_perf: "📆 வருடாந்திர செயல்பாடு",
-        yearly_hist_hdr: "📊 வருடாந்திர மாத வாரியான ஹிஸ்டரி",
         lbl_income: "வருமானம் (Income)",
         lbl_expense: "செலவு (Spend)",
         lbl_invest: "முதலீடு (Invest)",
         lbl_debt: "கடன் (Debt)",
+        lbl_savings: "மொத்த சேமிப்பு (Goals Saved + Surplus)",
+        ov_short_rem: "Short / Mid / Long இலக்கு மீதம்",
+        ov_comp_rem: "கட்டாயத் தேவை மீதம்",
+        sec_quick: "விரைவு செயல்பாடுகள்",
+        instant_sync: "Instant Sync",
+        cal_top_prog_lbl: "ஒட்டுமொத்த வளர்ச்சி (Overall Progress)",
+        sec_cal: "📅 காலண்டர் & Daily Performance",
+        cal_month_perf: "Monthly Overall Performance",
         lbl_hand: "கையிருப்பு",
-        lbl_savings: "மொத்த சேமிப்பு (Goals Saved + Net Surplus)",
-        rec_hdr: "பெற்ற வரவு",
-        sp_hdr: "செய்த செலவு",
-        sec_compulsory: "🛡️ மாதாந்திர கட்டாய கமிட்மென்ட்",
+        sec_summary: "💰 Income & Spend Summary",
+        btn_received: "+ Received",
+        btn_spend: "+ Spend",
+        monthly_perf: "Monthly Performance",
+        rec_hdr: "Received / வரவு",
+        sp_hdr: "Spend / செலவு",
+        yearly_perf: "📆 Yearly Performance",
+        yearly_hist_hdr: "📊 வருடாந்திர மாத வாரியான ஹிஸ்டரி",
+        sec_compulsory: "🛡️ Monthly Compulsory Commitment",
         sub_compulsory: "Done ஆனதும் தானாக மாதச் செலவு & Overview-வில் துல்லியமாகப் பதிவாகும்",
         btn_add_comp: "+ கட்டாயத் தேவை",
         comp_req: "கட்டாயத் தேவை",
         comp_done: "முடித்தது (Done)",
         comp_pend: "Pending மீதம்",
-        sec_bills: "🧾 பில்ஸ் & டியூ பேபிள் (Airtel, EB, Phone)",
+        sec_bills: "🧾 Bills & Due Payable (Airtel, EB, Phone)",
         sub_bills: "பில் செலுத்தியதும் தானாக மாதச் செலவில் பதிவாகும்",
-        btn_add_bill: "+ பில் சேர்",
-        sec_commit: "🎯 குறுகிய • நடுத்தர • நீண்ட கால இலக்குகள்",
+        btn_add_bill: "+ Add Bill",
+        sec_commit: "🎯 Short • Mid • Long-Term Commitments",
         sub_commit: "இலக்குகள் & சேமிப்புத் தொகை (நேரடியாக Overview Savings-ல் இணையும்)",
         btn_add_goal: "+ இலக்கு",
-        lbl_overall_tgt: "மொத்த இலக்கு",
+        lbl_overall_tgt: "Overall Target",
         lbl_saved: "சேமித்தது",
         lbl_needed: "தேவைப்படுவது",
-        ai_commit_hdr: "🤖 AI இலக்கு & முன்னுரிமை ஆலோசனை",
-        ai_commit_body: "Short-Term, Mid-Term மற்றும் Long-Term இலக்குகளில் நீங்கள் சேமிக்கும் ஒவ்வொரு ரூபாயும் Overview Savings-ல் உடனுக்குடன் துல்லியமாகக் கணக்கிடப்படும்.",
-        sec_profit: "🚀 வருமானம் / லாப இலக்குகள் (Short • Mid • Long)",
-        sub_profit: "Achieved தொகை Overview Income-ல் துல்லியமாக இணையும்",
+        ai_commit_hdr: "AI Commitment & Priority Suggestion",
+        ai_commit_body: "உங்கள் Short-Term இலக்குகளை முதலில் நிறைவு செய்துவிட்டு அடுத்த கட்டமாக Mid-Term மற்றும் Long-Term இலக்குகளுக்கு மாறுங்கள்.",
+        sec_profit: "🚀 Income / Profit (Short • Mid • Long-Term)",
+        sub_profit: "வருமான & லாப வளர்ச்சி இலக்குகள் (Achieved தொகை Overview Income-ல் துல்லியமாக இணையும்)",
         btn_add_profit: "+ Profit இலக்கு",
-        lbl_tgt_profit: "இலக்கு லாபம்",
+        lbl_tgt_profit: "Target Profit",
         lbl_achieved: "அடைந்தது",
         lbl_gap: "இடைவெளி",
-        sec_ai_prog: "ஒட்டுமொத்த வளர்ச்சி & இலக்கு முன்னேற்றம்",
-        ai_guidance_body: "உங்கள் வரவு, செலவு, சேமிப்பு மற்றும் முதலீடுகளைப் பதிவு செய்யுங்கள் — Nidhi AI துல்லியமாகப் பகுப்பாய்வு செய்யும்.",
-        sec_calc: "🧮 விரைவு கால்குலேட்டர்",
-        calc_tag: "விரைவு கணக்கு",
         sec_analytics: "🎯 Financial Independence & Wealth Target",
         btn_set_1yr: "📅 Edit Target & Date",
         tv_net_worth: "Net Worth (After Debt)",
@@ -1669,6 +1617,10 @@
         calc_1yr_days: "தேவை மாதாந்திர சேமிப்பு",
         calc_1yr_daily: "தேவை தினசரி சேமிப்பு",
         ai_1yr_hdr: "🤖 AI Portfolio & Target Allocation Insight",
+        sec_ai_prog: "ஒட்டுமொத்த வளர்ச்சி & இலக்கு முன்னேற்றம்",
+        ai_guidance_body: "உங்கள் அன்றாட வரவு, செலவு மற்றும் இலக்குகளைப் பதிவு செய்யுங்கள் — AI உங்கள் நிதி வளர்ச்சியை உடனுக்குடன் பகுப்பாய்வு செய்யும்.",
+        sec_calc: "🧮 விரைவு கால்குலேட்டர்",
+        calc_tag: "Quick Math",
         sec_debt: "💳 கடன் & EMI கண்காணிப்பு",
         debt_tot_lbl: "மொத்த கடன்",
         debt_emi_lbl: "மாதாந்திர EMI",
@@ -1677,9 +1629,9 @@
         ai_debt_hdr: "🤖 AI கடன் & EMI அடைப்பு ஆலோசனை",
         sec_holdings: "🌐 My Holdings (Indian & Foreign Market)",
         sub_holdings: "Stocks • ETFs • Mutual Funds (Overview Invest-ல் இணையும்)",
-        hold_inv_lbl: "முதலீடு",
-        hold_cur_lbl: "தற்போதைய மதிப்பு",
-        hold_pnl_lbl: "லாபம் / வளர்ச்சி",
+        hold_inv_lbl: "Invested",
+        hold_cur_lbl: "Current Value",
+        hold_pnl_lbl: "P&L / Return",
         sec_sip: "📈 My SIP (Daily • Weekly • Monthly)",
         sub_sip: "Indian & Foreign • Stocks • ETFs • Mutual Funds",
         sip_ov_inv: "ஓவர் ஆல் முதலீடு",
@@ -1688,72 +1640,72 @@
       },
       en: {
         ov_title: "Portfolio Overview",
-        ov_net_sub: "Net Available Balance (Income − Spend)",
-        ov_short_rem: "Short / Mid / Long Goal Left",
-        ov_comp_rem: "Compulsory Need Left",
-        sec_quick: "Quick Actions",
-        instant_sync: "Instant Sync",
-        cal_top_prog_lbl: "Overall Growth & Target Progress",
-        sec_cal: "📅 Calendar & Daily Performance",
-        cal_month_perf: "Monthly Overall Performance",
-        sec_summary: "💰 Income & Spend Summary",
-        btn_received: "+ Received",
-        btn_spend: "+ Spend",
-        monthly_perf: "Monthly Performance",
-        yearly_perf: "📆 Yearly Performance",
-        yearly_hist_hdr: "📊 Yearly Month-by-Month History",
+        ov_net_sub: "Net Balance (Income − Spend)",
         lbl_income: "Income",
         lbl_expense: "Spend",
         lbl_invest: "Invest",
         lbl_debt: "Debt",
-        lbl_hand: "In-Hand",
-        lbl_savings: "Total Savings (Goals Saved + Net Surplus)",
+        lbl_savings: "Total Savings (Goals + Surplus)",
+        ov_short_rem: "Short / Mid / Long Goal Gap",
+        ov_comp_rem: "Compulsory Need Gap",
+        sec_quick: "Quick Actions",
+        instant_sync: "Instant Sync",
+        cal_top_prog_lbl: "Overall Growth & Goal Progress",
+        sec_cal: "📅 Calendar & Daily Performance",
+        cal_month_perf: "Monthly Overall Performance",
+        lbl_hand: "In Hand",
+        sec_summary: "💰 Income & Spend Summary",
+        btn_received: "+ Received",
+        btn_spend: "+ Spend",
+        monthly_perf: "Monthly Performance",
         rec_hdr: "Received / Income",
         sp_hdr: "Spend / Expense",
+        yearly_perf: "📆 Yearly Performance",
+        yearly_hist_hdr: "📊 Annual Month-by-Month History",
         sec_compulsory: "🛡️ Monthly Compulsory Commitment",
-        sub_compulsory: "Marking Done auto-logs into Monthly Spend & Overview accurately",
+        sub_compulsory: "Marking Done auto-logs into Monthly Spend & Overview",
         btn_add_comp: "+ Compulsory",
         comp_req: "Required",
-        comp_done: "Finished (Done)",
-        comp_pend: "Pending Left",
+        comp_done: "Completed",
+        comp_pend: "Pending",
         sec_bills: "🧾 Bills & Due Payable (Airtel, EB, Phone)",
-        sub_bills: "Paying a bill automatically records it into monthly spend",
+        sub_bills: "Paying a bill auto-logs into Monthly Spend",
         btn_add_bill: "+ Add Bill",
         sec_commit: "🎯 Short • Mid • Long-Term Commitments",
-        sub_commit: "Goals & Saved Amount (Auto-synced into Overview Savings)",
+        sub_commit: "Goals & Saved Capital (Syncs directly to Overview Savings)",
         btn_add_goal: "+ Add Goal",
         lbl_overall_tgt: "Overall Target",
         lbl_saved: "Saved",
-        lbl_needed: "Needed",
-        ai_commit_hdr: "🤖 AI Commitment & Priority Suggestion",
-        ai_commit_body: "Every rupee saved across Short, Mid, and Long-Term goals updates Overview Savings and Net Worth immediately.",
+        lbl_needed: "Remaining",
+        ai_commit_hdr: "AI Commitment & Priority Suggestion",
+        ai_commit_body: "Complete your Short-Term commitments first before scaling into Mid-Term and Long-Term goals.",
         sec_profit: "🚀 Income / Profit (Short • Mid • Long-Term)",
-        sub_profit: "Achieved profit auto-syncs into Overview Income",
+        sub_profit: "Income & Profit Growth Targets (Achieved syncs into Overview Income)",
         btn_add_profit: "+ Profit Goal",
         lbl_tgt_profit: "Target Profit",
         lbl_achieved: "Achieved",
         lbl_gap: "Gap",
-        sec_ai_prog: "Overall Growth & Goal Progress",
-        ai_guidance_body: "Log your income, spend, savings, and investments — Nidhi AI calculates your exact trajectory in real time.",
-        sec_calc: "🧮 Quick Calculator",
-        calc_tag: "Quick Math",
         sec_analytics: "🎯 Financial Independence & Wealth Target",
         btn_set_1yr: "📅 Edit Target & Date",
         tv_net_worth: "Net Worth (After Debt)",
         tv_debt_drag: "Debt Impact",
         tv_pace_score: "FI Progress Index",
         btn_edit_1yr: "📅 Edit Target",
-        calc_1yr_days: "Required Monthly Savings",
-        calc_1yr_daily: "Required Daily Savings",
+        calc_1yr_days: "Req. Monthly Save",
+        calc_1yr_daily: "Req. Daily Save",
         ai_1yr_hdr: "🤖 AI Portfolio & Target Allocation Insight",
+        sec_ai_prog: "Overall Growth & Goal Progress",
+        ai_guidance_body: "Log your daily income, expenses, and goals — AI analyzes your wealth momentum in real time.",
+        sec_calc: "🧮 Quick Calculator",
+        calc_tag: "Quick Math",
         sec_debt: "💳 Debt & EMI Monitor",
         debt_tot_lbl: "Total Debt",
         debt_emi_lbl: "Monthly EMI",
-        debt_pend_lbl: "Pending Left",
-        debt_prio_hdr: "Priority Level:",
+        debt_pend_lbl: "Pending Debt",
+        debt_prio_hdr: "Priority Status:",
         ai_debt_hdr: "🤖 AI Debt & EMI Payoff Strategy",
         sec_holdings: "🌐 My Holdings (Indian & Foreign Market)",
-        sub_holdings: "Stocks • ETFs • Mutual Funds (Synced with Overview Invest)",
+        sub_holdings: "Stocks • ETFs • Mutual Funds (Syncs with Overview Invest)",
         hold_inv_lbl: "Invested",
         hold_cur_lbl: "Current Value",
         hold_pnl_lbl: "P&L / Return",
@@ -1765,43 +1717,204 @@
       }
     };
 
-    function applyStaticTranslations() {
+    function applyThemeAndLang() {
+      const theme = appState.theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+
+      const avatarWrap = document.getElementById("profileAvatarWrap");
+      if (avatarWrap && appState.avatarDataUrl) {
+        avatarWrap.innerHTML = `<img src="${appState.avatarDataUrl}" alt="Profile" class="w-full h-full object-cover" />`;
+      }
+
       const lang = appState.lang === "en" ? "en" : "ta";
-      const dict = I18N_DICT[lang];
+      const dict = I18N_DICT[lang] || I18N_DICT.ta;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
       });
-      const editOvBtn = document.getElementById("editOverviewBtn");
-      if (editOvBtn) editOvBtn.textContent = lang === "en" ? "✏️ Edit" : "✏️ திருத்து";
     }
 
-    function applyThemeAndLang() {
-      document.documentElement.setAttribute("data-theme", appState.theme || "dark");
-      document.documentElement.setAttribute("lang", appState.lang || "ta");
-      const langBtn = document.getElementById("langToggleBtn");
-      if (langBtn) langBtn.innerHTML = `<span>🌐</span><span>${appState.lang === "ta" ? "தமிழ் / EN" : "EN / தமிழ்"}</span>`;
-      applyStaticTranslations();
-      if (appState.avatarDataUrl) {
-        const wrap = document.getElementById("profileAvatarWrap");
-        if (wrap) wrap.innerHTML = `<img src="${appState.avatarDataUrl}" alt="Nidhi AI" class="w-full h-full object-cover" />`;
+    function getAggregates() {
+      const selYm = appState.selectedMonth || TODAY_INFO.ym;
+      const selYear = selYm.slice(0, 4);
+
+      let allInc = 0;
+      let allExp = 0;
+      let allBucketInv = 0;
+      let monthIncome = 0;
+      let monthExpense = 0;
+      let monthBucketInv = 0;
+      let yearIncome = 0;
+      let yearExpense = 0;
+      let yearBucketInv = 0;
+
+      Object.entries(appState.months || {}).forEach(([ym, b]) => {
+        if (!b || typeof b !== "object") return;
+        const mInc = (b.income || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const mExp = (b.expense || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const mInv = Number(b.invest) || 0;
+
+        allInc += mInc;
+        allExp += mExp;
+        allBucketInv += mInv;
+
+        if (ym === selYm) {
+          monthIncome += mInc;
+          monthExpense += mExp;
+          monthBucketInv += mInv;
+        }
+        if (ym.startsWith(selYear + "-")) {
+          yearIncome += mInc;
+          yearExpense += mExp;
+          yearBucketInv += mInv;
+        }
+      });
+
+      const profitAchieved = (appState.profitHorizons || []).reduce((s, p) => s + (Number(p.achieved) || 0), 0);
+      allInc += profitAchieved;
+      yearIncome += profitAchieved;
+
+      const holdVal = (appState.holdings || []).reduce((s, h) => s + (Number(h.currentValue) || Number(h.invested) || 0), 0);
+      const sipVal = (appState.sipItems || []).reduce((s, x) => s + (Number(x.currentValue) || Number(x.invested) || 0), 0);
+      const legacySip = Number(appState.sip && appState.sip.saved) || 0;
+      const totalPortfolioInv = allBucketInv + holdVal + sipVal + legacySip;
+
+      const totalDebtRem = (appState.debts || []).reduce((s, d) => s + Math.max(0, (Number(d.total) || 0) - (Number(d.paid) || 0)), 0);
+      const totalGoalSavings = (appState.commitments || []).reduce((s, c) => s + (Number(c.saved) || 0), 0);
+      const shortNeeded = (appState.commitments || []).reduce((s, c) => s + Math.max(0, (Number(c.target) || 0) - (Number(c.saved) || 0)), 0);
+
+      const curBucket = getMonthBucket(appState, selYm);
+      const compulsoryNeeded = (curBucket.compulsory || []).reduce((s, c) => s + Math.max(0, (Number(c.required) || 0) - (Number(c.covered) || 0)), 0);
+
+      const mo = appState.manualOverview || {};
+      const useManual = Boolean(mo.enabled);
+
+      const dispInc = useManual ? Number(mo.income) || 0 : allInc;
+      const dispExp = useManual ? Number(mo.expense) || 0 : allExp;
+      const dispInv = useManual ? Number(mo.invest) || 0 : totalPortfolioInv;
+      const dispDebt = useManual ? Number(mo.debt) || 0 : totalDebtRem;
+      const dispBal = useManual ? Number(mo.balance) || 0 : (dispInc - dispExp);
+      const dispSavings = totalGoalSavings + Math.max(0, dispBal);
+      const netWorth = dispBal + dispInv + totalGoalSavings - dispDebt;
+
+      const monthInvest = monthBucketInv + holdVal + sipVal;
+      const yearInvest = yearBucketInv + holdVal + sipVal;
+      const monthHand = monthIncome - monthExpense;
+      const yearHand = yearIncome - yearExpense;
+
+      return {
+        dispInc,
+        dispExp,
+        dispInv,
+        dispDebt,
+        dispBal,
+        dispSavings,
+        netWorth,
+        totalGoalSavings,
+        shortNeeded,
+        compulsoryNeeded,
+        monthIncome,
+        monthExpense,
+        monthInvest,
+        monthHand,
+        yearIncome,
+        yearExpense,
+        yearInvest,
+        yearHand
+      };
+    }
+
+    // =========================================================================
+    // RENDER OVERVIEW (OVERALL / ANNUAL / MONTHLY PIE CHART & SEPARATE BREAKDOWN)
+    // =========================================================================
+    function getOverviewPeriodMetrics(agg) {
+      const period = appState.overviewPeriod || "overall";
+      const [yStr, mStr] = (appState.selectedMonth || TODAY_INFO.ym).split("-");
+      const shortMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const mLabel = `${shortMonths[(Number(mStr) || 1) - 1]} ${yStr}`;
+
+      if (period === "monthly") {
+        const mSav = Math.max(0, agg.monthHand);
+        return {
+          period,
+          label: `${mLabel} (Monthly)`,
+          centerTitle: "MONTHLY NET",
+          inc: agg.monthIncome,
+          exp: agg.monthExpense,
+          inv: agg.monthInvest,
+          debt: agg.dispDebt,
+          bal: agg.monthHand,
+          savings: mSav
+        };
       }
+      if (period === "yearly") {
+        const ySav = agg.totalGoalSavings + Math.max(0, agg.yearHand);
+        return {
+          period,
+          label: `${yStr} Annual`,
+          centerTitle: `${yStr} NET`,
+          inc: agg.yearIncome,
+          exp: agg.yearExpense,
+          inv: agg.yearInvest,
+          debt: agg.dispDebt,
+          bal: agg.yearHand,
+          savings: ySav
+        };
+      }
+      return {
+        period: "overall",
+        label: "Overall Portfolio",
+        centerTitle: "NET WORTH",
+        inc: agg.dispInc,
+        exp: agg.dispExp,
+        inv: agg.dispInv,
+        debt: agg.dispDebt,
+        bal: agg.dispBal,
+        savings: agg.dispSavings
+      };
     }
 
-    // =========================================================================
-    // RENDER OVERVIEW
-    // =========================================================================
     function renderOverview() {
       const agg = getAggregates();
-      const balEl = document.getElementById("netBalanceDisplay");
-      balEl.textContent = formatINR(agg.dispBal);
-      balEl.className = `text-2xl sm:text-3xl font-black tracking-tight mt-0.5 ${agg.dispBal < 0 ? "val-negative" : "val-positive"}`;
+      const pm = getOverviewPeriodMetrics(agg);
+      const [yStr, mStr] = (appState.selectedMonth || TODAY_INFO.ym).split("-");
+      const shortMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-      document.getElementById("ovIncome").textContent = formatINR(agg.dispInc);
-      document.getElementById("ovExpense").textContent = formatINR(agg.dispExp);
-      document.getElementById("ovInvest").textContent = formatINR(agg.dispInv);
-      document.getElementById("ovDebt").textContent = agg.dispDebt > 0 ? `-${formatINR(agg.dispDebt)}` : "₹0";
-      document.getElementById("ovSavings").textContent = formatINR(agg.dispSavings);
+      document.querySelectorAll(".ov-period-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-ov-period") === pm.period;
+        btn.className = active
+          ? "ov-period-btn pill-btn py-1.5 rounded-xl bg-white text-black border border-black/15 text-[11px] font-black shadow"
+          : "ov-period-btn pill-btn ov-sub-box bg-black/50 border border-white/15 text-muted py-1.5 rounded-xl text-[11px] font-extrabold";
+      });
+
+      const balEl = document.getElementById("netBalanceDisplay");
+      balEl.textContent = formatINR(pm.bal);
+      balEl.className = `text-2xl sm:text-3xl font-black tracking-tight mt-0.5 ${pm.bal < 0 ? "val-negative" : "val-positive"}`;
+
+      document.getElementById("ovNetSubLabel").textContent = `${pm.label} • Net Balance (Income − Spend)`;
+      document.getElementById("ovDonutCaption").textContent = `${pm.label} Pie Chart ⤢`;
+
+      document.getElementById("ovIncome").textContent = formatINR(pm.inc);
+      document.getElementById("ovExpense").textContent = formatINR(pm.exp);
+      document.getElementById("ovInvest").textContent = formatINR(pm.inv);
+      document.getElementById("ovDebt").textContent = pm.debt > 0 ? `-${formatINR(pm.debt)}` : "₹0";
+      document.getElementById("ovSavings").textContent = formatINR(pm.savings);
+
+      // Populate Separate Monthly & Annual Income/Expenses Cards
+      document.getElementById("ovSepMonthTag").textContent = `${shortMonths[(Number(mStr) || 1) - 1]} ${yStr}`;
+      document.getElementById("ovSepMonthInc").textContent = `+${formatINR(agg.monthIncome)}`;
+      document.getElementById("ovSepMonthExp").textContent = `-${formatINR(agg.monthExpense)}`;
+      const sepMNet = document.getElementById("ovSepMonthNet");
+      sepMNet.textContent = `${agg.monthHand >= 0 ? "+" : ""}${formatINR(agg.monthHand)}`;
+      sepMNet.className = `font-black ${agg.monthHand < 0 ? "val-negative" : "val-positive"}`;
+
+      document.getElementById("ovSepYearTag").textContent = `${yStr} Annual`;
+      document.getElementById("ovSepYearInc").textContent = `+${formatINR(agg.yearIncome)}`;
+      document.getElementById("ovSepYearExp").textContent = `-${formatINR(agg.yearExpense)}`;
+      const sepYNet = document.getElementById("ovSepYearNet");
+      sepYNet.textContent = `${agg.yearHand >= 0 ? "+" : ""}${formatINR(agg.yearHand)}`;
+      sepYNet.className = `font-black ${agg.yearHand < 0 ? "val-negative" : "val-positive"}`;
+
       document.getElementById("ovShortNeed").textContent = formatINR(agg.shortNeeded);
       document.getElementById("ovCompulsoryNeed").textContent = formatINR(agg.compulsoryNeeded);
     }
@@ -2163,27 +2276,28 @@
 
     function renderAnalyticsAndDebt() {
       const agg = getAggregates();
-
-      // 1. Donut Chart (Green = Income, Red = Expense/Debt, White/Gray = Invest)
+      // 1. Portfolio Pie/Donut Chart (Synced to Overall / Annual / Monthly Toggle)
       const donutSvg = document.getElementById("analyticsDonutSvg");
       if (donutSvg) {
+        const pm = getOverviewPeriodMetrics(agg);
         const isLight = (appState.theme || "dark") === "light";
         const mainText = isLight ? "#09090b" : "#ffffff";
         const subText = isLight ? "#52525b" : "#a1a1aa";
         const ringColor = isLight ? "rgba(0,0,0,0.16)" : "rgba(255,255,255,0.2)";
 
         const segments = [
-          { val: Math.max(0, agg.dispInc), color: "#10b981" },
-          { val: Math.max(0, agg.dispExp), color: "#ef4444" },
-          { val: Math.max(0, agg.dispInv), color: isLight ? "#18181b" : "#e4e4e7" },
-          { val: Math.max(0, agg.dispDebt), color: "#eab308" }
+          { val: Math.max(0, pm.inc), color: "#10b981" },
+          { val: Math.max(0, pm.exp), color: "#ef4444" },
+          { val: Math.max(0, pm.inv), color: isLight ? "#18181b" : "#e4e4e7" },
+          { val: Math.max(0, pm.debt), color: "#eab308" }
         ];
         const totalSeg = segments.reduce((s, x) => s + x.val, 0);
+        const centerVal = pm.period === "overall" ? agg.netWorth : pm.bal;
         const cx = 90, cy = 90, r = 62, circ = 2 * Math.PI * r;
-        const orbitRing = `<circle cx="${cx}" cy="${cy}" r="76" fill="none" stroke="${ringColor}" stroke-width="1.2" stroke-dasharray="3 3" /><circle cx="${cx}" cy="14" r="3" fill="${agg.netWorth < 0 ? "#ef4444" : "#10b981"}" />`;
+        const orbitRing = `<circle cx="${cx}" cy="${cy}" r="76" fill="none" stroke="${ringColor}" stroke-width="1.2" stroke-dasharray="3 3" /><circle cx="${cx}" cy="14" r="3" fill="${centerVal < 0 ? "#ef4444" : "#10b981"}" />`;
 
         if (totalSeg <= 0) {
-          donutSvg.innerHTML = `${orbitRing}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringColor}" stroke-width="16" /><text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="${mainText}" font-size="11" font-weight="900">₹0</text><text x="${cx}" y="${cy + 11}" text-anchor="middle" fill="${subText}" font-size="7.5" font-weight="800">NIDHI OS</text>`;
+          donutSvg.innerHTML = `${orbitRing}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringColor}" stroke-width="16" /><text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="${mainText}" font-size="11" font-weight="900">₹0</text><text x="${cx}" y="${cy + 11}" text-anchor="middle" fill="${subText}" font-size="7.5" font-weight="800">${pm.centerTitle}</text>`;
         } else {
           let offset = 0;
           const arcsHtml = segments.filter((seg) => seg.val > 0).map((seg) => {
@@ -2192,7 +2306,7 @@
             offset += dash;
             return arc;
           }).join("");
-          donutSvg.innerHTML = `${orbitRing}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringColor}" stroke-width="16" />${arcsHtml}<text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="${agg.netWorth < 0 ? "#ef4444" : "#10b981"}" font-size="11.5" font-weight="900">${formatINR(agg.netWorth)}</text><text x="${cx}" y="${cy + 10}" text-anchor="middle" fill="${subText}" font-size="7" font-weight="800">NET WORTH</text>`;
+          donutSvg.innerHTML = `${orbitRing}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ringColor}" stroke-width="16" />${arcsHtml}<text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="${centerVal < 0 ? "#ef4444" : "#10b981"}" font-size="11.5" font-weight="900">${formatINR(centerVal)}</text><text x="${cx}" y="${cy + 10}" text-anchor="middle" fill="${subText}" font-size="7" font-weight="800">${pm.centerTitle}</text>`;
         }
       }
 
@@ -2408,16 +2522,17 @@
 
     document.getElementById("donutChartCard").onclick = () => {
       const agg = getAggregates();
-      document.getElementById("chartZoomTitle").textContent = "Nidhi AI Portfolio Circle — Full View";
+      const pm = getOverviewPeriodMetrics(agg);
+      document.getElementById("chartZoomTitle").textContent = `${pm.label} Pie Chart — Full View`;
       document.getElementById("chartZoomSubtitle").textContent = "Income, Spend, Investment & Debt Ratio";
       document.getElementById("chartZoomStage").innerHTML = document.getElementById("analyticsDonutSvg").outerHTML;
       const zoomedSvg = document.querySelector("#chartZoomStage svg");
       if (zoomedSvg) zoomedSvg.setAttribute("class", "w-64 h-64 sm:w-72 sm:h-72 overflow-visible");
       document.getElementById("chartZoomFooter").innerHTML = `
-        <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Income</div><div class="text-xs font-black val-positive">${formatINR(agg.dispInc)}</div></div>
-        <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Spend</div><div class="text-xs font-black val-negative">${formatINR(agg.dispExp)}</div></div>
-        <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Invest</div><div class="text-xs font-black">${formatINR(agg.dispInv)}</div></div>
-        <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Debt</div><div class="text-xs font-black val-negative">-${formatINR(agg.dispDebt)}</div></div>
+        <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Income</div><div class="text-xs font-black val-positive">${formatINR(pm.inc)}</div></div>
+        <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Spend</div><div class="text-xs font-black val-negative">${formatINR(pm.exp)}</div></div>
+        <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Invest</div><div class="text-xs font-black">${formatINR(pm.inv)}</div></div>
+        <div class="sub-surface p-2"><div class="text-[10px] text-muted font-bold">Debt</div><div class="text-xs font-black val-negative">-${formatINR(pm.debt)}</div></div>
       `;
       chartZoomBackdrop.classList.remove("hidden");
       chartZoomBackdrop.classList.add("flex");
@@ -2907,8 +3022,8 @@
       const holdMktBtn = e.target.closest("[data-hold-mkt]");
       if (holdMktBtn) { appState.activeHoldMarket = holdMktBtn.getAttribute("data-hold-mkt"); saveState(); return; }
 
-      const holdCatBtn = e.target.closest("[data-hold-cat]");
-      if (holdCatBtn) { appState.activeHoldCat = holdCatBtn.getAttribute("data-hold-cat"); saveState(); return; }
+      const ovPeriodBtn = e.target.closest("[data-ov-period]");
+      if (ovPeriodBtn) { appState.overviewPeriod = ovPeriodBtn.getAttribute("data-ov-period"); saveState(); return; }
 
       const sipMktBtn = e.target.closest("[data-sip-mkt]");
       if (sipMktBtn) { appState.activeSipMarket = sipMktBtn.getAttribute("data-sip-mkt"); saveState(); return; }
