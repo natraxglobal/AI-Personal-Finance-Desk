@@ -10,6 +10,129 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const userFirebaseConfig = {
+      apiKey: "AIzaSyC54fexgOn73mgkzmYkw4tf3wD9MN13bYg",
+      authDomain: "nidhi-ai-wealth.firebaseapp.com",
+      projectId: "nidhi-ai-wealth",
+      storageBucket: "nidhi-ai-wealth.firebasestorage.app",
+      messagingSenderId: "382839554923",
+      appId: "1:382839554923:web:3c2397d6ed95c52ebe822e",
+      measurementId: "G-3D4TQCX2TB"
+    };
+
+    const firebaseConfig = typeof __firebase_config !== "undefined"
+      ? JSON.parse(__firebase_config)
+      : userFirebaseConfig;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "nidhi-ai-wealth";
+
+    const fbApp = initializeApp(firebaseConfig);
+    const fbAuth = getAuth(fbApp);
+    const fbDb = getFirestore(fbApp);
+
+    let currentFbUser = null;
+    let unsubCloudDoc = null;
+    let isApplyingCloudSnapshot = false;
+    let syncDebounceTimer = null;
+
+    function updateCloudSyncBadge(label, isSynced) {
+      const badge = document.getElementById("cloudSyncHeaderBadge");
+      if (badge) {
+        badge.textContent = label;
+        badge.className = isSynced
+          ? "font-extrabold tracking-wider uppercase val-positive"
+          : "font-extrabold tracking-wider uppercase text-muted";
+      }
+      const hubStatus = document.getElementById("apiSyncStatusBadge");
+      if (hubStatus && isSynced) {
+        hubStatus.textContent = "CLOUD SYNCED";
+        hubStatus.className = "px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[9.5px] font-black";
+      }
+    }
+
+    async function pushStateToCloud(stateObj) {
+      if (!currentFbUser || isApplyingCloudSnapshot) return;
+      try {
+        const userDocRef = doc(fbDb, "artifacts", appId, "users", currentFbUser.uid, "wealth_os", "main_state");
+        const cleanPayload = JSON.parse(JSON.stringify(stateObj));
+        await setDoc(userDocRef, {
+          stateJson: JSON.stringify(cleanPayload),
+          updatedAt: Date.now(),
+          uid: currentFbUser.uid
+        }, { merge: true });
+        updateCloudSyncBadge("NIDHI AI • CLOUD SYNCED", true);
+      } catch (err) {
+        updateCloudSyncBadge("NIDHI AI • LOCAL + RETRY", false);
+      }
+    }
+
+    window.__nidhiScheduleCloudSync = function (stateObj) {
+      if (!currentFbUser || isApplyingCloudSnapshot) return;
+      clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = setTimeout(() => {
+        pushStateToCloud(stateObj);
+      }, 650);
+    };
+
+    window.__nidhiForceCloudSync = function () {
+      if (window.__getNidhiState) {
+        pushStateToCloud(window.__getNidhiState());
+      }
+    };
+
+    async function initNidhiFirebaseSync() {
+      try {
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(fbAuth, __initial_auth_token);
+        } else {
+          await signInAnonymously(fbAuth);
+        }
+      } catch (authErr) {
+        updateCloudSyncBadge("NIDHI AI • OFFLINE VAULT", false);
+        return;
+      }
+
+      onAuthStateChanged(fbAuth, (user) => {
+        currentFbUser = user;
+        if (!user) return;
+
+        const uidBox = document.getElementById("hubFirebaseUidText");
+        if (uidBox) uidBox.textContent = user.uid;
+
+        if (unsubCloudDoc) unsubCloudDoc();
+        const userDocRef = doc(fbDb, "artifacts", appId, "users", user.uid, "wealth_os", "main_state");
+
+        unsubCloudDoc = onSnapshot(
+          userDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              if (data && data.stateJson && typeof window.__applyRemoteNidhiState === "function") {
+                try {
+                  isApplyingCloudSnapshot = true;
+                  window.__applyRemoteNidhiState(JSON.parse(data.stateJson));
+                } finally {
+                  isApplyingCloudSnapshot = false;
+                }
+              }
+              updateCloudSyncBadge("NIDHI AI • CLOUD SYNCED", true);
+            } else if (typeof window.__getNidhiState === "function") {
+              pushStateToCloud(window.__getNidhiState());
+            }
+          },
+          () => {
+            updateCloudSyncBadge("NIDHI AI • SYNC PAUSED", false);
+          }
+        );
+      });
+    }
+
+    initNidhiFirebaseSync();
+  </script>
   <style>
     /* ========================================================================= */
     /* NIDHI AI — MONOCHROME BLACK & WHITE + SEMANTIC GREEN / RED / PURPLE       */
@@ -36,29 +159,6 @@
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
-    <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyC54fexgOn73mgkzmYkw4tf3wD9MN13bYg",
-    authDomain: "nidhi-ai-wealth.firebaseapp.com",
-    projectId: "nidhi-ai-wealth",
-    storageBucket: "nidhi-ai-wealth.firebasestorage.app",
-    messagingSenderId: "382839554923",
-    appId: "1:382839554923:web:3c2397d6ed95c52ebe822e",
-    measurementId: "G-3D4TQCX2TB"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>
 
     body {
       margin: 0;
@@ -673,7 +773,7 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
           <span id="liveClockText">Loading live time...</span>
         </div>
-        <span class="font-extrabold tracking-wider uppercase text-muted">NIDHI AI • LIVE SYNC</span>
+        <span id="cloudSyncHeaderBadge" class="font-extrabold tracking-wider uppercase text-muted">NIDHI AI • CONNECTING SYNC</span>
       </div>
     </header>
 
@@ -1551,6 +1651,7 @@
             <div>
               <div class="text-[9.5px] text-muted font-bold uppercase">Nidhi Unique Account ID</div>
               <div id="hubAccountIdText" class="text-xs font-black tracking-wider">NIDHI-IND-849201</div>
+              <div class="text-[9px] text-muted mt-0.5">Cloud Sync UID: <span id="hubFirebaseUidText" class="font-mono val-positive">Connecting...</span></div>
             </div>
             <button id="copyNidhiIdBtn" type="button" class="pill-btn sub-surface px-2.5 py-1 text-[10px] font-black">Copy ID</button>
           </div>
@@ -2442,7 +2543,29 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
+      if (typeof window.__nidhiScheduleCloudSync === "function") {
+        window.__nidhiScheduleCloudSync(appState);
+      }
     }
+
+    window.__getNidhiState = function () {
+      return appState;
+    };
+
+    window.__applyRemoteNidhiState = function (remoteObj) {
+      if (!remoteObj || typeof remoteObj !== "object") return;
+      appState = normalizeImportedState(remoteObj);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      applyThemeAndLang();
+      renderOverview();
+      renderWealthStages();
+      renderCalendarAndSummary();
+      renderListsAndGoals();
+      renderAnalyticsAndDebt();
+      renderHoldingsSipAndSwp();
+    };
 
     // =========================================================================
     // MASTER RENDER & ACTION MODAL CONTROLLERS
@@ -4864,7 +4987,10 @@
         };
         document.getElementById("apiSyncStatusBadge").textContent = "CONNECTED";
         saveState();
-        showToast(t("⚡ API அமைப்புகள் இணைக்கப்பட்டன!", "⚡ API Settings Connected!"));
+        if (typeof window.__nidhiForceCloudSync === "function") {
+          window.__nidhiForceCloudSync();
+        }
+        showToast(t("⚡ API & Cloud Sync இணைக்கப்பட்டன!", "⚡ API & Cloud Sync Connected!"));
       });
 
       document.getElementById("downloadPdfBtn")?.addEventListener("click", () => exportSectionPdf("overall"));
