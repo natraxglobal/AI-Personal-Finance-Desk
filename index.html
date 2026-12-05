@@ -546,9 +546,17 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Calendar Hover/Tap Preview Tooltip */
+    #calHoverTooltip {
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
   </style>
 </head>
 <body class="min-h-screen pb-24 antialiased">
+  <!-- Calendar Day Hover / Focus Floating Preview Tooltip -->
+  <div id="calHoverTooltip" class="fixed z-50 pointer-events-none opacity-0 scale-95 surface-card !rounded-2xl p-3 w-64 shadow-2xl border border-purple-500/45 text-[11px]"></div>
+
   <!-- Confetti Canvas Overlay (Triggered on Stage Upgrade / Milestone) -->
   <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
@@ -570,9 +578,9 @@
     <!-- Top Aligned Header Bar -->
     <header class="space-y-2">
       <div class="surface-card px-3 py-2.5 flex items-center justify-between gap-2">
-        <!-- Compact & Aligned Nidhi Bot Piggy-Bank Logo + App Name -->
-        <div class="flex items-center gap-2.5 text-left min-w-0 flex-1 select-none">
-          <div id="profileAvatarWrap" class="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 border-2 border-black/25 dark:border-white/30 bg-white flex items-center justify-center shadow-md">
+        <!-- Compact & Aligned Nidhi Bot Piggy-Bank Logo + App Name (Click to Pop-Up Enlarge) -->
+        <div id="openLogoPopupBtn" role="button" tabindex="0" title="Tap to Enlarge Nidhi AI Mascot" class="flex items-center gap-2.5 text-left min-w-0 flex-1 select-none cursor-pointer group">
+          <div id="profileAvatarWrap" class="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 border-2 border-black/25 dark:border-white/30 bg-white flex items-center justify-center shadow-md transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
             <svg viewBox="0 0 52 52" class="w-9 h-9 block">
               <defs>
                 <clipPath id="piggySlotClip">
@@ -606,7 +614,10 @@
             </svg>
           </div>
           <div class="min-w-0 leading-tight">
-            <h1 class="text-[13.5px] sm:text-sm font-black tracking-tight truncate">Nidhi AI</h1>
+            <h1 class="text-[13.5px] sm:text-sm font-black tracking-tight truncate flex items-center gap-1">
+              <span>Nidhi AI</span>
+              <span class="text-[9px] text-purple-400 opacity-80">⤢</span>
+            </h1>
             <p class="text-[9.5px] text-muted font-bold truncate" data-i18n="app_sub_name">நிதி ஆப்</p>
           </div>
         </div>
@@ -666,12 +677,23 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <h2 class="text-sm font-black truncate" data-i18n="stages_hdr">நிதி செல்வப் பயணம் (Wealth Quest)</h2>
-                  <span id="stageCurrentBadge" class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-red-500/20 text-red-400">DANGER</span>
+                  <span id="stageCurrentBadge" class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-red-500/20 text-red-400">DRAWDOWN</span>
                 </div>
-                <p class="text-[10px] text-muted mt-0.5 truncate" data-i18n="stages_sub">Danger → Recovery → Process → Growth → Success</p>
+                <p class="text-[10px] text-muted mt-0.5 truncate" data-i18n="stages_sub">Drawdown → Recovery → Process → Growth → Success</p>
               </div>
             </div>
             <span id="stageYouHereHeaderTag" class="px-2.5 py-1 rounded-full bg-purple-600 text-white text-[9.5px] font-black tracking-wide flex-shrink-0">📍 YOU ARE HERE</span>
+          </div>
+
+          <!-- Trader / Wealth Builder XP Level Bar -->
+          <div class="sub-surface px-3 py-2 space-y-1 border border-purple-500/30">
+            <div class="flex items-center justify-between text-[10px] font-black">
+              <span id="gamPlayerLevelTag" class="text-purple-400">⚡ LVL 1 • Wealth Apprentice</span>
+              <span id="gamXpProgressText" class="text-muted">50 / 100 XP</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-neutral-500/25 overflow-hidden">
+              <div id="gamXpProgressBar" class="h-full bg-gradient-to-r from-purple-500 via-emerald-400 to-yellow-400 rounded-full transition-all duration-300" style="width: 50%"></div>
+            </div>
           </div>
 
           <!-- Gamification Strip: Coin Collector + Daily Streak + Green 1-Up Power-Up Status -->
@@ -741,132 +763,14 @@
             </div>
             <div id="gamBadgesGrid" class="grid grid-cols-4 gap-1.5 text-center text-[9.5px]"></div>
           </div>
-        </section>
 
-        <!-- 1B. Portfolio Overview -->
-        <section id="sec-overview" class="overview-gradient rounded-3xl p-4 space-y-3 shadow-2xl">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-sm font-black tracking-tight ov-base-text text-white" data-i18n="ov_title">Portfolio Overview</h2>
-                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[9.5px] font-black">LIVE</span>
-              </div>
-              <p class="text-[10.5px] text-muted font-semibold mt-0.5" data-i18n="ov_net_sub">நிகர கையிருப்பு (Net Balance = Income − Spend)</p>
-              <div id="netBalanceDisplay" class="text-2xl sm:text-3xl font-black tracking-tight val-positive mt-0.5">₹0</div>
+          <!-- Daily Wealth Quest Mini-Mission -->
+          <div class="sub-surface px-3 py-2 flex items-center justify-between gap-2 text-[10.5px] border border-emerald-500/25">
+            <div class="min-w-0">
+              <span class="font-black text-emerald-400" data-i18n="gam_daily_quest_lbl">🎯 இன்றைய குவெஸ்ட்:</span>
+              <span id="gamDailyQuestDesc" class="text-muted font-semibold">இன்றைய வரவு அல்லது சேமிப்பைப் பதிந்து +25 XP பெறுங்கள்!</span>
             </div>
-            <div class="flex items-center gap-1.5 flex-shrink-0">
-              <button type="button" data-pdf-report="overall" class="pill-btn ov-sub-box bg-black/50 border border-white/15 px-2.5 py-1.5 rounded-xl text-[10.5px] font-black">📄 PDF</button>
-              <button id="editOverviewBtn" type="button" class="pill-btn ov-sub-box bg-black/50 border border-white/15 px-2.5 py-1.5 rounded-xl text-[10.5px] font-black" data-i18n="btn_edit_ov">✏️ திருத்து</button>
-              <button id="openOverallAiOverviewBtn" type="button" class="pill-btn btn-purple px-2.5 py-1.5 rounded-xl text-[10.5px] font-black" data-i18n="btn_ai_ov">AI ஓவர்வியூ</button>
-            </div>
-          </div>
-
-          <!-- Overall / Annual / Monthly Scope Switcher -->
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" data-ov-period="overall" class="ov-period-btn pill-btn py-1.5 px-1.5 rounded-xl bg-white text-black border border-black/15 text-[10px] font-black flex items-center justify-center gap-1 truncate">
-              <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18"/></svg>
-              <span data-i18n="tab_overall" class="truncate">ஒட்டுமொத்தம்</span>
-            </button>
-            <button type="button" data-ov-period="yearly" class="ov-period-btn pill-btn ov-sub-box bg-black/50 border border-white/15 text-muted py-1.5 px-1.5 rounded-xl text-[10px] font-extrabold flex items-center justify-center gap-1 truncate">
-              <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M8 14h8M8 18h5"/></svg>
-              <span data-i18n="tab_annual" class="truncate">வருடாந்திரம்</span>
-            </button>
-            <button type="button" data-ov-period="monthly" class="ov-period-btn pill-btn ov-sub-box bg-black/50 border border-white/15 text-muted py-1.5 px-1.5 rounded-xl text-[10px] font-extrabold flex items-center justify-center gap-1 truncate">
-              <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/></svg>
-              <span data-i18n="tab_monthly" class="truncate">மாதாந்திரம்</span>
-            </button>
-          </div>
-
-          <!-- Portfolio Pie/Donut Chart + Period-Synced Metrics -->
-          <div class="ov-sub-box grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-black/50 border border-white/15 rounded-2xl p-3">
-            <div id="donutChartCard" title="Click to Maximize Portfolio Pie Chart" class="sm:col-span-5 flex flex-col items-center justify-center cursor-pointer">
-              <svg id="analyticsDonutSvg" viewBox="0 0 180 180" class="w-36 h-36 sm:w-40 sm:h-40 overflow-visible"></svg>
-              <div id="ovDonutCaption" class="text-[10px] font-extrabold text-muted mt-1 text-center">Overall Wealth Ratio ⤢</div>
-            </div>
-            <div class="sm:col-span-7 grid grid-cols-2 gap-2">
-              <div class="ov-sub-box bg-black/60 border border-white/15 rounded-xl p-2">
-                <div id="ovIncTitleLbl" class="text-[10px] text-muted font-bold" data-i18n="lbl_income">வருமானம் (Income)</div>
-                <div id="ovIncome" class="text-sm font-black val-positive mt-0.5">₹0</div>
-              </div>
-              <div class="ov-sub-box bg-black/60 border border-white/15 rounded-xl p-2">
-                <div id="ovExpTitleLbl" class="text-[10px] text-muted font-bold" data-i18n="lbl_expense">செலவு (Spend)</div>
-                <div id="ovExpense" class="text-sm font-black val-negative mt-0.5">₹0</div>
-              </div>
-              <div class="ov-sub-box bg-black/60 border border-white/15 rounded-xl p-2">
-                <div id="ovInvTitleLbl" class="text-[10px] text-muted font-bold" data-i18n="lbl_invest">முதலீடு (Invest)</div>
-                <div id="ovInvest" class="text-sm font-black ov-base-text text-white mt-0.5">₹0</div>
-              </div>
-              <div class="ov-sub-box bg-black/60 border border-white/15 rounded-xl p-2">
-                <div class="text-[10px] text-muted font-bold" data-i18n="lbl_debt">கடன் (Debt)</div>
-                <div id="ovDebt" class="text-sm font-black val-negative mt-0.5">₹0</div>
-              </div>
-              <div class="ov-sub-box col-span-2 bg-black/60 border border-white/20 rounded-xl p-2 flex items-center justify-between">
-                <span class="text-[10px] text-muted font-bold" data-i18n="lbl_savings">மொத்த சேமிப்பு (Goals Saved + Surplus)</span>
-                <span id="ovSavings" class="text-sm font-black val-positive">₹0</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Separate Monthly & Annual Income / Expenses Breakdown -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="ov-sub-box bg-black/50 border border-white/15 rounded-2xl p-2.5 space-y-1.5">
-              <div class="flex items-center justify-between border-b border-white/10 pb-1">
-                <span class="text-[10.5px] font-black uppercase tracking-wide flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/></svg>
-                  <span data-i18n="sep_m_hdr">மாதாந்திர கணக்கு</span>
-                </span>
-                <span id="ovSepMonthTag" class="text-[9.5px] font-extrabold text-muted">Month</span>
-              </div>
-              <div class="flex justify-between text-[11px]">
-                <span class="text-muted font-bold" data-i18n="sep_m_inc">மாதாந்திர வரவு:</span>
-                <span id="ovSepMonthInc" class="font-black val-positive">₹0</span>
-              </div>
-              <div class="flex justify-between text-[11px]">
-                <span class="text-muted font-bold" data-i18n="sep_m_exp">மாதாந்திர செலவு:</span>
-                <span id="ovSepMonthExp" class="font-black val-negative">₹0</span>
-              </div>
-              <div class="flex justify-between text-[11px] pt-1 border-t border-white/10">
-                <span class="font-extrabold" data-i18n="sep_m_net">மாத நிகர கையிருப்பு:</span>
-                <span id="ovSepMonthNet" class="font-black val-positive">₹0</span>
-              </div>
-            </div>
-
-            <div class="ov-sub-box bg-black/50 border border-white/15 rounded-2xl p-2.5 space-y-1.5">
-              <div class="flex items-center justify-between border-b border-white/10 pb-1">
-                <span class="text-[10.5px] font-black uppercase tracking-wide flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M8 14h8M8 18h5"/></svg>
-                  <span data-i18n="sep_y_hdr">வருடாந்திர கணக்கு</span>
-                </span>
-                <span id="ovSepYearTag" class="text-[9.5px] font-extrabold text-muted">Year</span>
-              </div>
-              <div class="flex justify-between text-[11px]">
-                <span class="text-muted font-bold" data-i18n="sep_y_inc">வருடாந்திர வரவு:</span>
-                <span id="ovSepYearInc" class="font-black val-positive">₹0</span>
-              </div>
-              <div class="flex justify-between text-[11px]">
-                <span class="text-muted font-bold" data-i18n="sep_y_exp">வருடாந்திர செலவு:</span>
-                <span id="ovSepYearExp" class="font-black val-negative">₹0</span>
-              </div>
-              <div class="flex justify-between text-[11px] pt-1 border-t border-white/10">
-                <span class="font-extrabold" data-i18n="sep_y_net">வருட நிகர கையிருப்பு:</span>
-                <span id="ovSepYearNet" class="font-black val-positive">₹0</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 text-[11px]">
-            <div class="ov-sub-box bg-black/55 border border-white/15 rounded-xl px-3 py-2 flex items-center justify-between">
-              <span class="text-muted font-bold" data-i18n="ov_short_rem">குறுகிய கால இலக்கு மீதம்:</span>
-              <span id="ovShortNeed" class="font-black val-highlight">₹0</span>
-            </div>
-            <div class="ov-sub-box bg-black/55 border border-white/15 rounded-xl px-3 py-2 flex items-center justify-between">
-              <span class="text-muted font-bold" data-i18n="ov_comp_rem">கட்டாயத் தேவை மீதம்:</span>
-              <span id="ovCompulsoryNeed" class="font-black val-negative">₹0</span>
-            </div>
-            <div class="ov-sub-box col-span-2 bg-black/55 border border-purple-500/35 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-              <span class="text-muted font-bold truncate" id="ovSwpTargetLabel">♾️ SWP ரெகுலர் இன்கம் இலக்கு (₹10/mo):</span>
-              <span id="ovSwpTargetVal" class="font-black val-positive flex-shrink-0">₹2,000 தேவை</span>
-            </div>
+            <button type="button" data-action="todayEntry" class="pill-btn btn-purple px-2.5 py-1 rounded-lg text-[9.5px] font-black flex-shrink-0" data-i18n="gam_quest_go">+25 XP</button>
           </div>
         </section>
 
@@ -1525,6 +1429,70 @@
     </div>
   </div>
 
+  <!-- Enlarged Nidhi AI Mascot Logo Pop-Up Modal -->
+  <div id="logoShowcaseBackdrop" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="surface-card premium-modal-card w-full max-w-sm p-5 space-y-4 text-center relative">
+      <button id="closeLogoShowcaseBtn" type="button" class="pill-btn sub-surface w-8 h-8 flex items-center justify-center text-xs font-black absolute top-3.5 right-3.5">✕</button>
+
+      <div class="pt-2 flex flex-col items-center justify-center">
+        <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-white border-4 border-purple-500/70 shadow-2xl flex items-center justify-center overflow-hidden">
+          <svg viewBox="0 0 52 52" class="w-44 h-44 sm:w-52 sm:h-52 block">
+            <defs>
+              <clipPath id="piggySlotClipBig">
+                <rect x="12" y="0" width="28" height="16.5" />
+              </clipPath>
+            </defs>
+            <rect x="0" y="0" width="52" height="52" rx="11" fill="#ffffff" />
+            <!-- Coin dropping straight down into the center slot -->
+            <g clip-path="url(#piggySlotClipBig)">
+              <g class="logo-coin-anim">
+                <circle cx="26" cy="9" r="3.8" fill="#eab308" stroke="#b45309" stroke-width="0.7" />
+                <text x="26" y="10.8" text-anchor="middle" fill="#000000" font-size="5.2" font-weight="900">₹</text>
+              </g>
+            </g>
+            <!-- Enlarged Happy Robot Head with Piggy Slot -->
+            <g class="logo-head-anim">
+              <rect x="12" y="16" width="28" height="24" rx="7" fill="#ffffff" stroke="#09090b" stroke-width="2.1" />
+              <!-- Piggy Bank Coin Slot on Top Center -->
+              <rect x="19.5" y="14.7" width="13" height="2.6" rx="1.3" fill="#9333ea" />
+              <!-- Side Ears -->
+              <rect x="8.2" y="23" width="2.6" height="8.5" rx="1.3" fill="#9333ea" />
+              <rect x="41.2" y="23" width="2.6" height="8.5" rx="1.3" fill="#9333ea" />
+              <!-- Rolling Animated Eyes -->
+              <circle cx="20.5" cy="25.5" r="3" fill="#09090b" />
+              <circle cx="20.5" cy="25.5" r="1.3" fill="#ffffff" class="bot-pupil" />
+              <circle cx="31.5" cy="25.5" r="3" fill="#09090b" />
+              <circle cx="31.5" cy="25.5" r="1.3" fill="#ffffff" class="bot-pupil" />
+              <!-- Happy Green Smile on Coin Drop -->
+              <path d="M20.5 32.5c2 2.6 9 2.6 11 0" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" class="logo-smile-anim" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+          <span>NIDHI AI • SMART WEALTH MASCOT</span>
+        </div>
+        <h3 class="text-lg font-black tracking-tight">Nidhi AI — நிதி ஆப்</h3>
+        <p class="text-xs text-muted leading-relaxed">
+          உங்கள் தினசரி சேமிப்பு, முதலீடு &amp; செல்வ வளர்ச்சியை மகிழ்ச்சியுடன் கண்காணிக்கும் உங்கள் AI நிதித் தோழன்!
+        </p>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button id="logoTapCoinBtn" type="button" class="pill-btn btn-purple px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5">
+          <span>🪙</span>
+          <span>Drop Coin (+1 🪙)</span>
+        </button>
+        <button id="closeLogoShowcaseFooterBtn" type="button" class="pill-btn sub-surface px-4 py-2 rounded-xl text-xs font-black">
+          மூடு (Close)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Profile, Account ID, API Integration & Backup Hub Modal -->
   <div id="profileModalBackdrop" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="surface-card premium-modal-card w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
@@ -1799,7 +1767,7 @@
         btn_set_swp: "✏️ இலக்கு திருத்து",
         swp_fund_hdr: "🏦 வாழ்நாள் SWP மியூச்சுவல் ஃபண்ட் / ஹைப்ரிட் பரிந்துரைகள்",
         stages_hdr: "நிதி செல்வப் பயணம் (Wealth Quest)",
-        stages_sub: "Danger → Recovery → Process → Growth → Success",
+        stages_sub: "Drawdown → Recovery → Process → Growth → Success",
         st_net_lbl: "நிகர நிலை",
         st_debt_lbl: "கடன் நிலுவை",
         st_next_lbl: "அடுத்த நிலை இலக்கு",
@@ -1807,6 +1775,8 @@
         gam_streak_lbl: "தினசரி தொடர்",
         gam_power_lbl: "1-Up வளர்ச்சி",
         gam_badges_hdr: "🏅 சாதனை பேட்ஜ்கள் (Milestone Badges)",
+        gam_daily_quest_lbl: "🎯 இன்றைய குவெஸ்ட்:",
+        gam_quest_go: "+25 XP",
         nav_ov: "முகப்பு",
         nav_cal: "காலண்டர்",
         nav_goals: "இலக்குகள்",
@@ -1926,7 +1896,7 @@
         btn_set_swp: "✏️ Edit Target",
         swp_fund_hdr: "🏦 Lifelong SWP Mutual Fund / Hybrid Suggestions",
         stages_hdr: "Nidhi Wealth Quest",
-        stages_sub: "Danger → Recovery → Process → Growth → Success",
+        stages_sub: "Drawdown → Recovery → Process → Growth → Success",
         st_net_lbl: "Net Position",
         st_debt_lbl: "Debt Balance",
         st_next_lbl: "Next Stage Goal",
@@ -1934,6 +1904,8 @@
         gam_streak_lbl: "Daily Streak",
         gam_power_lbl: "1-Up Boost",
         gam_badges_hdr: "🏅 Milestone Badges",
+        gam_daily_quest_lbl: "🎯 Daily Quest:",
+        gam_quest_go: "+25 XP",
         nav_ov: "Home",
         nav_cal: "Calendar",
         nav_goals: "Goals",
@@ -3303,7 +3275,33 @@
       const gam = appState.gamification || { coins: 50, streak: 3 };
       const isPoweredUp = (Number(gam.streak) || 0) >= 3 || m.totalSavings >= 5000 || m.netWorth > 0;
 
+      // Compute XP Level from Coins + Streak + Savings/Investments
+      const totalXp = (Number(gam.coins) || 0) * 2 + (Number(gam.streak) || 1) * 15 + Math.floor(Math.max(0, m.totalSavings + m.totalInvest) / 1000);
+      const playerLvl = Math.max(1, Math.floor(totalXp / 100) + 1);
+      const xpInLvl = totalXp % 100;
+      const lvlTitles = [
+        t("Wealth Apprentice", "Wealth Apprentice"),
+        t("Budget Ranger", "Budget Ranger"),
+        t("Capital Builder", "Capital Builder"),
+        t("Portfolio Tactician", "Portfolio Tactician"),
+        t("Wealth Master", "Wealth Master")
+      ];
+      const rankTitle = lvlTitles[Math.min(lvlTitles.length - 1, playerLvl - 1)];
+
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt("gamPlayerLevelTag", `⚡ LVL ${playerLvl} • ${rankTitle}`);
+      setTxt("gamXpProgressText", `${xpInLvl} / 100 XP`);
+      const xpBar = document.getElementById("gamXpProgressBar");
+      if (xpBar) xpBar.style.width = `${Math.max(8, xpInLvl)}%`;
+
+      const todayLogged = (appState.entries || []).some(e => e.date === TODAY_INFO.dateStr);
+      const questDescEl = document.getElementById("gamDailyQuestDesc");
+      if (questDescEl) {
+        questDescEl.textContent = todayLogged
+          ? t("இன்றைய பதிவு முடிந்தது! கூடுதல் சேமிப்பு பதிந்து XP உயர்த்துங்கள்.", "Today's entry logged! Add savings to boost XP further.")
+          : t("இன்றைய வரவு அல்லது சேமிப்பைப் பதிந்து +25 XP பெறுங்கள்!", "Log today's income or savings to earn +25 XP!");
+      }
+
       setTxt("gamCoinCountVal", `${(Number(gam.coins) || 0).toLocaleString("en-IN")}`);
       setTxt("gamStreakVal", `${Number(gam.streak) || 1} ${t("நாட்கள்", "Days")}`);
       setTxt("gamPowerUpVal", isPoweredUp ? t("1-Up Active!", "1-Up Active!") : t("Standard", "Standard"));
@@ -3349,31 +3347,31 @@
 
       const stages = [
         {
-          id: "danger",
+          id: "drawdown",
           mood: "sad",
-          label: t("Danger", "Danger"),
-          fullName: t("டேஞ்சர் ஜோன் (Danger Zone)", "Danger Zone (Minus / Debt)"),
+          label: t("Drawdown", "Drawdown"),
+          fullName: t("டிராடவுன் நிலை (Drawdown Phase)", "Drawdown Phase (Minus / Debt)"),
           color: "#ef4444",
           badgeCls: "bg-red-500/20 text-red-400",
           borderCls: "border-red-500",
           nextGoal: 0,
           msg: t(
-            `எச்சரிக்கை: நிகர நிலை மைனஸில் (${formatINR(m.netWorth)}) உள்ளது & கடன் நிலுவை ${formatINR(m.totalDebtRem)}. முதலில் Aggressive கடன்களை அடைத்து ₹0 நிலைக்கு (Recovery Zone) வாருங்கள்!`,
-            `Alert: Net position is in minus (${formatINR(m.netWorth)}) with ${formatINR(m.totalDebtRem)} debt. Clear Aggressive loans first to climb back to ₹0 (Recovery Zone)!`
+            `டிராடவுன் எச்சரிக்கை: நிகர நிலை மைனஸில் (${formatINR(m.netWorth)}) உள்ளது & கடன் நிலுவை ${formatINR(m.totalDebtRem)}. முதலில் Aggressive கடன்களை அடைத்து ₹0 நிலைக்கு (Recovery Phase) வாருங்கள்!`,
+            `Drawdown Alert: Net equity is in drawdown (${formatINR(m.netWorth)}) with ${formatINR(m.totalDebtRem)} debt. Clear Aggressive loans first to climb back to ₹0 (Recovery Phase)!`
           )
         },
         {
           id: "recovery",
           mood: "recover",
           label: t("Recover", "Recover"),
-          fullName: t("ரெக்கவர் ஜோன் (Recovery Zone)", "Recovery Zone"),
+          fullName: t("ரெக்கவரி நிலை (Recovery Phase)", "Recovery Phase"),
           color: "#f97316",
           badgeCls: "bg-orange-500/20 text-orange-400",
           borderCls: "border-orange-500",
           nextGoal: recoveryCap,
           msg: t(
-            `மீட்சிப் படி: மைனஸிலிருந்து மீண்டு வருகிறீர்கள்! சேமிப்பு & நிகர சொத்தை ${formatINR(recoveryCap)} வரை உயர்த்தினால் அடுத்த கட்டமான Process Zone-க்கு தாவுவீர்கள்.`,
-            `Recovery Stage: Climbing out of debt! Grow net worth to ${formatINR(recoveryCap)} to jump into the Process Zone.`
+            `மீட்சிப் படி: டிராடவுனிலிருந்து மீண்டு வருகிறீர்கள்! சேமிப்பு & நிகர சொத்தை ${formatINR(recoveryCap)} வரை உயர்த்தினால் அடுத்த கட்டமான Process Zone-க்கு தாவுவீர்கள்.`,
+            `Recovery Phase: Climbing out of drawdown! Grow net worth to ${formatINR(recoveryCap)} to jump into the Process Zone.`
           )
         },
         {
@@ -3629,7 +3627,7 @@
           const dInvSav = dayEntries.filter(e => e.type === "investment" || e.type === "savings").reduce((s, e) => s + (Number(e.amount) || 0), 0);
           const isSel = Number(appState.selectedDay) === d;
           html += `
-            <button type="button" data-cal-day="${d}" class="cal-day sub-surface p-1 ${isSel ? "selected" : ""}">
+            <button type="button" data-cal-day="${d}" data-cal-date="${dStr}" class="cal-day sub-surface p-1 ${isSel ? "selected" : ""}">
               <span>${d}</span>
               ${dInc > 0 ? `<span class="text-[8.5px] font-black val-positive leading-none mt-0.5">+${formatCompactINR(dInc).replace("₹", "")}</span>` : ""}
               ${dExp > 0 ? `<span class="text-[8.5px] font-black val-negative leading-none mt-0.5">-${formatCompactINR(dExp).replace("₹", "")}</span>` : ""}
@@ -4380,8 +4378,77 @@
         renderAll();
       });
 
+      // Calendar Day Cursor Hover Tooltip (Shows Expenses, Investments, Income & Notes on Hover)
+      const calTooltip = document.getElementById("calHoverTooltip");
+      function showCalDayTooltip(btn, clientX, clientY) {
+        if (!calTooltip || !btn) return;
+        const dStr = btn.getAttribute("data-cal-date");
+        if (!dStr) return;
+        const dayEntries = (appState.entries || []).filter(ent => ent.date === dStr);
+        const note = appState.dayNotes?.[dStr] || "";
+        const incs = dayEntries.filter(x => x.type === "income");
+        const exps = dayEntries.filter(x => x.type === "expense");
+        const invs = dayEntries.filter(x => x.type === "investment" || x.type === "savings");
+
+        let rowsHtml = "";
+        if (dayEntries.length === 0 && !note) {
+          rowsHtml = `<div class="text-muted text-[10px]">${t("இந்த நாளில் பதிவுகள் இல்லை — கிளிக் செய்து சேர்க்கவும்", "No entries on this date — tap to add")}</div>`;
+        } else {
+          if (exps.length > 0) {
+            rowsHtml += `<div class="space-y-0.5"><div class="text-[9px] font-black uppercase val-negative">${t("💸 முக்கிய செலவுகள்", "💸 Expenses")}</div>${exps.slice(0, 3).map(x => `<div class="flex justify-between gap-2"><span class="truncate">${escapeHtml(x.title)}</span><span class="font-black val-negative flex-shrink-0">-${formatINR(x.amount)}</span></div>`).join("")}</div>`;
+          }
+          if (invs.length > 0) {
+            rowsHtml += `<div class="space-y-0.5 pt-1 border-t border-white/10"><div class="text-[9px] font-black uppercase val-highlight">${t("📈 முதலீடு & சேமிப்பு", "📈 Invest & Savings")}</div>${invs.slice(0, 3).map(x => `<div class="flex justify-between gap-2"><span class="truncate">${escapeHtml(x.title)}</span><span class="font-black val-highlight flex-shrink-0">★${formatINR(x.amount)}</span></div>`).join("")}</div>`;
+          }
+          if (incs.length > 0) {
+            rowsHtml += `<div class="space-y-0.5 pt-1 border-t border-white/10"><div class="text-[9px] font-black uppercase val-positive">${t("💰 பெற்ற வரவு", "💰 Income")}</div>${incs.slice(0, 2).map(x => `<div class="flex justify-between gap-2"><span class="truncate">${escapeHtml(x.title)}</span><span class="font-black val-positive flex-shrink-0">+${formatINR(x.amount)}</span></div>`).join("")}</div>`;
+          }
+          if (note) {
+            rowsHtml += `<div class="pt-1 border-t border-white/10 text-[10px] text-purple-300 font-bold truncate">📝 ${escapeHtml(note)}</div>`;
+          }
+        }
+
+        calTooltip.innerHTML = `
+          <div class="flex items-center justify-between border-b border-white/15 pb-1 mb-1.5">
+            <span class="font-black text-xs">📅 ${dStr}</span>
+            <span class="text-[9px] font-extrabold text-muted">${dayEntries.length} ${t("பதிவுகள்", "Items")}</span>
+          </div>
+          <div class="space-y-1.5">${rowsHtml}</div>
+        `;
+
+        const tipW = 256;
+        const leftPos = Math.min(window.innerWidth - tipW - 12, Math.max(12, clientX - tipW / 2));
+        const topPos = clientY > 220 ? clientY - 150 : clientY + 24;
+        calTooltip.style.left = `${leftPos}px`;
+        calTooltip.style.top = `${Math.max(10, topPos)}px`;
+        calTooltip.style.opacity = "1";
+        calTooltip.style.transform = "scale(1)";
+      }
+
+      function hideCalDayTooltip() {
+        if (!calTooltip) return;
+        calTooltip.style.opacity = "0";
+        calTooltip.style.transform = "scale(0.95)";
+      }
+
+      document.addEventListener("mouseover", e => {
+        const dayBtn = e.target.closest("[data-cal-date]");
+        if (dayBtn) {
+          const rect = dayBtn.getBoundingClientRect();
+          showCalDayTooltip(dayBtn, rect.left + rect.width / 2, rect.top);
+        }
+      });
+
+      document.addEventListener("mouseout", e => {
+        const dayBtn = e.target.closest("[data-cal-date]");
+        if (dayBtn && !dayBtn.contains(e.relatedTarget)) {
+          hideCalDayTooltip();
+        }
+      });
+
       // Delegated Click Handler for Dynamic Lists & Cards
       document.addEventListener("click", e => {
+        hideCalDayTooltip();
         const calDayBtn = e.target.closest("[data-cal-day]");
         if (calDayBtn) {
           const d = Number(calDayBtn.getAttribute("data-cal-day"));
@@ -4697,6 +4764,31 @@
         const zb = document.getElementById("chartZoomBackdrop");
         zb.classList.add("hidden");
         zb.classList.remove("flex");
+      });
+
+      // Enlarged Mascot Logo Pop-Up Modal
+      const logoModal = document.getElementById("logoShowcaseBackdrop");
+      const openLogoPopup = () => {
+        if (!logoModal) return;
+        playRewardSound("coin");
+        logoModal.classList.remove("hidden");
+        logoModal.classList.add("flex");
+      };
+      const closeLogoPopup = () => {
+        if (!logoModal) return;
+        logoModal.classList.add("hidden");
+        logoModal.classList.remove("flex");
+      };
+      document.getElementById("openLogoPopupBtn")?.addEventListener("click", openLogoPopup);
+      document.getElementById("closeLogoShowcaseBtn")?.addEventListener("click", closeLogoPopup);
+      document.getElementById("closeLogoShowcaseFooterBtn")?.addEventListener("click", closeLogoPopup);
+      logoModal?.addEventListener("click", e => {
+        if (e.target === logoModal) closeLogoPopup();
+      });
+      document.getElementById("logoTapCoinBtn")?.addEventListener("click", () => {
+        triggerCoinCollect(1, "+1 🪙 Nidhi Piggy!");
+        renderWealthStages();
+        saveState();
       });
 
       // Account & Integrations Modal
